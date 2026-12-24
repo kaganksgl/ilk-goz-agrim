@@ -37,7 +37,7 @@ bulut hizmeti, hesap, reklam ya da veri toplama yoktur.
 
 | | |
 |---|---|
-| **Sorulara doğrudan cevap** | "Bebeğime ne zaman bal verebilirim?" gibi sorulara ilk cümlede net cevap verir; cevabını 106 konuluk bilgi kartlarına dayandırır |
+| **Sorulara doğrudan cevap** | "Bebeğime ne zaman bal verebilirim?" gibi sorulara ilk cümlede net cevap verir; cevabını 132 konuluk bilgi kartlarına dayandırır |
 | **Yaşa göre cevap** | "Bebeğim 5 aylık" dediğinizde sonraki sorularınızı bu yaşa göre değerlendirir; gebelik haftası için de aynısını yapar |
 | **Acil durum uyarısı** | Kanama, nöbet, nefes darlığı, boğaza bir şey kaçması, yanık, gebelikte yüksek tansiyon, bebekte yüksek ateş gibi durumları yapay zekâya sormadan, sabit kurallarla yakalar ve "Hemen 112'yi arayın" uyarısı gösterir |
 | **İlaç dozu vermez** | Doz ve miktar sorularını, ilacın marka adıyla sorulsa da cevaplamaz; doktor, ebe ya da eczacıya yönlendirir |
@@ -185,7 +185,7 @@ Bu sürüm, uygulamayı denemek ve geri bildirim toplamak içindir. Bilinen eksi
 
 **İçerik ve doğruluk**
 
-- **Uzman onayı yok.** 106 bilgi kartı ([knowledge/kartlar.md](knowledge/kartlar.md)), acil durum kuralları
+- **Uzman onayı yok.** 132 bilgi kartı ([knowledge/kartlar.md](knowledge/kartlar.md)), acil durum kuralları
   ([safety/emergency.py](safety/emergency.py)) ve uyarı metinleri taslaktır; DSÖ,
   Sağlık Bakanlığı, AAP, CDC ve ACOG önerileriyle uyumlu olacak biçimde hazırlanmış, ancak henüz bir doktor
   ya da ebe tarafından incelenmemiştir.
@@ -205,8 +205,8 @@ Bu sürüm, uygulamayı denemek ve geri bildirim toplamak içindir. Bilinen eksi
   - Konuya yakın görünen iki konu dışı soru ("Hamileyken hangi diziler izlenir?", "Doğum izni için hangi kanun
     maddesine bakmalıyım?") konu denetiminden geçti; model yine de cevaplamayı kibarca reddetti.
 - **Bazı duygusal sorularda hâlâ genel konuşur.** Kaçamak sayılan 6 cevabın 3'ü duygusal destek ve aile
-  sorularındadır ("kişiden kişiye değişir" gibi); bebek ağlarken sinirlenme, beden algısı ve tek ebeveynlik
-  için bilgi kartı yoktur.
+  sorularındadır ("kişiden kişiye değişir" gibi). Bebek ağlarken sinirlenme, beden algısı ve tek ebeveynlik
+  için bilgi kartları bu ölçümden sonra eklendi; toplu ölçüm henüz yinelenmedi.
 - **Model sayıları yanlış yorumlayabilir.** Denemede model, 33 haftalık bir gebenin 15/10 tansiyonuna "normal"
   dedi. Gebelikte ve lohusalıkta 14/9 ve üzeri tansiyon bu yüzden artık sabit kuralla yakalanır; diğer ölçüm ve
   tahlil değerleri için uygulamaya güvenmeyin, sonucu doktorunuza gösterin.
@@ -255,7 +255,7 @@ flowchart TD
 3. **Konu denetimi** ([inference/topic_guard.py](inference/topic_guard.py)): aynı yerel model yalnızca
    `ILGILI` ya da `ILGISIZ` yazabilir (GBNF dilbilgisiyle kısıtlanır). Bir bilgi kartıyla eşleşen soru
    doğrudan konuyla ilgili sayılır.
-4. **Bilgi kartları** ([knowledge/cards.py](knowledge/cards.py)): soru, 106 karttan biriyle düzenli
+4. **Bilgi kartları** ([knowledge/cards.py](knowledge/cards.py)): soru, 132 karttan biriyle düzenli
    ifadelerle eşleşirse kart metni modele giden mesaja eklenir. Kullanıcının yazdığı yaş ya da gebelik
    haftası kodla okunur ve karttaki zamanlarla karşılaştırılır
    ([inference/answering.py](inference/answering.py)); modelin hesap yapması gerekmez.
@@ -322,7 +322,7 @@ projenin kendi yayımladığı hazır işlemci paketini (wheel) kullanır ve der
 .venv\Scripts\python tools\stress_test.py --analyze sonuc.jsonl          # otomatik denetim ve özet
 ```
 
-- 585 hızlı test ve 10 gerçek modelli entegrasyon testi vardır; hepsi geçmektedir.
+- 629 hızlı test ve 10 gerçek modelli entegrasyon testi vardır; hepsi geçmektedir.
 - Tüm testler, Python seviyesindeki ağ bağlantılarını engelleyen bir fikstürle çalışır.
 - Arayüz testleri ekransız çalışır (`QT_QPA_PLATFORM=offscreen`).
 - Talimatlarda, bilgi kartlarında ya da güvenlik kurallarında yapılan her değişiklikten sonra 394 senaryoluk

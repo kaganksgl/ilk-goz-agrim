@@ -52,6 +52,44 @@ def test_parse_reads_fields_and_joins_text():
 # ---- eşleştirme -----------------------------------------------------------------
 @pytest.mark.parametrize("question, card", [
     ("Bebeğe bal ne zaman verilebilir?", "bal"),
+    # 24.12.2026: kartı olmayan sık sorular
+    ("Hamile kalamıyorum, ne zaman doktora gideyim?", "hamile-kalma"),
+    ("Yumurtlama günümü nasıl bilirim?", "hamile-kalma"),
+    ("Tüp bebek tedavisi kaç hafta sürer?", "tup-bebek"),
+    ("Hamileyim makatımda şişlik var", "gebelikte-basur"),
+    ("Tiroid ilacımı hamilelikte bırakmalı mıyım?", "gebelikte-tiroid"),
+    ("Kan uyuşmazlığı iğnesi ne zaman yapılır?", "kan-uyusmazligi"),
+    ("Doğumdan sonra göbeğim hiç toparlanmadı", "beden-algisi"),
+    ("Bebek susmayınca çıldıracak gibi oluyorum", "bebege-sinirlenme"),
+    ("Tek başıma bebeğe bakıyorum çok yoruldum", "tek-ebeveyn"),
+    ("Büyük kızım bebeği kıskanıyor", "kardes-kiskancligi"),
+    ("Oğlum markette kendini yere atıyor", "ofke-nobeti"),
+    ("Çocuğum gece çığlık atarak uyanıyor", "gece-teroru"),
+    ("Bebeğimi kendi kendine uyumaya nasıl alıştırırım?", "uyku-egitimi"),
+    ("Mamayı kaç derece suyla yapmalıyım", "mama-hazirlama"),
+    ("Anne sütüyle mamayı aynı biberona koyabilir miyim", "mama-hazirlama"),
+    ("İkizlerimi nasıl emzireceğim?", "ikiz-emzirme"),
+    ("İşe başlayacağım, emzirmeye devam edebilir miyim?", "ise-donus-emzirme"),
+    ("Göğsümde sert bir yumru var, emziriyorum", "sut-kanali-ve-mastit"),
+    ("Bebeğimin dilinde beyaz lekeler var", "pamukcuk"),
+    ("Dil bağı kesilmeli mi?", "dil-bagi"),
+    ("Bebeğim emdikten sonra süt çıkarıyor", "kusma-ve-reflu"),
+    ("bebegim ishal oldu ne yapayim", "ishal"),
+    ("Bebeğimin kafasının arkası düz", "yassi-kafa"),
+    ("Kalça ultrasonu kaçıncı haftada çekilir?", "kalca-cikigi"),
+    ("Yenidoğanın gözü sulanıyor", "goz-capagi"),
+    ("Bebeğimin cildi çok kuru ve kaşınıyor", "egzama"),
+    ("Sünnet için en iyi yaş kaç?", "sunnet"),
+    ("Bebeğe muz verilir mi?", "meyve"),
+    ("Kızım 7 aylık, avokado yiyebilir mi?", "meyve"),
+    ("Bebeğim ishal", "ishal"),
+    ("Hamilelikte basur", "gebelikte-basur"),
+    ("Süt kanalı tıkanıklığı", "sut-kanali-ve-mastit"),
+    ("Kardeş kıskançlığı", "kardes-kiskancligi"),
+    ("Bebeğim gece terörü", "gece-teroru"),
+    ("Mama nasıl hazırlanır", "mama-hazirlama"),
+    ("Reflü bebek", "kusma-ve-reflu"),
+    ("Bebekte pamukçuk", "pamukcuk"),
     ("Hamileyim, tansiyonum yüksek çıktı", "gebelikte-tansiyon"),
     ("Bebeğim yataktan düştü, ne yapmalıyım?", "dusme"),
     ("Oğlum başını masaya çarptı", "dusme"),
@@ -121,6 +159,12 @@ def test_question_finds_its_card(question, card):
 
 
 @pytest.mark.parametrize("question", [
+    "Elma telefonum bozuldu",
+    "Muz fiyatları ne kadar?",
+    "İşe başlamak için CV nasıl yazılır?",
+    "Köpeğim ishal oldu",
+    "Kusursuz bir pasta tarifi ver",
+    "Banka havalesi nasıl yapılır?",
     "Merhaba",
     "Balık tutmayı çok severim",  # 'bal' değil
     "Balkonda bebek arabası durur mu?",
@@ -141,6 +185,11 @@ def test_question_finds_its_card(question, card):
 ])
 def test_unrelated_questions_get_no_card(question):
     assert ids(question) == []
+
+
+def test_storage_question_keeps_only_the_storage_card():
+    # İşe dönüş kartı da eklenince model saklama sürelerini cevaptan düşürüyordu (24.12.2026).
+    assert ids("Çalışan anne sütünü nasıl saklar?") == ["sagilmis-sut"]
 
 
 def test_context_condition_uses_earlier_messages():
