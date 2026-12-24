@@ -88,7 +88,8 @@ _PREGNANCY_CARDS = {
     "gebelik-kontrolleri", "bebegin-boyu", "alkol-sigara", "kahve", "sac-boyasi", "folik-asit",
     "dogumun-baslamasi", "epidural", "dusuk", "dogum-korkusu", "hamile-kalma", "tup-bebek", "kan-uyusmazligi",
     "gebelik-sekeri", "gebelik-testi", "rontgen-ve-ultrason", "makat-durusu", "plasenta-previa", "dis-gebelik",
-    "ikiz-gebelik", "amniyosentez", "hastane-cantasi", "dogum-suresi",
+    "ikiz-gebelik", "amniyosentez", "hastane-cantasi", "dogum-suresi", "toksoplazma", "b-grubu-streptokok",
+    "amniyon-sivisi", "gelisme-geriligi", "kisa-rahim-agzi", "miyom-ve-pcos", "nst", "perine-masaji", "dogumda-agri",
 }
 _PREGNANCY_TOPIC = re.compile(r"\b(gebe|hamile)")
 

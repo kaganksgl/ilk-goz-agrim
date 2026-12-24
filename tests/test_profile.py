@@ -111,7 +111,7 @@ def test_age_in_chat_wins_over_profile():
 
 def test_profile_note_without_card_and_exceptions():
     baby = Profile.baby(date.today() - timedelta(days=400))
-    question = "Bebeğimle evde hangi oyunları oynayabilirim?"
+    question = "Bebeğimin odasını nasıl düzenlemeliyim?"
     assert find_cards(question) == []
     assert "13 aylık" in prompt(question, baby)
     assert prompt("Merhaba", baby) == "Merhaba"
