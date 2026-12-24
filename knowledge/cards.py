@@ -35,6 +35,7 @@ class Card:
     exclude: re.Pattern | None  # soruyla eşleşirse kart kullanılmaz
     text: str
     source: str
+    warning: str = ""  # cevabın sonuna modelden bağımsız eklenen cümle
 
     @property
     def institutions(self) -> tuple[str, ...]:
@@ -56,7 +57,7 @@ def parse_cards(text: str) -> list[Card]:
     for block in re.split(r"^## +", text, flags=re.MULTILINE)[1:]:
         lines = block.splitlines()
         card_id = lines[0].strip()
-        fields: dict[str, list[str]] = {"anahtar": [], "baglam": [], "haric": [], "kaynak": []}
+        fields: dict[str, list[str]] = {"anahtar": [], "baglam": [], "haric": [], "kaynak": [], "uyari": []}
         body: list[str] = []
         for line in lines[1:]:
             key, sep, value = line.partition(":")
@@ -73,6 +74,7 @@ def parse_cards(text: str) -> list[Card]:
             exclude=re.compile("|".join(fields["haric"])) if fields["haric"] else None,
             text=" ".join(body),
             source="; ".join(fields["kaynak"]),
+            warning=" ".join(fields["uyari"]),
         ))
     ids = [c.id for c in cards]
     if len(ids) != len(set(ids)):

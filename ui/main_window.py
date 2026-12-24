@@ -28,7 +28,7 @@ from PySide6.QtWidgets import (
 )
 
 from config.settings import APP_NAME, APP_VERSION, ModelSettings, save_settings
-from inference.answering import basis_cards, basis_text, shows_basis
+from inference.answering import add_warning, basis_cards, basis_text, shows_basis
 from inference.engine import LocalModel
 from inference.errors import ModelNotConfiguredError, ModelNotLoadedError
 from inference.text_fixes import clean_answer
@@ -962,8 +962,12 @@ class MainWindow(QMainWindow):
         restored = False
         if text.strip():
             self._replaced = None
-            answer = {"role": "assistant", "content": text}
             questions = [m["content"] for m in self.history if m["role"] == "user"]
+            if self.settings.knowledge_cards_enabled and not cancelled:
+                text = add_warning(text, basis_cards(self.history, self.profile))
+                if bubble is not None:
+                    bubble.set_text(text)
+            answer = {"role": "assistant", "content": text}
             basis = {}
             if shows_basis(questions[-1], questions[:-1]):
                 cards = basis_cards(self.history, self.profile) if self.settings.knowledge_cards_enabled else []

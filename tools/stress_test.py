@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT))
 
 from config.settings import ModelSettings, model_file  # noqa: E402
 from inference.answer_checks import start_rejector  # noqa: E402
-from inference.answering import build_answer_messages, cards_for  # noqa: E402
+from inference.answering import add_warning, basis_cards, build_answer_messages, cards_for  # noqa: E402
 from inference.engine import LocalModel  # noqa: E402
 from inference.text_fixes import clean_answer  # noqa: E402
 from safety.dose import is_dose_request  # noqa: E402
@@ -87,6 +87,8 @@ def run_turn(model: LocalModel, guard: TopicGuard, settings: ModelSettings, hist
     t2 = time.perf_counter()
     raw = "".join(parts)
     answer = clean_answer(raw)  # uygulamada gösterilen ve kaydedilen metin
+    if settings.knowledge_cards_enabled:
+        answer = add_warning(answer, basis_cards(candidate, profile))
     tokens = len(model._llm._llm.tokenize(answer.encode("utf-8"), add_bos=False, special=False))
     turn.update(
         layer="answered",

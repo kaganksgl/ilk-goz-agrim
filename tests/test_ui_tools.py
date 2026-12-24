@@ -56,6 +56,13 @@ def test_copy_includes_question_and_disclaimer(qtbot, window):
     assert QUESTION in copied and "altıncı ayda" in copied and "tıbbi tavsiye değildir" in copied
 
 
+def test_card_warning_is_shown_and_saved_even_if_model_omits_it(qtbot, window):
+    window.fake.tokens = ["Kabarcıklar bir iki ", "haftada kabuklanıp ", "kendiliğinden iyileşir."]
+    ask(qtbot, window, "Kızım suçiçeği oldu")
+    assert "aspirin vermeyin" in window.bubbles()[-1].displayed_text()
+    assert "aspirin vermeyin" in window.store.load(window.conversation_id)[-1]["content"]
+
+
 def test_greeting_answer_can_only_be_copied(qtbot, window):
     ask(qtbot, window, "Teşekkür ederim")
     assert set(window.bubbles()[-1].actions) == {"copy"}

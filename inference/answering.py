@@ -87,6 +87,8 @@ _PREGNANCY_CARDS = {
     "gebelik-suresi", "bulanti", "bebek-hareketleri", "kalp-atisi", "cinsiyet", "gebelik-testleri",
     "gebelik-kontrolleri", "bebegin-boyu", "alkol-sigara", "kahve", "sac-boyasi", "folik-asit",
     "dogumun-baslamasi", "epidural", "dusuk", "dogum-korkusu", "hamile-kalma", "tup-bebek", "kan-uyusmazligi",
+    "gebelik-sekeri", "gebelik-testi", "rontgen-ve-ultrason", "makat-durusu", "plasenta-previa", "dis-gebelik",
+    "ikiz-gebelik", "amniyosentez", "hastane-cantasi", "dogum-suresi",
 }
 _PREGNANCY_TOPIC = re.compile(r"\b(gebe|hamile)")
 
@@ -158,6 +160,8 @@ def compare_age(age: Age, cards: Sequence[Card], question: str = "") -> list[str
             else:
                 verdict = "şu an tam bu dönemde"
             clause = _clause(card.text, m.start(), m.end())
+            if age.pregnancy and "doğumdan sonra" in clause.lower():
+                continue  # "Doğumdan sonraki 6–13. haftalarda şeker testi" gebelik haftası değildir
             # Aynı ifadede birden çok zaman varsa ("28. haftadan sonra rapor, 36. haftadan sonra kabul etmez")
             # hangisinin karşılaştırıldığı da yazılır.
             several = len(_CARD_TIME.findall(clause)) > 1
@@ -198,6 +202,21 @@ def basis_cards(history: Iterable[Message], profile: Profile | None = None) -> l
     if not questions or not has_direct_card(questions[-1], questions[:-1], profile_context=_context(profile)):
         return []
     return cards_for(history, profile)
+
+
+def add_warning(answer: str, cards: Sequence[Card]) -> str:
+    """Soruya en çok uyan kartın sabit uyarısını cevabın sonuna ekler; cevap zaten söylediyse eklemez.
+
+    Model bazı uyarıları kartta yazsa bile atlıyor: "ilaçtan söz etme" talimatı yüzünden suçiçeğinde ibuprofen
+    verilmemesi gerektiğini iki denemede de yazmadı (24.12.2026). Böyle cümleler kodla eklenir.
+    """
+    warning = cards[0].warning if cards else ""
+    if not warning or not answer.strip():
+        return answer
+    needed = _stems(warning)
+    if _overlap(needed, _stems(answer)) >= 0.8 * len(needed):
+        return answer
+    return f"{answer.rstrip()}\n\n**Önemli:** {warning}"
 
 
 def shows_basis(question: str, earlier: Sequence[str] = ()) -> bool:
