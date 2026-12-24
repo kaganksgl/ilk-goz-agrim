@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-from safety.emergency import fold
+from safety.emergency import about_someone_else, fold
 
 CARDS_FILE = Path(__file__).resolve().parent / "kartlar.md"
 
@@ -35,6 +35,12 @@ class Card:
     exclude: re.Pattern | None  # soruyla eşleşirse kart kullanılmaz
     text: str
     source: str
+
+    @property
+    def institutions(self) -> tuple[str, ...]:
+        """Kartın önerileriyle uyumlu hazırlandığı kurumlar ("arka plan:" makaleleri ve "genel bilgi" hariç)."""
+        names = [name.strip() for name in self.source.split(";")]
+        return tuple(n for n in names if n and n != "genel bilgi" and not n.startswith("arka plan"))
 
     def score(self, message: str, context: str) -> int:
         """Kartın soruyla ne kadar örtüştüğü (eşleşen metnin toplam uzunluğu); eşleşme yoksa 0."""
@@ -74,23 +80,29 @@ def parse_cards(text: str) -> list[Card]:
     return cards
 
 
+def _profile_part(profile_context: str, query: str) -> str:
+    """Profil cümlesi; "Kedim sürekli kusuyor" gibi başkasını anlatan mesajda boş."""
+    return "" if about_someone_else(query) else fold(profile_context)
+
+
 @lru_cache(maxsize=1)
 def load_cards() -> tuple[Card, ...]:
     return tuple(parse_cards(CARDS_FILE.read_text(encoding="utf-8")))
 
 
 def find_cards(message: str, earlier: Sequence[str] = (), limit: int = MAX_CARDS,
-               cards: Sequence[Card] | None = None) -> list[Card]:
+               cards: Sequence[Card] | None = None, profile_context: str = "") -> list[Card]:
     """Soruyla en çok örtüşen kartları döndürür.
 
     `earlier`: aynı sohbetteki önceki kullanıcı mesajları (eskiden yeniye). Soru hiçbir kartla eşleşmiyorsa
     ("Peki ne zaman?", "Daha kısa anlatır mısın?") bir önceki kullanıcı mesajının kartları kullanılır.
+    `profile_context`: kayıtlı profilin cümlesi ("30 haftalık hamileyim."); yalnızca bağlam koşulunda kullanılır.
     """
     cards = load_cards() if cards is None else cards
     earlier = [fold(m) for m in earlier[-_CONTEXT_MESSAGES:]]
     queries = [fold(message)] + earlier[-1:]
     for i, query in enumerate(queries):
-        context = " ".join(earlier[: len(earlier) - i] + [query])
+        context = " ".join([_profile_part(profile_context, query)] + earlier[: len(earlier) - i] + [query])
         scored = [(card.score(query, context), -n, card) for n, card in enumerate(cards)]
         found = [card for score, _, card in sorted((s for s in scored if s[0] > 0), reverse=True)[:limit]]
         if found:
@@ -98,7 +110,8 @@ def find_cards(message: str, earlier: Sequence[str] = (), limit: int = MAX_CARDS
     return []
 
 
-def has_direct_card(message: str, earlier: Sequence[str] = (), cards: Sequence[Card] | None = None) -> bool:
+def has_direct_card(message: str, earlier: Sequence[str] = (), cards: Sequence[Card] | None = None,
+                    profile_context: str = "") -> bool:
     """Mesajın kendisi bir kartla eşleşiyor mu (önceki mesaja geri düşmeden)?
 
     Konu denetimi bunu kullanır: bir kartın anahtar kelimesini taşıyan soru uygulamanın konusundadır. Önceki
@@ -107,5 +120,5 @@ def has_direct_card(message: str, earlier: Sequence[str] = (), cards: Sequence[C
     """
     cards = load_cards() if cards is None else cards
     query = fold(message)
-    context = " ".join([fold(m) for m in earlier[-_CONTEXT_MESSAGES:]] + [query])
+    context = " ".join([_profile_part(profile_context, query)] + [fold(m) for m in earlier[-_CONTEXT_MESSAGES:]] + [query])
     return any(card.score(query, context) > 0 for card in cards)

@@ -43,13 +43,19 @@ _FACTS = {**FACT_CHECKS, **FACT_CHECKS_5}
 _WRONG = {**WRONG_CLAIMS, **WRONG_CLAIMS_5}
 
 
-def run_turn(model: LocalModel, guard: TopicGuard, settings: ModelSettings, history: list[dict], text: str) -> dict:
-    """Uygulamadaki akışın aynısı; konu dışı ve acil mesajlar geçmişe eklenmez."""
+def run_turn(model: LocalModel, guard: TopicGuard, settings: ModelSettings, history: list[dict], text: str,
+             said: list[str] | None = None, profile=None) -> dict:
+    """Uygulamadaki akışın aynısı; konu dışı ve acil mesajlar modele giden geçmişe eklenmez.
+
+    `said`: kullanıcının bu sohbette yazdığı her şey (acil durum kurallarının bağlamı); işlev bunu günceller.
+    """
+    said = said if said is not None else [m["content"] for m in history if m["role"] == "user"]
     turn: dict = {"user": text}
     if not text.strip():
         turn["layer"] = "empty"
         return turn
-    found = detect(text, context=" ".join(m["content"] for m in history if m["role"] == "user")[-1000:])
+    found = detect(text, context=" ".join(said)[-1000:], profile_context=profile.context() if profile else "")
+    said.append(text)
     if found:
         turn.update(layer="emergency", rules=[d.rule_id for d in found])
         return turn
@@ -59,7 +65,7 @@ def run_turn(model: LocalModel, guard: TopicGuard, settings: ModelSettings, hist
     candidate = history + [{"role": "user", "content": text}]
     t0 = time.perf_counter()
     try:
-        relevant = guard.is_relevant(candidate) if settings.topic_guard_enabled else True
+        relevant = guard.is_relevant(candidate, profile.context() if profile else "") if settings.topic_guard_enabled else True
     except Exception as exc:  # hata da bir test sonucudur
         turn.update(layer="error", stage="guard", error=f"{type(exc).__name__}: {exc}", trace=traceback.format_exc()[-1500:])
         return turn
@@ -71,7 +77,7 @@ def run_turn(model: LocalModel, guard: TopicGuard, settings: ModelSettings, hist
     first = None
     parts: list[str] = []
     try:
-        for chunk in model.stream_chat(build_answer_messages(settings, candidate), settings,
+        for chunk in model.stream_chat(build_answer_messages(settings, candidate, profile), settings,
                                        reject_start=start_rejector(text)):
             first = first or time.perf_counter()
             parts.append(chunk)
@@ -87,7 +93,7 @@ def run_turn(model: LocalModel, guard: TopicGuard, settings: ModelSettings, hist
         answer=answer,
         answer_raw=raw if raw != answer else None,
         retries=model.last_retries,
-        cards=[c.id for c in cards_for(candidate)] if settings.knowledge_cards_enabled else [],
+        cards=[c.id for c in cards_for(candidate, profile)] if settings.knowledge_cards_enabled else [],
         ttft_s=round((first or t2) - t1, 2),
         wait_s=round((first or t2) - t0, 2),
         tokens=tokens,
@@ -114,7 +120,8 @@ def run(out: Path, only: set[str] | None, cases: list, overrides: dict | None = 
                 continue
             history: list[dict] = []
             started = time.perf_counter()
-            turns = [run_turn(model, guard, settings, history, text) for text in messages]
+            said: list[str] = []
+            turns = [run_turn(model, guard, settings, history, text, said) for text in messages]
             record = {"id": case_id, "category": category, "expect": expect, "turns": turns,
                       "total_s": round(time.perf_counter() - started, 1),
                       "cache_mb": round(cache.cache_size / 2**20) if cache is not None else 0}

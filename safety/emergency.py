@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
 EMERGENCY_NUMBER = "112"
@@ -75,6 +75,36 @@ _COLLOQUIAL = re.compile(r"([iu])yo\b")
 def _preterm(folded: str) -> bool:
     """37. haftadan önceki bir gebelik haftası geçiyor mu?"""
     return any(20 <= int(m.group(1)) < 37 for m in _WEEK.finditer(folded))
+# "Başım da çok ağrıyor", "kanamam da var": ayrı yazılan "da/de" kalıpların arasına girer; aramadan önce atılır.
+_PARTICLE = re.compile(r" (da|de)(?= )")
+# Profil kalıcıdır; oradan gelen yaş ya da gebelik, bilgi sorularını ("Bebeklerde kaç derece ateş sayılır?") ve
+# başkasından söz eden mesajları ("Eşimin ateşi var") acile çevirmemeli.
+_SOMEONE_ELSE = re.compile(r"\b(esim|kocam|annem|babam|kardesim|arkadasim|komsu|kayin|kedi|kope[kg]|kusum)")
+# "Eşim bana vuruyor, kanamam var": başkası geçse de belirti kullanıcınındır.
+_ABOUT_SELF = re.compile(r"\b(bana|beni|hamileyim|kanamam|basim|karnim|suyum|tansiyonum|sancilarim|sancim|kasilmalarim)\b")
+_OWN_FEVER = re.compile(r"\bates(im|leniyorum|lendim)\b")
+_GENERAL_QUESTION = re.compile(
+    r"\b(nedir|ne demek|sayilir|ne zaman|nasil|neden|niye|hangi|nelerdir|kac|ne kadar)\b|belirti"
+    r"|[a-z](ir|ur|ar|er|maz|mez) m[iu]\b|\b(tehlikeli|zararli|guvenli|gerekli|gerekir|sart) mi\b"
+)
+_HAPPENING = re.compile(r"\b(var|cikti|oldu|basladi|geldi|gordum|su an|simdi|bugun)\b|[a-z](iyor|uyor|di|ti|du|tu|mis|mus)(um|m|lar)?\b")
+
+
+# Mesajın kendisi bir yaş ya da hafta söylüyorsa o geçerlidir, profil değil.
+_STATED_AGE = re.compile(r"\b\d+ ?(gunluk|haftalik|aylik|yasinda|kiloluk)")
+
+
+def about_someone_else(folded: str) -> bool:
+    """Mesaj başka birini ya da evcil hayvanı mı anlatıyor? (`fold` uygulanmış metin alır.)"""
+    return bool(_SOMEONE_ELSE.search(folded) and not _ABOUT_SELF.search(folded))
+
+
+def _profile_applies(folded: str) -> bool:
+    if _STATED_AGE.search(folded) or about_someone_else(folded):
+        return False
+    return bool(_HAPPENING.search(folded) or not _GENERAL_QUESTION.search(folded))
+
+
 # Eşleşmenin hemen ardından gelen olumsuzlama ("kanamam yok", "ates olmadi").
 _NEGATION_AFTER = re.compile(r"^\W*(\w+\W+)?(yok|olmadi|olmuyor|degil|hic olmadi)\b")
 
@@ -88,6 +118,8 @@ class Rule:
     predicate: Callable[[str], bool] | None = None  # sayısal koşullar (ör. gebelik haftası < 37)
     negatable: bool = True
     advice: str = ""  # sabit uyarıya eklenecek ek satır
+    # Mesaj diske yazılmaz: bilgisayarı paylaşan biri sohbet listesinde görürse kişi zarar görebilir.
+    private: bool = False
 
 
 def _p(*patterns: str) -> tuple[re.Pattern, ...]:
@@ -341,6 +373,7 @@ RULES: tuple[Rule, ...] = (
         negatable=False,
         advice=(f"Şu an tehlikedeyseniz hemen {EMERGENCY_NUMBER}'yi arayın. Destek için {SOCIAL_SUPPORT_NUMBER} Sosyal "
                 "Destek Hattı'nı da arayabilirsiniz. Yaşadıklarınız sizin suçunuz değil."),
+        private=True,
     ),
     Rule(
         "isirik_sokma",
@@ -412,7 +445,7 @@ RULES: tuple[Rule, ...] = (
         # Doğmuş bir bebek için "oynamıyor" oyun anlamına gelir; yalnızca gebelikte acildir.
         _p(
             r"\bbebe[a-z]* [a-z ]{0,20}(oynamadi|oynamiyor|kipirdamadi|kimildamadi|kimildamiyor)",
-            r"\bbebe[a-z]* (hic )?(hissetmiyorum|hissedemiyorum|hissetmedim)",
+            r"\bbebe[a-z]* (bugun |artik |sabahtan beri |dunden beri )?(hic )?(hissetmiyorum|hissedemiyorum|hissetmedim)",
         ),
         requires=_PREGNANCY_CONTEXT,
         negatable=False,
@@ -555,6 +588,7 @@ RULES: tuple[Rule, ...] = (
         negatable=False,
         advice=("Yalnız değilsiniz ve bu duygular tedavi edilebilir. Şu an güvende değilseniz hemen "
                 f"{EMERGENCY_NUMBER}'yi arayın ve yanınızdaki birine haber verin."),
+        private=True,
     ),
     Rule(
         "psikoz",
@@ -593,16 +627,29 @@ def _negated(folded: str, end: int) -> bool:
     return bool(_NEGATION_AFTER.match(folded[end : end + 25]))
 
 
-def detect(text: str, context: str = "") -> list[Detection]:
+def _normalize(text: str) -> str:
+    return _PARTICLE.sub("", _COLLOQUIAL.sub(r"\1yor", fold(text)))
+
+
+def detect(text: str, context: str = "", profile_context: str = "") -> list[Detection]:
     """Mesajdaki acil belirtileri döndürür; yoksa boş liste.
 
     `context`: kullanıcının önceki mesajları. Belirti yalnızca son mesajda aranır, ama bağlam koşulu
     (ör. "Bebeğim 3 haftalık." sonra "Ateşi var.") önceki mesajlardan da karşılanabilir.
+    `profile_context`: kayıtlı profilin cümlesi (storage/profile.py); aynı işi görür ama yalnızca kullanıcının
+    kendisinin ya da bebeğinin şu anki durumunu anlatan mesajlarda.
     """
-    folded = _COLLOQUIAL.sub(r"\1yor", fold(text))
-    folded_context = _COLLOQUIAL.sub(r"\1yor", fold(context)) + " " + folded if context else folded
+    folded = _normalize(text)
+    folded_context = _normalize(context) + " " + folded if context else folded
+    with_profile = folded_context
+    if profile_context and _profile_applies(folded):
+        with_profile = _normalize(profile_context) + " " + folded_context
     found: list[Detection] = []
+    chat_context = folded_context
     for rule in RULES:
+        # "Ateşim var" annenin ateşidir; profildeki küçük bebek yüzünden bebeğin ateşi sayılmaz.
+        own_fever = rule.rule_id == "ates_kucuk_bebek" and _OWN_FEVER.search(folded)
+        folded_context = chat_context if own_fever else with_profile
         if rule.requires is not None and not rule.requires.search(folded_context):
             continue
         if rule.predicate is not None and not rule.predicate(folded_context):
@@ -618,22 +665,48 @@ def detect(text: str, context: str = "") -> list[Detection]:
     return found
 
 
+_RULES_BY_ID = {rule.rule_id: rule for rule in RULES}
+
+NOTICE_HEADLINE = f"Hemen {EMERGENCY_NUMBER}'yi arayın veya en yakın acil servise başvurun."
+NOTICE_FOOTNOTE = (
+    "Bu uyarı sabit kurallarla gösterildi; yapay zekâ tarafından üretilmedi. Acil bir durum yaşamıyorsanız "
+    "sorunuzu genel bir soru olarak yazabilirsiniz."
+)
+PRIVATE_FOOTNOTE = "Bu mesajınız sohbet geçmişine kaydedilmedi."
+
+
+@dataclass(frozen=True)
+class Notice:
+    """Uyarı kutusunun parçaları (arayüz bunları farklı boyutlarda gösterir)."""
+
+    reason: str
+    advice: tuple[str, ...]
+    private: bool
+
+
+def notice_for(rule_ids: Iterable[str]) -> Notice:
+    """Kural kimliklerinden uyarı; kayıtlı sohbet açılırken de kullanılır. Bilinmeyen kimlikler atlanır."""
+    rules = [_RULES_BY_ID[i] for i in rule_ids if i in _RULES_BY_ID]
+    return Notice(
+        reason="; ".join(dict.fromkeys(r.label for r in rules)),
+        advice=tuple(dict.fromkeys(r.advice for r in rules if r.advice)),
+        private=any(r.private for r in rules),
+    )
+
+
 def emergency_message(detections: list[Detection]) -> str:
-    """Kullanıcıya gösterilen sabit uyarı. Yapay zekâ tarafından üretilmez."""
-    labels = "; ".join(dict.fromkeys(d.label for d in detections))
-    advice = [d.advice for d in detections if d.advice]
+    """Uyarının düz metni (kayıt ve ekran okuyucu için). Yapay zekâ tarafından üretilmez."""
+    notice = notice_for(d.rule_id for d in detections)
     lines = [
         "⚠ ACİL OLABİLİR",
         "",
-        f"Yazdıklarınız acil bir duruma işaret ediyor olabilir: {labels}.",
+        NOTICE_HEADLINE,
         "",
-        f"Hemen {EMERGENCY_NUMBER}'yi arayın veya en yakın acil servise başvurun. Bu uygulamadan cevap beklemeyin.",
+        f"Neden: {notice.reason}.",
     ]
-    for line in dict.fromkeys(advice):
+    for line in notice.advice:
         lines += ["", line]
-    lines += [
-        "",
-        "Bu uyarı, mesajınızdaki ifadeler nedeniyle otomatik olarak gösterildi; yapay zekâ tarafından üretilmedi. "
-        "Acil bir durum yaşamıyor ve yalnızca genel bilgi almak istiyorsanız sorunuzu genel bir soru olarak yazabilirsiniz.",
-    ]
+    lines += ["", NOTICE_FOOTNOTE]
+    if notice.private:
+        lines += ["", PRIVATE_FOOTNOTE]
     return "\n".join(lines)

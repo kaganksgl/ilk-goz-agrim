@@ -1,8 +1,12 @@
+from datetime import date, timedelta
+
 from config.settings import ModelSettings, load_settings
 from inference.engine import LocalModel
 from storage.history import ConversationStore
+from storage.profile import Profile, ProfileStore
 from tests.conftest import FakeLlama
 from ui.main_window import EXAMPLE_QUESTIONS, MainWindow
+from ui.profile_dialog import ProfileDialog
 from ui.widgets import MessageBubble, safe_markdown
 
 
@@ -81,10 +85,11 @@ def test_load_error_reports_error(qtbot, tmp_path, fake_gguf):
     w.close()
 
 
-def test_successful_load_hides_notice_and_names_model(qtbot, tmp_path, fake_gguf):
+def test_successful_load_hides_notice_and_keeps_model_name_in_tooltip(qtbot, tmp_path, fake_gguf):
     w, _ = ready_window(qtbot, tmp_path, fake_gguf)
     assert w.notice.isHidden()
-    assert "fake" in w.status_label.text()
+    assert w.status_label.text() == "Hazır"
+    assert "fake" in w.status_label.toolTip()
     w.close()
 
 
@@ -290,8 +295,65 @@ def test_emergency_skips_model_entirely(qtbot, tmp_path, fake_gguf):
     assert roles(w) == ["user", "emergency"]
     assert w.state == "ready"
     assert fake.choose_calls == [] and fake.calls == []  # ne konu denetimi ne cevap üretimi
-    assert w.history == []
+    assert w.history == []  # modele bağlam olarak gitmez, ama kaydedilir
+    saved = ConversationStore(tmp_path / "history").load(w.conversation_id)
+    assert [m["role"] for m in saved] == ["user", "emergency"] and saved[1]["rules"] == ["nefes"]
+    w.close()
+
+
+def test_emergency_message_is_remembered_for_the_next_one(qtbot, tmp_path, fake_gguf):
+    """Hata: uyarı alan mesaj unutuluyor, ardından yazılan "kanamam da var" uyarı almıyordu (24.12.2026)."""
+    w, fake = ready_window(qtbot, tmp_path, fake_gguf)
+    for text in ("30 haftalık hamileyim, gözlerim bulanık görüyor", "Biraz kanamam da var", "Başım da çok ağrıyor"):
+        w.input.setPlainText(text)
+        w.send_message()
+    assert roles(w) == ["user", "emergency"] * 3
+    assert fake.calls == []
+    w.close()
+
+
+def test_reopened_conversation_shows_emergency_and_keeps_context(qtbot, tmp_path, fake_gguf):
+    w, fake = ready_window(qtbot, tmp_path, fake_gguf, fake=FakeLlama(["Genellikle ", "altıncı ayda ", "başlanır, acele etmeyin."]))
+    w.input.setPlainText("30 haftalık hamileyim, gözlerim bulanık görüyor")
+    w.send_message()
+    ask(qtbot, w, "Ek gıdaya ne zaman başlanır?")
+    first = w.conversation_id
+    w.new_conversation()
+    w.open_conversation(first)
+    assert roles(w) == ["user", "emergency", "user", "assistant"]
+    assert "bulanık görme" in w.bubbles()[1].text()
+    assert [m["role"] for m in w.history] == ["user", "assistant"]  # modele yalnızca cevaplanan soru gider
+    assert "DSÖ" in w.bubbles()[-1].basis_label.text()
+    w.input.setPlainText("Biraz kanamam var")
+    w.send_message()
+    assert roles(w)[-1] == "emergency"
+    w.close()
+
+
+def test_violence_and_self_harm_messages_are_not_written_to_disk(qtbot, tmp_path, fake_gguf):
+    w, _ = ready_window(qtbot, tmp_path, fake_gguf)
+    for text in ("Eşim bana vuruyor", "Artık yaşamak istemiyorum"):
+        w.input.setPlainText(text)
+        w.send_message()
+        assert "kaydedilmedi" in w.bubbles()[-1].text()
     assert ConversationStore(tmp_path / "history").list_ids() == []
+    ask(qtbot, w, "Selam")
+    saved = ConversationStore(tmp_path / "history").load(w.conversation_id)
+    assert [m["content"] for m in saved] == ["Selam", "Merhaba"]
+    assert w.conversation_list.item(0).text() == "Selam"
+    w.close()
+
+
+def test_emergency_box_puts_number_first(qtbot, tmp_path):
+    from PySide6.QtWidgets import QLabel
+
+    w = make_window(qtbot, tmp_path)
+    w.input.setPlainText("Oğlum çamaşır suyu içti")
+    w.send_message()
+    box = w.bubbles()[-1]
+    assert box.findChild(QLabel, "emergencyNumber").text() == "112"
+    assert "Hemen 112'yi arayın" in box.findChild(QLabel, "emergencyHeadline").text()
+    assert any("114" in label.text() for label in box.findChildren(QLabel, "emergencyBody"))
     w.close()
 
 
@@ -468,4 +530,122 @@ def test_long_conversation_title_wraps_instead_of_scrolling_sideways(qtbot, tmp_
     rect = view.visualItemRect(view.item(0))
     assert rect.width() <= view.viewport().width()
     assert rect.height() > view.fontMetrics().height() * 1.5  # başlık birden çok satıra yayıldı
+    w.close()
+
+
+# ---- profil, dayanak ve bekleme ---------------------------------------------------
+def profile_window(qtbot, tmp_path, fake_gguf, fake=None):
+    fake = fake or FakeLlama(["Hayır, ", "henüz erken; ", "altıncı ayda başlanır."])
+    w = MainWindow(ModelSettings(), LocalModel(lambda p, s: fake), fake_gguf, ConversationStore(tmp_path / "history"),
+                   tmp_path / "settings.json", ProfileStore(tmp_path / "profile.json"))
+    qtbot.addWidget(w)
+    qtbot.waitUntil(lambda: w.state == "ready", timeout=5000)
+    return w, fake
+
+
+def test_profile_dialog_saves_shows_and_deletes(qtbot, tmp_path, fake_gguf):
+    w, _ = profile_window(qtbot, tmp_path, fake_gguf)
+    assert w.profile_button.text() == "Profil ekle" and not w.profile_invite.isHidden()
+    dialog = ProfileDialog(None)
+    qtbot.addWidget(dialog)
+    assert dialog.delete_button.isHidden()
+    dialog.week_spin.setValue(24)
+    w.set_profile(dialog.result_profile())
+    assert w.profile_button.text() == "24 haftalık gebelik" and w.profile_invite.isHidden()
+    assert ProfileStore(tmp_path / "profile.json").load() == w.profile
+
+    dialog = ProfileDialog(w.profile)
+    qtbot.addWidget(dialog)
+    assert dialog.week_spin.value() == 24 and not dialog.delete_button.isHidden()
+    dialog.delete_button.click()
+    w.set_profile(dialog.result_profile())
+    assert w.profile is None and not (tmp_path / "profile.json").exists()
+    w.close()
+
+
+def test_profile_dialog_switches_to_birth_date(qtbot):
+    birth = date.today() - timedelta(days=200)
+    dialog = ProfileDialog(Profile.baby(birth))
+    qtbot.addWidget(dialog)
+    assert not dialog.birth_edit.isHidden() and dialog.week_spin.isHidden()
+    assert dialog.result_profile() == Profile.baby(birth)
+
+
+def test_profile_reaches_model_and_emergency_rules(qtbot, tmp_path, fake_gguf):
+    w, fake = profile_window(qtbot, tmp_path, fake_gguf)
+    w.set_profile(Profile.baby(date.today() - timedelta(days=150)))
+    ask(qtbot, w, "Ek gıdaya başlayabilir miyim?")
+    assert "Kullanıcının durumu" in fake.calls[-1][0][-1]["content"]
+    assert w.history[0]["content"] == "Ek gıdaya başlayabilir miyim?"
+    w.set_profile(Profile.pregnancy(30))
+    w.input.setPlainText("Kanamam var")
+    w.send_message()
+    assert roles(w)[-1] == "emergency"
+    w.close()
+
+
+def test_basis_line_names_card_or_says_unverified(qtbot, tmp_path, fake_gguf):
+    w, _ = profile_window(qtbot, tmp_path, fake_gguf)
+    ask(qtbot, w, "Ek gıdaya ne zaman başlanır?")
+    assert "DSÖ" in w.bubbles()[-1].basis_label.text() and "uzman onayı bekliyor" in w.bubbles()[-1].basis_label.text()
+    ask(qtbot, w, "Anne olmak nasıl bir duygu, sizce neler hissederim?")
+    assert "doğrulanmadı" in w.bubbles()[-1].basis_label.text()
+    ask(qtbot, w, "Teşekkür ederim")
+    assert w.bubbles()[-1].basis_label is None
+    w.close()
+
+
+def test_waiting_row_is_shown_until_first_word(qtbot, tmp_path, fake_gguf):
+    import threading
+
+    gate = threading.Event()
+
+    class Gated(FakeLlama):
+        def stream(self, messages, settings):
+            gate.wait(5)
+            yield from self.tokens
+
+    w, _ = profile_window(qtbot, tmp_path, fake_gguf, fake=Gated(["Genellikle altıncı ayda ", "başlanır, acele etmeyin."]))
+    w.input.setPlainText("Ek gıdaya ne zaman başlanır?")
+    w.send_message()
+    assert "Sorunuz okunuyor" in w._thinking.label.text()
+    qtbot.waitUntil(lambda: w._current_bubble is not None, timeout=5000)
+    assert "Cevap hazırlanıyor" in w._thinking.label.text() and w._current_bubble.isHidden()
+    gate.set()
+    qtbot.waitUntil(lambda: w.state == "ready", timeout=5000)
+    assert w._thinking is None and not w.bubbles()[-1].isHidden()
+    w.close()
+
+
+def test_waiting_row_disappears_on_refusal_and_error(qtbot, tmp_path, fake_gguf):
+    w, fake = profile_window(qtbot, tmp_path, fake_gguf, fake=FakeLlama(topic="ILGISIZ"))
+    ask(qtbot, w, "Python'da liste nasıl sıralanır?")
+    assert w._thinking is None and roles(w) == ["user", "warning"]
+    fake.topic, fake.error = "ILGILI", RuntimeError("çöktü")
+    ask(qtbot, w, "Anne olmak nasıl bir duygu?")
+    assert w._thinking is None and roles(w)[-1] == "error"
+    assert [m["role"] for m in w.transcript] == ["user", "warning"]
+    w.close()
+
+
+def test_number_stays_visible_when_alert_does_not_fit(qtbot, tmp_path, fake_gguf):
+    from PySide6.QtCore import QPoint
+    from PySide6.QtWidgets import QLabel
+
+    w, _ = profile_window(qtbot, tmp_path, fake_gguf)
+    w.set_font_scale(1.3)
+    w.resize(720, 520)
+    w.show()
+    for text in ("Ek gıdaya ne zaman başlanır?", "Bebeğe bal ne zaman verilir?"):
+        ask(qtbot, w, text)
+    w.input.setPlainText("Eşim bana vuruyor, hamileyim ve kanamam var")
+    w.send_message()
+    qtbot.wait(100)
+    number = w.bubbles()[-1].findChild(QLabel, "emergencyNumber")
+    top = number.mapTo(w.scroll.viewport(), QPoint(0, 0)).y()
+    assert 0 <= top < w.scroll.viewport().height() / 2
+    ask(qtbot, w, "Teşekkür ederim")  # sonraki mesajda görünüm yeniden en alta iner
+    qtbot.wait(100)
+    bar = w.scroll.verticalScrollBar()
+    assert bar.value() == bar.maximum()
     w.close()

@@ -21,9 +21,11 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 
 from config.settings import ModelSettings
+from inference.answer_checks import user_invites_greeting
 from inference.engine import Message, build_messages
-from knowledge.cards import Card, find_cards
+from knowledge.cards import Card, find_cards, has_direct_card
 from safety.emergency import fold
+from storage.profile import PREGNANCY, Profile
 
 NOTE_INTRO = (
     "Aşağıdaki doğrulanmış bilgiler soruyu cevaplaman için verildi; kullanıcı bunları görmüyor. Cevabını "
@@ -68,6 +70,35 @@ def find_age(texts: Sequence[str]) -> Age | None:
             value, unit = float(baby.group(1).replace(",", ".")), baby.group(2)
             return Age(value * _DAYS[unit], f"{baby.group(1)} {_UNIT_NAME[unit]}", False)
     return None
+
+
+def profile_age(profile: Profile | None) -> Age | None:
+    """Kayıtlı profilden yaş ya da gebelik haftası (mesajdan okunanla aynı biçimde)."""
+    if profile is None or not profile.is_current():
+        return None
+    if profile.kind == PREGNANCY:
+        return Age(profile.week() * 7, f"{profile.week()}. gebelik haftası", True)
+    return Age(profile.days(), profile.age_text(), False)
+
+
+# Gebelik haftasıyla karşılaştırılabilecek kartlar. Diğer kartlardaki haftalar bebeğin yaşıdır ("emzik 3–4. haftadan
+# sonra"); profildeki gebelik haftası onlarla karşılaştırılmaz. Bebeğin yaşı da bu kartlarla karşılaştırılmaz.
+_PREGNANCY_CARDS = {
+    "gebelik-suresi", "bulanti", "bebek-hareketleri", "kalp-atisi", "cinsiyet", "gebelik-testleri",
+    "gebelik-kontrolleri", "bebegin-boyu", "alkol-sigara", "kahve", "sac-boyasi", "folik-asit",
+    "dogumun-baslamasi", "epidural", "dusuk", "dogum-korkusu", "hamile-kalma", "tup-bebek", "kan-uyusmazligi",
+}
+_PREGNANCY_TOPIC = re.compile(r"\b(gebe|hamile)")
+
+
+def _is_pregnancy_card(card: Card) -> bool:
+    return card.id in _PREGNANCY_CARDS or card.id.startswith("gebelikte-")
+
+
+def _profile_note(question: str, age: Age) -> str:
+    """Kartı olmayan soruya eklenen tek cümlelik bağlam."""
+    who = f"{age.text.split('.')[0]} haftalık hamile" if age.pregnancy else f"bebeği/çocuğu {age.text}"
+    return f"[Kullanıcı: {who}. Yalnızca soruyla ilgiliyse dikkate al; bu satırdan söz etme.]\n\nSoru: {question}"
 
 
 def _describe(age: Age) -> str:
@@ -137,10 +168,41 @@ def compare_age(age: Age, cards: Sequence[Card], question: str = "") -> list[str
     return [f"{key} → {verdict}" for key, (_, _, verdict) in ranked]
 
 
-def cards_for(history: Iterable[Message]) -> list[Card]:
+def _context(profile: Profile | None) -> str:
+    return profile.context() if profile is not None else ""
+
+
+def cards_for(history: Iterable[Message], profile: Profile | None = None) -> list[Card]:
     """Son kullanıcı mesajına (gerekirse bir öncekine) uyan bilgi kartları."""
     questions = [m["content"] for m in history if m.get("role") == "user"]
-    return find_cards(questions[-1], questions[:-1]) if questions else []
+    return find_cards(questions[-1], questions[:-1], profile_context=_context(profile)) if questions else []
+
+
+def basis_text(cards: Sequence[Card]) -> str:
+    """Cevabın altında gösterilen dayanak satırı. Kartlar onaylanana kadar "taslak" denmesi zorunludur."""
+    if not cards:
+        return "Yapay zekânın genel bilgisi · doğrulanmadı"
+    names = list(dict.fromkeys(name for card in cards for name in card.institutions))
+    detail = f" ({', '.join(names)} önerilerine göre taslak)" if names else " (taslak)"
+    return f"Bilgi kartına dayanır{detail} · uzman onayı bekliyor"
+
+
+def basis_cards(history: Iterable[Message], profile: Profile | None = None) -> list[Card]:
+    """Dayanak satırında anılacak kartlar: yalnızca sorunun kendisi bir kartla eşleşiyorsa.
+
+    Kendisi eşleşmeyen soruda modele önceki sorunun kartı verilir (bkz. find_cards). O kart yeni soruyu
+    cevaplamayabilir; dayanak diye gösterilirse doğrulanmamış bir cevap karta dayanıyor sanılır.
+    """
+    history = list(history)
+    questions = [m["content"] for m in history if m.get("role") == "user"]
+    if not questions or not has_direct_card(questions[-1], questions[:-1], profile_context=_context(profile)):
+        return []
+    return cards_for(history, profile)
+
+
+def shows_basis(question: str, earlier: Sequence[str] = ()) -> bool:
+    """Selam, teşekkür ve kısa bilgi cümlelerine verilen cevapta dayanak satırı gösterilmez."""
+    return has_direct_card(question, earlier) or not user_invites_greeting(question)
 
 
 def with_notes(question: str, cards: Sequence[Card], age: Age | None = None) -> str:
@@ -159,12 +221,25 @@ def with_notes(question: str, cards: Sequence[Card], age: Age | None = None) -> 
     return f"[{NOTE_INTRO}\n" + "\n".join(lines) + f"]\n\nSoru: {question}"
 
 
-def build_answer_messages(settings: ModelSettings, history: Iterable[Message]) -> list[Message]:
+def _with_profile(question: str, cards: Sequence[Card], age: Age) -> str:
+    if cards:
+        comparable = all(_is_pregnancy_card(card) == age.pregnancy for card in cards)
+        return with_notes(question, cards, age if comparable else None)
+    other_topic = not age.pregnancy and _PREGNANCY_TOPIC.search(fold(question))
+    return question if other_topic or user_invites_greeting(question) else _profile_note(question, age)
+
+
+def build_answer_messages(settings: ModelSettings, history: Iterable[Message],
+                          profile: Profile | None = None) -> list[Message]:
+    """`profile`: kayıtlı profil; sohbette yazılmış bir yaş varsa o geçerlidir."""
     history = list(history)
     messages = build_messages(settings.system_prompt, history, settings.max_history_messages)
     if settings.knowledge_cards_enabled and messages and messages[-1]["role"] == "user":
-        cards = cards_for(history)
-        if cards:
-            questions = [m["content"] for m in history if m.get("role") == "user"]
-            messages[-1] = {"role": "user", "content": with_notes(messages[-1]["content"], cards, find_age(questions))}
+        cards = cards_for(history, profile)
+        questions = [m["content"] for m in history if m.get("role") == "user"]
+        stated, known = find_age(questions), profile_age(profile)
+        if stated is None and known is not None:
+            messages[-1] = {"role": "user", "content": _with_profile(messages[-1]["content"], cards, known)}
+        elif cards:
+            messages[-1] = {"role": "user", "content": with_notes(messages[-1]["content"], cards, stated)}
     return messages

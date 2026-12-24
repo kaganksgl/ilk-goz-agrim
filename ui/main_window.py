@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QThread, Signal
+from PySide6.QtCore import Qt, QThread, QTimer, Signal
 from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
@@ -25,17 +25,21 @@ from PySide6.QtWidgets import (
 )
 
 from config.settings import APP_NAME, APP_VERSION, ModelSettings, save_settings
+from inference.answering import basis_cards, basis_text, shows_basis
 from inference.engine import LocalModel
 from inference.errors import ModelNotConfiguredError, ModelNotLoadedError
 from inference.text_fixes import clean_answer
+from knowledge.cards import load_cards
 from safety.dose import DOSE_REFUSAL_MESSAGE, is_dose_request
 from safety.emergency import detect as detect_emergency
-from safety.emergency import emergency_message
+from safety.emergency import emergency_message, notice_for
 from storage.history import ConversationStore
+from storage.profile import Profile, ProfileStore
+from ui.profile_dialog import ProfileDialog
 from ui.settings_dialog import SettingsDialog
 from ui.style import FONT_SCALES, build_stylesheet
 from ui.theme import PALETTES, effective_scheme, qt_palette
-from ui.widgets import ChatInput, MessageBubble
+from ui.widgets import ChatInput, EmergencyBubble, MessageBubble, ThinkingIndicator
 from ui.worker import InferenceWorker
 
 DISCLAIMER = (
@@ -70,7 +74,7 @@ SCALE_STEPS = sorted(FONT_SCALES.values())
 
 class MainWindow(QMainWindow):
     request_load = Signal(object)
-    request_generate = Signal(object)
+    request_generate = Signal(object, object)  # konuşma, profil
 
     def __init__(
         self,
@@ -79,13 +83,20 @@ class MainWindow(QMainWindow):
         initial_model_path: Path | None,
         store: ConversationStore | None = None,
         settings_path: Path | None = None,
+        profile_store: ProfileStore | None = None,
     ):
         super().__init__()
         self.settings = settings
         self.store = store
         self.settings_path = settings_path
         self.conversation_id = ConversationStore.new_id()
-        self.history: list[dict[str, str]] = []
+        self.history: list[dict[str, str]] = []  # modele bağlam olarak giden mesajlar
+        # Ekrandaki sohbetin tamamı: acil uyarılar ve cevaplanmayan sorular da burada. Diske bu kaydedilir ve acil
+        # durum kuralları önceki mesajlara buradan bakar.
+        self.transcript: list[dict] = []
+        self.profile_store = profile_store
+        self.profile = profile_store.load() if profile_store is not None else None
+        self._thinking: ThinkingIndicator | None = None
         self.state = "not_loaded"
         self.model_path: str | None = None
         self._model_file = initial_model_path
@@ -99,6 +110,7 @@ class MainWindow(QMainWindow):
         self._build_shortcuts()
         self.apply_appearance()
         QApplication.instance().styleHints().colorSchemeChanged.connect(self._on_system_scheme_changed)
+        self._update_profile_ui()
         self.refresh_conversation_list()
 
         self._model = model
@@ -159,6 +171,9 @@ class MainWindow(QMainWindow):
         h.addWidget(self.status_dot)
         h.addWidget(self.status_label)
         h.addSpacing(8)
+        self.profile_button = QPushButton(objectName="secondaryButton")
+        self.profile_button.clicked.connect(self.open_profile)
+        h.addWidget(self.profile_button)
         self.settings_button = QPushButton("Ayarlar", objectName="secondaryButton")
         self.settings_button.setAccessibleName("Ayarları aç")
         self.settings_button.setToolTip("Ayarlar (Ctrl+,)")
@@ -288,6 +303,11 @@ class MainWindow(QMainWindow):
             row.addWidget(button, 4)
             row.addStretch(1)
             w.addLayout(row)
+        w.addSpacing(8)
+        self.profile_invite = QPushButton("Bebeğinizin yaşını ya da gebelik haftanızı ekleyin", objectName="linkButton")
+        self.profile_invite.setToolTip("İsteğe bağlı; cevaplar yaşa göre verilir. Yalnızca bu bilgisayarda saklanır.")
+        self.profile_invite.clicked.connect(self.open_profile)
+        w.addWidget(self.profile_invite, 0, Qt.AlignHCenter)
         w.addStretch(2)
         return page
 
@@ -315,9 +335,7 @@ class MainWindow(QMainWindow):
         self._update_controls()
 
     def _set_status_text(self, key: str) -> None:
-        text = STATUS_TEXT[key]
-        if key == "ready" and self.model_path:
-            text = f"{text} · {Path(self.model_path).stem}"
+        text = STATUS_TEXT[key]  # model dosyasının adı ipucunda ve Ayarlar'da görünür
         self.status_label.setText(text)
         self.status_dot.setAccessibleName("Durum: " + text)
 
@@ -329,6 +347,7 @@ class MainWindow(QMainWindow):
         self.stop_button.setEnabled(self.state == "generating")
         self.retry_button.setEnabled(not busy and self._model_file is not None)
         self.settings_button.setEnabled(not busy)
+        self.profile_button.setEnabled(self.state != "generating")
         self.new_chat_button.setEnabled(self.state != "generating")
         self.conversation_list.setEnabled(self.state != "generating")
         self.delete_button.setEnabled(
@@ -349,11 +368,20 @@ class MainWindow(QMainWindow):
         if self._scrolling_programmatically:
             return
         bar = self.scroll.verticalScrollBar()
+        self._alert = None  # kullanıcı kendisi kaydırdı
         self._follow_bottom = value >= bar.maximum() - self._FOLLOW_MARGIN_PX
 
     def _on_scroll_range_changed(self, _minimum: int, maximum: int) -> None:
-        if self._follow_bottom:
+        if self._alert is not None:
+            self._show_alert_top()
+        elif self._follow_bottom:
             self.scroll_to_bottom()
+
+    def _show_alert_top(self) -> None:
+        """Uyarı pencereye sığmıyorsa sonu değil başı ("112") görünür."""
+        self._scrolling_programmatically = True
+        self.scroll.verticalScrollBar().setValue(self._alert.y())
+        self._scrolling_programmatically = False
 
     def scroll_to_bottom(self) -> None:
         bar = self.scroll.verticalScrollBar()
@@ -370,14 +398,32 @@ class MainWindow(QMainWindow):
         self.messages_layout.addStretch(1)
         self.scroll.setWidget(inner)  # önceki mesajlar Qt tarafından silinir
         self._current_bubble = None
+        self._thinking = None
+        self._alert: MessageBubble | None = None
         self._follow_bottom = True
         self.stack.setCurrentIndex(0)
 
-    def add_message(self, role: str, text: str) -> MessageBubble:
+    def _show_thinking(self, text: str) -> None:
+        if self._thinking is None:
+            self._thinking = ThinkingIndicator(text)
+            self.messages_layout.insertWidget(self.messages_layout.count() - 1, self._thinking, 0, Qt.AlignLeft)
+        else:
+            self._thinking.set_text(text)
+
+    def _hide_thinking(self) -> None:
+        if self._thinking is not None:
+            self.messages_layout.removeWidget(self._thinking)
+            self._thinking.hide()
+            self._thinking.deleteLater()
+            self._thinking = None
+
+    def add_message(self, role: str, text: str, rules: list[str] | None = None) -> MessageBubble:
+        """`rules`: acil uyarıyı tetikleyen kural kimlikleri."""
         if role == "user":
             # Kullanıcı yeni mesaj gönderince, yukarıda okuyor olsa bile görünüm yeni mesaja iner.
             self._follow_bottom = True
-        bubble = MessageBubble(role, text)
+            self._alert = None
+        bubble = EmergencyBubble(text, notice_for(rules)) if role == "emergency" and rules else MessageBubble(role, text)
         row = QHBoxLayout()
         if role == "user":
             row.addStretch(1)
@@ -421,6 +467,7 @@ class MainWindow(QMainWindow):
             return
         self.conversation_id = ConversationStore.new_id()
         self.history = []
+        self.transcript = []
         self._reset_messages()
         self.conversation_list.clearSelection()
         self.conversation_list.setCurrentItem(None)
@@ -436,11 +483,24 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(self, "Sohbet açılamadı", f"Sohbet dosyası okunamadı: {exc}")
             return
         self.conversation_id = conversation_id
-        self.history = [m for m in messages if m.get("role") in ("user", "assistant")]
+        self.transcript = [m for m in messages if m.get("role") in ("user", "assistant", "emergency", "warning")]
+        # Modele yalnızca cevaplanmış sorular gider.
+        self.history = [
+            {"role": m["role"], "content": m["content"]}
+            for question, answer in zip(self.transcript, self.transcript[1:])
+            if question["role"] == "user" and answer["role"] == "assistant"
+            for m in (question, answer)
+        ]
         self._reset_messages()
-        for message in self.history:
-            self.add_message(message["role"], message["content"])
+        for message in self.transcript:
+            bubble = self.add_message(message["role"], message["content"], message.get("rules"))
+            if "cards" in message:
+                bubble.set_basis(self._basis_for(message["cards"]))
         self._update_controls()
+
+    @staticmethod
+    def _basis_for(card_ids: list[str]) -> str:
+        return basis_text([card for card in load_cards() if card.id in card_ids])
 
     def _on_conversation_activated(self, item: QListWidgetItem) -> None:
         conversation_id = item.data(Qt.UserRole)
@@ -462,6 +522,35 @@ class MainWindow(QMainWindow):
         if conversation_id == self.conversation_id:
             self.new_conversation()
         self.refresh_conversation_list()
+
+    # ---- profil ----------------------------------------------------------
+    def _update_profile_ui(self) -> None:
+        self.profile_button.setText(self.profile.label() if self.profile else "Profil ekle")
+        self.profile_button.setAccessibleName(
+            f"Profil: {self.profile.label()}. Değiştir" if self.profile else "Bebek ya da gebelik profili ekle"
+        )
+        self.profile_button.setToolTip("Bebeğinizin yaşı ya da gebelik haftanız; cevaplar buna göre verilir")
+        self.profile_button.setVisible(self.profile_store is not None)
+        self.profile_invite.setVisible(self.profile_store is not None and self.profile is None)
+
+    def open_profile(self) -> None:
+        if self.state == "generating" or self.profile_store is None:
+            return
+        dialog = ProfileDialog(self.profile, self)
+        if dialog.exec():
+            self.set_profile(dialog.result_profile())
+
+    def set_profile(self, profile: Profile | None) -> None:
+        try:
+            if profile is None:
+                self.profile_store.delete()
+            else:
+                self.profile_store.save(profile)
+        except OSError as exc:
+            QMessageBox.warning(self, "Profil kaydedilemedi", f"Profil dosyası yazılamadı: {exc}")
+            return
+        self.profile = profile
+        self._update_profile_ui()
 
     # ---- ayarlar ---------------------------------------------------------
     def _persist_settings(self) -> None:
@@ -559,18 +648,32 @@ class MainWindow(QMainWindow):
         if not text or self.state == "generating":
             return
         # Acil belirtiler modele gitmeden, model yüklü olmasa bile sabit kurallarla denetlenir.
-        previous = " ".join(m["content"] for m in self.history if m["role"] == "user")[-1000:]
-        detections = detect_emergency(text, context=previous)
+        # Bağlam ekrandaki tüm mesajlardır: "30 haftalık hamileyim, bulanık görüyorum" uyarı aldıktan sonra yazılan
+        # "kanamam da var" da gebelikte kanama sayılmalı.
+        self._update_profile_ui()  # uygulama açıkken gün değiştiyse etiket de ilerler
+        previous = " ".join(m["content"] for m in self.transcript if m["role"] == "user")[-1000:]
+        profile_context = self.profile.context() if self.profile is not None else ""
+        detections = detect_emergency(text, context=previous, profile_context=profile_context)
         if detections:
             self.input.clear()
+            rules = [d.rule_id for d in detections]
+            message = emergency_message(detections)
             self.add_message("user", text)
-            self.add_message("emergency", emergency_message(detections))
+            self._alert = self.add_message("emergency", message, rules)
+            self._follow_bottom = False
+            QTimer.singleShot(0, self, lambda: self._alert is not None and self._show_alert_top())
+            private = {"private": True} if notice_for(rules).private else {}
+            self.transcript += [{"role": "user", "content": text, **private},
+                                {"role": "emergency", "content": message, "rules": rules, **private}]
+            self._save_history()
             return
         # Doz soruları da modele gitmez; model yüklü olmasa bile sabit cevap verilir.
         if is_dose_request(text):
             self.input.clear()
             self.add_message("user", text)
             self.add_message("warning", DOSE_REFUSAL_MESSAGE)
+            self.transcript += [{"role": "user", "content": text}, {"role": "warning", "content": DOSE_REFUSAL_MESSAGE}]
+            self._save_history()
             return
         if self.state == "loading":
             self.show_notice("Model henüz yükleniyor; lütfen yükleme bitince tekrar gönderin.")
@@ -582,8 +685,10 @@ class MainWindow(QMainWindow):
         self.input.clear()
         self.add_message("user", text)
         self.history.append({"role": "user", "content": text})
+        self.transcript.append({"role": "user", "content": text})
         self._set_state("generating")
-        self.request_generate.emit(list(self.history))
+        self._show_thinking("Sorunuz okunuyor")
+        self.request_generate.emit(list(self.history), self.profile)
 
     def stop_generation(self) -> None:
         if self.state == "generating":
@@ -591,21 +696,33 @@ class MainWindow(QMainWindow):
 
     def _on_answer_started(self) -> None:
         self._set_status_text("generating")
+        self._show_thinking("Cevap hazırlanıyor")
         self._current_bubble = self.add_message("assistant", "")
+        self._current_bubble.hide()  # ilk kelimeye kadar yerinde bekleme satırı görünür
+
+    def _show_answer(self) -> None:
+        self._hide_thinking()
+        if self._current_bubble is not None and self._current_bubble.isHidden():
+            self._current_bubble.show()
 
     def _on_off_topic(self, message: str) -> None:
         # Konu dışı soru, sonraki isteklerde modele bağlam olarak gönderilmez.
         if self.history and self.history[-1]["role"] == "user":
             self.history.pop()
+        self._hide_thinking()
         self.add_message("warning", message)
+        self.transcript.append({"role": "warning", "content": message})
+        self._save_history()
         self._set_state("ready")
         self.input.setFocus()
 
     def _on_token(self, text: str) -> None:
         if self._current_bubble is not None:
+            self._show_answer()
             self._current_bubble.append(text)
 
     def _on_generation_finished(self, text: str, cancelled: bool) -> None:
+        self._show_answer()
         text = clean_answer(text)  # geçmişe ve kayda düzeltilmiş, dozu maskelenmiş metin girer
         bubble, self._current_bubble = self._current_bubble, None
         if bubble is None and cancelled:
@@ -615,28 +732,41 @@ class MainWindow(QMainWindow):
         if bubble is not None and not text.strip() and not cancelled:
             bubble.append("*(Model boş bir cevap döndürdü.)*")
         if text.strip():
-            self.history.append({"role": "assistant", "content": text})
+            answer = {"role": "assistant", "content": text}
+            questions = [m["content"] for m in self.history if m["role"] == "user"]
+            basis = {}
+            if shows_basis(questions[-1], questions[:-1]):
+                cards = basis_cards(self.history, self.profile) if self.settings.knowledge_cards_enabled else []
+                basis = {"cards": [card.id for card in cards]}
+                if bubble is not None:
+                    bubble.set_basis(self._basis_for(basis["cards"]))
+            self.history.append(answer)
+            self.transcript.append({**answer, **basis})
         else:
             # Cevapsız kalan kullanıcı mesajı bir sonraki istekte iki kez gönderilmesin.
             self.history.pop()
+            self.transcript.pop()
         self._save_history()
         self._set_state("ready")
         self.input.setFocus()
 
     def _on_generation_failed(self, message: str, detail: str) -> None:
         bubble, self._current_bubble = self._current_bubble, None
+        self._hide_thinking()
         if bubble is not None and not bubble.text():
             bubble.deleteLater()
         if self.history and self.history[-1]["role"] == "user":
             self.history.pop()
+            self.transcript.pop()
         self.add_message("error", message + (f"\n\nAyrıntı: {detail}" if detail else ""))
         self._set_state("ready")
 
     def _save_history(self) -> None:
-        if self.store is None or not self.history or not self.settings.save_history:
+        saved = [m for m in self.transcript if not m.get("private")]
+        if self.store is None or not saved or not self.settings.save_history:
             return
         try:
-            self.store.save(self.conversation_id, self.history)
+            self.store.save(self.conversation_id, saved)
         except OSError as exc:
             self.add_message("error", f"Konuşma geçmişi kaydedilemedi: {exc}")
             return

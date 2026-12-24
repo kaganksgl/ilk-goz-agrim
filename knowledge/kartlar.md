@@ -183,7 +183,7 @@ uzman ilk üç ay geçtikten sonra boyatmayı, iyi havalandırılan bir ortamı 
 deriye değmeyen röfle gibi yöntemleri önerir.
 
 ## gebelikte-sislik
-anahtar: sis(me|lik|iyor|ti|kin)|odem
+anahtar: \bsis(me|lik|iyor|ti|kin)|\bodem(i|im|ler|li)?\b
 baglam: gebe|hamile
 kaynak: ACOG; NHS
 Gebelikte, özellikle son aylarda ayak ve bileklerde hafif şişlik (ödem) yaygındır ve çoğunlukla
@@ -200,7 +200,7 @@ tahıllar, baklagiller) yemek ve her gün yürüyüş yapmak yardımcı olur. M�
 kullanılmaz.
 
 ## gebelikte-asi
-anahtar: \basi(lar|si|yi|ya|dan|lari)?\b|asilan|asi (ol|yap)
+anahtar: \basi(lar|si|yi|ya|dan|lari)?\b|\basilan|\basi (ol|yap)
 baglam: gebe|hamile
 kaynak: Sağlık Bakanlığı; DSÖ
 Gebelikte tetanoz (tetanoz-difteri) aşısı Sağlık Bakanlığı takviminde yer alır ve yapılır. Grip aşısı

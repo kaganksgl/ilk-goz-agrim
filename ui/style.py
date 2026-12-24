@@ -59,6 +59,12 @@ QFrame[role="warning"] QLabel {{ color: {warn_text}; }}
 QFrame[role="emergency"] {{ background: {emergency_bg}; border: 2px solid {emergency_border}; border-radius: 8px; }}
 QFrame[role="emergency"] QLabel {{ color: {emergency_text}; font-weight: 600; }}
 QLabel#bubbleText {{ font-size: {body}px; }}
+QLabel#basisText {{ font-size: {small}px; color: {muted}; }}
+QLabel#thinkingText {{ font-size: {body}px; color: {muted}; }}
+QLabel#emergencyNumber {{ font-size: {number}px; font-weight: 700; color: {emergency_text}; }}
+QLabel#emergencyHeadline {{ font-size: {headline}px; font-weight: 700; }}
+QLabel#emergencyBody {{ font-size: {body}px; font-weight: 500; }}
+QLabel#emergencyNote {{ font-size: {small}px; font-weight: 400; }}
 
 QPlainTextEdit#input {{ background: {surface}; border: 1px solid {input_border}; border-radius: 10px;
                        padding: 8px; font-size: {body}px; color: {text}; }}
@@ -78,6 +84,8 @@ QPushButton#sendButton:disabled {{ background: {accent_disabled}; color: {accent
 QPushButton#secondaryButton {{ background: {surface}; color: {title}; border: 1px solid {title}; }}
 QPushButton#secondaryButton:hover {{ background: {hover}; }}
 QPushButton#secondaryButton:disabled {{ color: {disabled_text}; border-color: {border}; }}
+QPushButton#linkButton {{ background: transparent; color: {title}; border: none; text-decoration: underline; }}
+QPushButton#linkButton:hover {{ background: {hover}; }}
 QPushButton#dangerButton {{ background: {surface}; color: {danger}; border: 1px solid {danger}; }}
 QPushButton#dangerButton:disabled {{ color: {disabled_text}; border-color: {border}; }}
 QPushButton:focus {{ outline: none; border: 2px solid {focus}; }}
@@ -89,5 +97,6 @@ def build_stylesheet(scale: float = 1.0, colors: dict[str, str] = LIGHT) -> str:
         return round(size * scale)
 
     return _STYLESHEET.format(
-        title_px=px(22), welcome=px(20), body=px(14), body_s=px(13), small=px(12), **colors
+        title_px=px(22), welcome=px(20), body=px(14), body_s=px(13), small=px(12), number=px(46),
+        headline=px(18), **colors
     )

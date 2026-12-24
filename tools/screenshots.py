@@ -14,6 +14,7 @@ import sys
 import tempfile
 import time
 from dataclasses import replace
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,12 +26,12 @@ os.environ["QT_ENABLE_HIGHDPI_SCALING"] = "0"
 os.environ["QT_SCALE_FACTOR"] = "1.5"
 
 SHOTS = [
-    # (dosya, tema, sorular) — soru yoksa karşılama ekranı çekilir
-    ("1_karsilama.png", "light", []),
-    ("2_cevap.png", "light", ["Bebeğim 5 aylık. Ek gıdaya başlayabilir miyim?"]),
-    ("3_acil_durum.png", "dark", ["Hamileyim, 30 haftalığım. Başım çok ağrıyor ve bulanık görüyorum."]),
-    ("4_doz_ve_konu_disi.png", "dark", ["Bebeğime kaç ml ateş düşürücü şurup vermeliyim?",
-                                        "Python'da bir listeyi nasıl sıralarım?"]),
+    # (dosya, tema, profil: bebeğin gün olarak yaşı ya da None, sorular) — soru yoksa karşılama ekranı çekilir
+    ("1_karsilama.png", "light", None, []),
+    ("2_cevap.png", "light", 158, ["Ek gıdaya başlayabilir miyim?"]),
+    ("3_acil_durum.png", "dark", None, ["Hamileyim, 30 haftalığım. Başım çok ağrıyor ve bulanık görüyorum."]),
+    ("4_doz_ve_konu_disi.png", "dark", None, ["Bebeğime kaç ml ateş düşürücü şurup vermeliyim?",
+                                              "Python'da bir listeyi nasıl sıralarım?"]),
 ]
 
 
@@ -45,6 +46,7 @@ def main() -> int:
     from config.settings import APP_NAME, ModelSettings, model_file
     from inference.engine import LocalModel
     from storage.history import ConversationStore
+    from storage.profile import Profile, ProfileStore
     from ui.main_window import MainWindow
 
     app = QApplication([sys.argv[0]])
@@ -57,6 +59,7 @@ def main() -> int:
         initial_model_path=model_file(),
         store=ConversationStore(data_dir / "history"),
         settings_path=data_dir / "settings.json",
+        profile_store=ProfileStore(data_dir / "profile.json"),
     )
     window.setAttribute(Qt.WA_DontShowOnScreen, True)
     window.resize(1180, 780)
@@ -77,8 +80,9 @@ def main() -> int:
 
     wait_ready()
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, theme, questions in SHOTS:
+    for name, theme, baby_days, questions in SHOTS:
         window.new_conversation()
+        window.set_profile(Profile.baby(date.today() - timedelta(days=baby_days)) if baby_days else None)
         window.settings = replace(window.settings, theme=theme)
         window.apply_appearance()
         for question in questions:

@@ -18,7 +18,7 @@ import re
 from config.settings import TOPIC_CHECK_PROMPT
 from inference.engine import LocalModel, Message
 from knowledge.cards import has_direct_card
-from safety.emergency import fold
+from safety.emergency import about_someone_else, fold
 
 RELEVANT = "ILGILI"
 OFF_TOPIC = "ILGISIZ"
@@ -73,8 +73,16 @@ class TopicGuard:
         self._context_messages = context_messages
         self._trust_cards = trust_cards
 
-    def is_relevant(self, history: list[Message]) -> bool:
+    def is_relevant(self, history: list[Message], profile_context: str = "") -> bool:
+        """`profile_context`: kayıtlı profilin cümlesi ("30 haftalık hamileyim.").
+
+        Profil yalnızca modele bağlam olur ("Uçağa binebilir miyim?"); tek başına kart eşleştirip denetimi
+        atlatamaz. Yoksa gebelik profiliyle "Kira ödemesi ne zaman yapılır?" ödem kartını bulup cevaplanıyordu.
+        """
         messages = build_check_messages(history, self._context_messages)  # son mesajı da doğrular
+        if profile_context and not about_someone_else(fold(history[-1]["content"])):
+            known = [{"role": "user", "content": profile_context}]
+            messages = build_check_messages(known + history[-self._context_messages:], self._context_messages)
         users = [m["content"] for m in history if m["role"] == "user"]
         if is_clearly_off_topic(users[-1]):
             return False

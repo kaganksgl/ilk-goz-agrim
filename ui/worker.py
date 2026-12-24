@@ -63,22 +63,22 @@ class InferenceWorker(QObject):
         except Exception:
             log.warning("Isınma başarısız oldu", exc_info=True)
 
-    @Slot(object)
-    def generate(self, history) -> None:
-        """`history`: son öğesi kullanıcının yeni mesajı olan konuşma."""
+    @Slot(object, object)
+    def generate(self, history, profile=None) -> None:
+        """`history`: son öğesi kullanıcının yeni mesajı olan konuşma; `profile`: kayıtlı bebek/gebelik profili."""
         self._cancel.clear()
         parts: list[str] = []
         try:
             if self._settings.topic_guard_enabled:
                 self.checking_topic.emit()
-                if not self._guard.is_relevant(history):
+                if not self._guard.is_relevant(history, profile.context() if profile is not None else ""):
                     self.off_topic.emit(OFF_TOPIC_MESSAGE)
                     return
                 if self._cancel.is_set():
                     self.generation_finished.emit("", True)
                     return
             self.answer_started.emit()
-            messages = build_answer_messages(self._settings, history)
+            messages = build_answer_messages(self._settings, history, profile)
             reject = start_rejector(history[-1]["content"])
             for text in self._model.stream_chat(messages, self._settings, self._cancel, reject_start=reject):
                 parts.append(text)

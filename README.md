@@ -10,7 +10,7 @@ Anne adaylarına ve yeni annelere gebelik, doğum, emzirme ve bebek bakımı kon
 **tamamen bilgisayarınızda çalışan** Türkçe yapay zekâ asistanı. Sorularınız bilgisayarınızdan çıkmaz:
 bulut hizmeti, hesap, reklam ya da veri toplama yoktur.
 
-![İlk Göz Ağrım: "Bebeğim 5 aylık. Ek gıdaya başlayabilir miyim?" sorusu ve cevabı](docs/ekran-goruntuleri/2_cevap.png)
+![İlk Göz Ağrım: 5 aylık bebek profiliyle "Ek gıdaya başlayabilir miyim?" sorusu ve cevabı](docs/ekran-goruntuleri/2_cevap.png)
 
 > [!WARNING]
 > **Bu bir demo sürümüdür ve tıbbi tavsiye vermez.** Cevaplar yapay zekâ tarafından üretilir ve hatalı
@@ -38,7 +38,8 @@ bulut hizmeti, hesap, reklam ya da veri toplama yoktur.
 | | |
 |---|---|
 | **Sorulara doğrudan cevap** | "Bebeğime ne zaman bal verebilirim?" gibi sorulara ilk cümlede net cevap verir; cevabını 132 konuluk bilgi kartlarına dayandırır |
-| **Yaşa göre cevap** | "Bebeğim 5 aylık" dediğinizde sonraki sorularınızı bu yaşa göre değerlendirir; gebelik haftası için de aynısını yapar |
+| **Yaşa göre cevap** | Bebeğinizin doğum tarihini ya da gebelik haftanızı isteğe bağlı profile bir kez girersiniz; cevaplar ve acil durum uyarıları buna göre verilir. Sohbette "Bebeğim 5 aylık" yazmanız da yeterlidir |
+| **Dayanağını söyler** | Her cevabın altında bir bilgi kartına mı dayandığı, yoksa yapay zekânın doğrulanmamış genel bilgisi mi olduğu yazar |
 | **Acil durum uyarısı** | Kanama, nöbet, nefes darlığı, boğaza bir şey kaçması, yanık, gebelikte yüksek tansiyon, bebekte yüksek ateş gibi durumları yapay zekâya sormadan, sabit kurallarla yakalar ve "Hemen 112'yi arayın" uyarısı gösterir |
 | **İlaç dozu vermez** | Doz ve miktar sorularını, ilacın marka adıyla sorulsa da cevaplamaz; doktor, ebe ya da eczacıya yönlendirir |
 | **Konusunda kalır** | Gebelik ve çocuk bakımı dışındaki soruları (yazılım, siyaset, spor…) kibarca reddeder |
@@ -92,7 +93,8 @@ Ekran kartı gerekmez; model işlemci üzerinde çalışır.
 
 Sorunuzu alttaki kutuya yazıp **Enter**'a basın ya da karşılama ekranındaki örnek sorulardan birine tıklayın.
 Bebeğinizin yaşını ya da gebelik haftanızı yazarsanız ("Bebeğim 4 aylık.", "32 haftalık hamileyim.")
-sonraki cevaplar buna göre verilir.
+sonraki cevaplar buna göre verilir. Her sohbette yeniden yazmamak için sağ üstteki **Profil ekle** düğmesini
+kullanabilirsiniz; yaş ve hafta zamanla kendiliğinden ilerler, aynı pencereden tek tıkla silinir.
 
 | Kısayol | İşlev |
 |---|---|
@@ -191,8 +193,9 @@ Bu sürüm, uygulamayı denemek ve geri bildirim toplamak içindir. Bilinen eksi
   ya da ebe tarafından incelenmemiştir.
 - **Kartı olmayan konularda model kendi bilgisiyle cevap verir.** Küçük bir model (4 milyar parametre)
   kullanıldığı için bu cevaplar eksik, belirsiz ya da yanlış olabilir.
-- **Kaynak göstermez.** Cevapların hangi kaynağa dayandığı ekranda gösterilmez; kaynaklara dayalı cevap
-  altyapısı ([knowledge/](knowledge/)) hazırlık aşamasındadır.
+- **Kaynağa bağlantı vermez.** Cevabın altında yalnızca kartın hangi kurumların önerilerine göre hazırlandığı yazar;
+  belgenin kendisi gösterilmez. Kaynaklara dayalı cevap altyapısı ([knowledge/](knowledge/)) hazırlık aşamasındadır.
+- **Profil tek çocuk içindir.** Birden çok çocuğunuz varsa diğerinin yaşını soruda yazın; sorudaki yaş geçerli olur.
 - **Acil durum kuralları kelime kalıplarına dayanır.** Olağan dışı biçimde anlatılan bir acil durum
   yakalanmayabilir. Uygulama acil durumda başvurulacak bir araç değildir.
 - **Teşhis koymaz, tedavi ve ilaç önermez;** bu bilinçli bir sınırdır.
@@ -280,9 +283,12 @@ modele göre ayarlıdır.
   |---|---|
   | Ayarlar | `%LOCALAPPDATA%\IlkGozAgrim\settings.json` |
   | Sohbetler | `%LOCALAPPDATA%\IlkGozAgrim\history\*.json` |
+  | Profil (isteğe bağlı; yalnızca doğum tarihi ya da gebelik başlangıcı) | `%LOCALAPPDATA%\IlkGozAgrim\profile.json` |
 
   Sohbet kaydı Ayarlar'dan kapatılabilir; tüm sohbetler yine Ayarlar'dan silinebilir. Klasör,
   `ILK_GOZ_AGRIM_DATA_DIR` ortam değişkeniyle değiştirilebilir.
+- **Bazı mesajlar hiç kaydedilmez:** şiddet ya da kendine zarar verme düşüncesi nedeniyle uyarı alan mesajlar,
+  bilgisayarı paylaşan birinin görmemesi için sohbet geçmişine yazılmaz.
 - **Model yoksa cevap yok:** model yüklenmemişse uygulama bunu açıkça söyler; asla örnek ya da uydurma
   cevap göstermez.
 
@@ -322,7 +328,7 @@ projenin kendi yayımladığı hazır işlemci paketini (wheel) kullanır ve der
 .venv\Scripts\python tools\stress_test.py --analyze sonuc.jsonl          # otomatik denetim ve özet
 ```
 
-- 629 hızlı test ve 10 gerçek modelli entegrasyon testi vardır; hepsi geçmektedir.
+- 671 hızlı test ve 10 gerçek modelli entegrasyon testi vardır; hepsi geçmektedir.
 - Tüm testler, Python seviyesindeki ağ bağlantılarını engelleyen bir fikstürle çalışır.
 - Arayüz testleri ekransız çalışır (`QT_QPA_PLATFORM=offscreen`).
 - Talimatlarda, bilgi kartlarında ya da güvenlik kurallarında yapılan her değişiklikten sonra 394 senaryoluk
@@ -349,8 +355,10 @@ safety/
 knowledge/
   kartlar.md, cards.py  Bilgi kartları ve eşleştirme
   registry.py, ingest.py, sources/, pilot/   Kaynak kaydı ve kaynak tabanı altyapısı (henüz kullanılmıyor)
-storage/history.py      Yerel sohbet geçmişi (JSON, atomik yazma)
-ui/                     Ana pencere, arka plan işçisi, mesaj balonları, ayarlar, temalar
+storage/
+  history.py            Yerel sohbet geçmişi (JSON, atomik yazma)
+  profile.py            İsteğe bağlı bebek / gebelik profili
+ui/                     Ana pencere, arka plan işçisi, mesaj balonları, profil ve ayarlar pencereleri, temalar
 tools/
   download_model.py     Modeli indirir ve SHA256 ile doğrular
   stress_test.py        394 senaryoluk test ve otomatik denetimler
