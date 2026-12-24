@@ -90,6 +90,8 @@ _PREGNANCY_CARDS = {
     "gebelik-sekeri", "gebelik-testi", "rontgen-ve-ultrason", "makat-durusu", "plasenta-previa", "dis-gebelik",
     "ikiz-gebelik", "amniyosentez", "hastane-cantasi", "dogum-suresi", "toksoplazma", "b-grubu-streptokok",
     "amniyon-sivisi", "gelisme-geriligi", "kisa-rahim-agzi", "miyom-ve-pcos", "nst", "perine-masaji", "dogumda-agri",
+    "ileri-yas-gebelik", "kurtaj-sonrasi-gebelik", "bos-ve-kimyasal-gebelik", "dogum-plani-ve-kursu", "down-sendromu",
+    "bebek-karinda-ne-duyar", "es-destegi-ve-dogumda-es",
 }
 _PREGNANCY_TOPIC = re.compile(r"\b(gebe|hamile)")
 

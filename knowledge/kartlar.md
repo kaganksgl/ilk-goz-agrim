@@ -422,6 +422,7 @@ ayarlanır; bebek doyduğunda biberonu bitirmesi için zorlanmaz.
 
 ## sagilmis-sut
 anahtar: sagilmis|sagdigim|sut\w*[a-z ]{0,30}(sakla|dayan|bekle|dondur|isit|coz)|donmus\w* (anne )?sut|buzdolab|derin dondurucu|mikrodalga|cozulmus
+haric: bilgisayar
 kaynak: Sağlık Bakanlığı; CDC
 Sağılmış anne sütü için Sağlık Bakanlığı'nın "3 kuralı": oda sıcaklığında 3 saat, buzdolabında (kapakta
 değil, iç rafta) 3 gün, derin dondurucuda 3 ay saklanabilir. Donmuş süt buzdolabında ya da ılık su dolu bir kapta çözdürülür,
@@ -528,7 +529,7 @@ kendisi tercih edilir. Bebeklere çay (bitki çayları dahil) verilmez: demir em
 yardımcı olmaz. Şekerli su da verilmez; gaz sancısına iyi gelmez ve emmeyi azaltır.
 
 ## yumurta-ve-alerjenler
-anahtar: yumurta|alerji
+anahtar: yumurta|alerji|fisti[kg]|findi[kg]|ceviz|susam
 haric: cig yumurta
 kaynak: AAP; Sağlık Bakanlığı
 Yumurta, 6. aydan itibaren ek gıdayla birlikte, iyi pişmiş olarak verilebilir; genellikle sarısıyla ve az
@@ -556,9 +557,9 @@ kesintisiz uyumaya başlar. 4–12 aylık bebekler günde 12–16 saat, 1–2 ya
 Öğle uykusu çoğu çocukta 3–5 yaş arasında biter.
 
 ## guvenli-uyku
-anahtar: sirt ?ustu|yuz ?ustu|karin ustu|hangi pozisyon\w*[a-z ]{0,25}(uyu|yat)|nasil yatir
-anahtar: yasti[kg]|yorgan|ayni (yata[kg]|oda)|(birlikte|beraber) uyu|bebe[kg] yatagi|yatag\w*[a-z ]{0,25}(oyunca[kg]|nasil olmali)|ani bebe[kg] olum
-anahtar: oda\w*[a-z ]{0,20}(derece|sicakli[kg])|guvenli\w* uyu|nasil\w* uyut
+anahtar: sirt ?ustu|yuz ?ustu|karin ustu|hangi pozisyon\w*[a-z ]{0,25}(uyu|yat)|nasil yatir|\byan\w* yat
+anahtar: yasti[kg]|yorgan|ayni (yata[kg]|oda)|(birlikte|beraber) uyu|bebe[kg] yatagi|yatag\w*[a-z ]{0,25}(oyunca[kg]|nasil olmali|ne koy)|ani bebe[kg] olum
+anahtar: oda\w*[a-z ]{0,20}(derece|sicakli[kg])|kac derece\w*[a-z ]{0,10}uyu|guvenli\w* uyu|nasil\w* uyut
 haric: hamile|gebe|sagil|\bsut\b|\bmama\b
 kaynak: AAP; Sağlık Bakanlığı
 Güvenli uyku kuralları: bebek 1 yaşına kadar her uykuda sırtüstü yatırılır; yüzüstü ya da yan yatırılmaz.
@@ -628,7 +629,7 @@ bir fırça ya da tarakla nazikçe temizlenir ve bebek şampuanıyla yıkanır. 
 koparılmaz.
 
 ## yenidogan-hormon-etkileri
-anahtar: (yenidogan|bebe)\w*[a-z ]{0,25}\b(gogus|gogs)\w*[a-z ]{0,15}(sis|sert|kabar)|(yenidogan|bebe)\w*[a-z ]{0,25}gogs\w*[a-z ]{0,10}sut gel|(kiz bebe|bebe|yenidogan)\w*[a-z ]{0,20}(pembe|kanli|beyaz) akinti|cadi sutu
+anahtar: (yenidogan|bebe)\w*[a-z ]{0,25}\b(gogus|gogs)\w*[a-z ]{0,15}(sis|sert|kabar)|(yenidogan|bebe)\w*[a-z ]{0,25}gogs\w*[a-z ]{0,10}sut gel|(kiz bebe|bebe|yenidogan)\w*[a-z ]{0,20}(pembe|kanli|beyaz) akinti|cadi sutu|bebe\w*[a-z ]{0,10}meme(si|leri) sis|kiz bebe\w*[a-z ]{0,10}(akinti|kan gel)
 kaynak: AAP
 Anneden geçen hormonlar nedeniyle ilk haftalarda kız ve erkek bebeklerin göğüslerinde şişlik olabilir,
 bazen az miktarda süt gelebilir; kız bebeklerde beyaz ya da pembe akıntı ve hafif lekelenme görülebilir.
@@ -683,6 +684,7 @@ sırtüstü yatırılmalı ve bebek dönmeye başlayınca bırakılmalıdır.
 
 ## kolye-ve-nazar-boncugu
 anahtar: nazar|kolye|emzi[kg] ip|zincir|cengelli igne|boncu[kg]
+haric: (kula[kg]|burn|burun)\w*[a-z ]{0,20}boncu[kg]|kac(ti|mis)
 kaynak: AAP
 Bebeğin boynuna, bileğine ya da giysisine takılan kolye, zincir, emzik ipi, nazar boncuğu ve çengelli iğne
 boğulma, yutma ve batma riski taşır; bebeğin üzerine takılması güvenli değildir. Nazar boncuğu
@@ -713,6 +715,7 @@ yatırılır; oto koltuğu ve puset uyku yeri olarak kullanılmaz. Mama sandalye
 
 ## isitici
 anahtar: isitici|\bsoba|\bklima
+haric: elektrik yak
 kaynak: AAP
 Bebek odasında elektrikli ısıtıcı kullanılacaksa bebeğin yatağından ve perdelerden uzak, devrilmeyecek bir
 yere konmalı, üzeri örtülmemeli ve gece boyunca gözetimsiz açık bırakılmamalıdır. Oda sıcaklığı 20–22 °C'yi
@@ -780,9 +783,9 @@ nesnelere ulaşma nedeniyle ciddi kazalara yol açar. Bunun yerine bebeğin yerd
 serbestçe hareket etmesi önerilir.
 
 ## hareket-gelisimi
-anahtar: basini\w*[a-z ]{0,15}(tut|kaldir)|bas kontrol|\bdon(er|ebil|muyor|medi|mez)\w*|\bdonme\b|donmeye basla|\botur|emekle|ayaga kalk|adim at|ellerini|nesne\w*[a-z ]{0,25}tut
+anahtar: basini\w*[a-z ]{0,15}(tut|kaldir)|bas kontrol|\bdon(er|ebil|muyor|medi|mez)\w*|\bdonme\b|donmeye basla|\botur|emekle|ayaga kalk|adim at|parmak ucu\w*[a-z ]{0,6}(bas|yuru)|ellerini|nesne\w*[a-z ]{0,25}tut
 anahtar: \byuru(r|rler|me\w*|muyor|yor|yecek|yebil\w*)\b
-haric: hamile|gebe
+haric: hamile|gebe|uykuda\w* (yuru|gez)
 kaynak: DSÖ; CDC
 Hareket gelişiminde tipik zamanlar: başını dik tutma 3–4 ay; ellerini fark etme 2–3 ay; nesneye uzanıp
 tutma 3–5 ay; dönme 4–6 ay; desteksiz oturma 6–8 ay; emekleme 7–10 ay (bazı bebekler emeklemeden yürür);
@@ -791,7 +794,7 @@ ayda başını tutamıyorsa, 6 ayda hiç dönmüyorsa, 9 ayda desteksiz oturamı
 önerilir.
 
 ## dil-ve-sosyal-gelisim
-anahtar: gulumse|\bgulme|\bkonus(ma|maya|masi|maz|ur|muyor|amiyor)\b|kac kelime|ilk kelime|kelime (soyle|bil)|kelimeli[kg]|cumle kur|ismine (tepki|bak|don)|agula|\bhece|baba'? de|ayrili[kg] kayg|yabanci kayg|iki dil|dil gelisim|iki kelime\w*|kelime\w* birlestir
+anahtar: ne zaman (anne|baba) der|(anne|baba) dem(iyor|edi)|gulumse|\bgulme|\bkonus(ma|maya|masi|maz|ur|muyor|amiyor)\b|kac kelime|ilk kelime|kelime (soyle|bil)|kelimeli[kg]|cumle kur|ismine (tepki|bak|don)|agula|\bhece|baba'? de|ayrili[kg] kayg|yabanci kayg|iki dil|dil gelisim|iki kelime\w*|kelime\w* birlestir
 kaynak: CDC; AAP
 Dil ve sosyal gelişimde tipik zamanlar: bilinçli (sosyal) gülümseme 6–8 hafta; agulama 2–3 ay; ismine
 dönüp bakma 6–9 ay; "ma-ma", "ba-ba" gibi heceler 6–9 ay; anlamlı ilk kelimeler ("anne", "baba") 9–12 ay,
@@ -854,6 +857,7 @@ uzatır. Gece kuru kalma daha geç kazanılır; 5 yaşına kadar gece altını �
 
 ## ekran
 anahtar: ekran|televizyon|\btv\b|tablet|cizgi film|telefon\w*[a-z ]{0,20}(izle|oyna|bak)
+haric: yakin
 kaynak: DSÖ; AAP
 2 yaşından küçük çocuklara ekran (televizyon, telefon, tablet) önerilmez; aileyle yapılan görüntülü
 görüşmeler bunun dışındadır. 2–5 yaş arasında günde en fazla 1 saat, yetişkin eşliğinde ve nitelikli
@@ -882,7 +886,7 @@ değişiminde ince bir tabaka çinko oksitli bariyer kremi sürün. Parfümlü �
 
 ## aglayan-bebek
 anahtar: \bagli(yor|ma|masi|yan|r)|\baglar\b|\bagliyo|sakinles|susmuyor|huzursuz
-haric: gebe|hamile|^(?!.*\bagliyo(r)?\b).*\bagliyorum
+haric: odadan cikinca|pesimden|gebe|hamile|^(?!.*\bagliyo(r)?\b).*\bagliyorum
 kaynak: AAP; CDC
 Bebekler en çok açlık, gaz, ıslak bez, yorgunluk, sıcak ya da soğuk olma ve kucak ihtiyacı nedeniyle ağlar.
 Sakinleştirmek için: ihtiyaçlarını kontrol edin, kundağa sarar gibi sarmalayın, kucakta hafifçe sallayın,
@@ -1028,12 +1032,13 @@ bağırmak ya da vurmak işe yaramaz, "hayır" denen şeye nöbet yüzünden izi
 küçük seçenekler sunmak azaltır. Nefesini tutup bayılıyor ya da kendine zarar veriyorsa doktora başvurulur.
 
 ## gece-teroru
-anahtar: gece ter[oe]r|uykuda[a-z ]{0,20}(cigli|bagir)|gece[a-z ]{0,20}ciglik|kabus
+anahtar: gece ter[oe]r|uykuda[a-z ]{0,20}(cigli|bagir)|gece[a-z ]{0,20}ciglik|kabus|uykuda\w* (yuru|gez)|uyurgezer
 haric: uykusuz
 kaynak: NHS
 Gece teröründe çocuk uykunun ilk saatlerinde çığlık atar ya da çırpınır; gözleri açık olsa da uyanık değildir ve sabah
 hatırlamaz. En sık 3–4 yaşta görülür ve zamanla kendiliğinden geçer. Uyandırmaya çalışılmaz; güvende olduğundan emin
-olup sakince geçmesi beklenir. Kabusta ise çocuk uyanır ve korkar; sarılıp sakinleştirmek yeterlidir. Gecede birkaç
+olup sakince geçmesi beklenir. Kabusta ise çocuk uyanır ve korkar; sarılıp sakinleştirmek yeterlidir. Uykuda yürüyen çocuk
+uyandırılmadan yatağına götürülür; kapı, pencere ve merdiven güvenceye alınır. Gecede birkaç
 kez ya da çoğu gece oluyorsa, kasılma ya da titreme eşlik ediyorsa doktora başvurulur.
 
 ## uyku-egitimi
@@ -1091,7 +1096,7 @@ meme ucuna da geçebilir. Doktora gösterilir; gerekirse anne ve bebek aynı and
 emzik ve biberon başlıkları iyice temizlenir. Bebek beslenmeyi belirgin azaltırsa aynı gün başvurulur.
 
 ## dil-bagi
-anahtar: dil bag
+anahtar: dil(inde|inin alti\w*)? bag\b|dil bag
 kaynak: NHS
 Dil bağı, dilin altındaki zarın kısa ya da sıkı olmasıdır. Çoğu bebekte sorun yaratmaz ve tedavi gerekmez. Bebek memeyi
 kavrayamıyor, emmesi çok uzun sürüyor, kilo almıyor ya da annenin meme ucu acıyorsa önce emzirme değerlendirilir ve
@@ -1101,7 +1106,7 @@ bebeğin yerleşmesi düzeltilir. Buna rağmen beslenme sorunu sürerse doktor d
 ## kusma-ve-reflu
 anahtar: reflu|(sut|mama)\w*[a-z ]{0,15}(cikar|geri gel|kus)|emdikten sonra[a-z ]{0,15}(kus|cikar)|\bkusuyor|kusma
 baglam: bebe|cocu|oglu|kizi|yenidogan
-haric: gebe|hamile|anne sut\w* (cikar|artir)
+haric: \baraba(da|yla)|araba tut|gebe|hamile|anne sut\w* (cikar|artir)
 kaynak: NHS
 Bebeklerin beslendikten sonra biraz süt çıkarması (reflü) çok yaygındır ve çoğunlukla 1 yaşına kadar geçer. Beslenirken ve
 sonrasında dik tutmak, sık sık gazını çıkarmak yardımcı olur; bebek yine sırtüstü yatırılır. Mutlu ve kilo alan bebekte
@@ -1129,7 +1134,7 @@ kadar çoğunlukla düzelir. Uyanıkken ve gözetim altında yüzüstü zaman ge
 hep aynı yöne çeviriyorsa ya da şekil bozukluğu artıyorsa doktora gösterilir.
 
 ## kalca-cikigi
-anahtar: kalca\w*[a-z ]{0,15}(cikig|displazi|ultrason|tarama|muayene)|kalca usg
+anahtar: kalca\w*[a-z ]{0,15}(ci[kg]i[kg]|displazi|ultrason|tarama|muayene)|kalca usg
 haric: hamileyim|gebeyim
 kaynak: Sağlık Bakanlığı
 Gelişimsel kalça çıkıklığı erken bulunursa kolay tedavi edilir. Bebeğin kalçası doğumdan sonra ve aile hekimi izlemlerinde
@@ -1233,7 +1238,7 @@ yürümek yardımcı olur; yetmezse doktor ilaç ya da insülin başlar. Diyet t
 Doğumdan sonraki 6–13. haftalarda şeker testi yinelenir; ileride şeker hastalığı riski arttığı için yılda bir ölçtürülür.
 
 ## gebelikte-sicak
-anahtar: sicak (su|banyo|dus)\w*|\bhamam|\bsauna|jakuzi|kaplica|elektrikli battaniye
+anahtar: sicak (su|banyo|dus|bas(iyor|ma))\w*|\bhamam|\bsauna|jakuzi|kaplica|elektrikli battaniye
 baglam: gebe|hamile
 kaynak: ACOG; NHS
 Gebelikte ılık duş ve banyo güvenlidir. Sauna, hamam, jakuzi, kaplıca ve çok sıcak banyo önerilmez: vücut ısısını
@@ -1313,6 +1318,7 @@ bulaşabilir. Döküntü, ateş ya da nefes darlığı başlarsa hemen başvurul
 
 ## hastane-cantasi
 anahtar: (hastane|dogum) (canta|valiz)|cantam?\w*[a-z ]{0,15}(ne koy|hazirla)|doguma giderken
+haric: deprem|afet
 kaynak: NHS
 Doğum çantası 36. haftaya kadar hazır olmalıdır. Anne için: kimlik, gebelik takip belgeleri ve tahliller, rahat ve önden
 açılan gecelik, terlik, emzirme sütyeni, doğum sonrası pedi, iç çamaşırı, bakım malzemeleri, kullandığı ilaçlar, telefon ve
@@ -1465,7 +1471,7 @@ sürülmez, bunlar artırabilir. İçi irinli ya da su dolu kabarcık, yayılan 
 doktora gösterilir.
 
 ## isilik-ve-giydirme
-anahtar: \bisilik|\bterl(e|iyor)|kac kat|(ne|nasil|kalin) giy|giydir|(el|aya)\w*[a-z ]{0,20}(sogu[kg]|buz)|usu(yor|dugunu|me)
+anahtar: \bisilik|\bterl(e|iyor)|kac kat|(ne|nasil|kalin) giy|giydir|(el|aya)\w*[a-z ]{0,20}(sogu[kg]|buz)|\busu(yor|dugunu|me)
 baglam: bebe|cocu|yenidogan|oglu|kizi|\bisilik
 haric: ayakkabi|hamileyim|gebeyim|altin|tuvalet
 kaynak: AAP; NHS
@@ -1528,7 +1534,7 @@ da eczacı söyler; belirtisi olmasa da evdeki herkes birlikte tedavi edilir. Ge
 değiştirilir ve çarşaflar sıcak suda yıkanır. Okula gidebilir.
 
 ## sinek-kovucu
-anahtar: sinek kov|sivrisine|bocek isir|kene
+anahtar: sinek (kov|isir)|sivrisine|bocek isir|kene
 haric: gebe|hamile|\bari\b
 kaynak: CDC; AAP
 2 aydan küçük bebeğe sinek kovucu sürülmez; beşiğe ve arabaya cibinlik takılır, ince ve uzun kollu giydirilir. Daha büyüklerde
@@ -1575,7 +1581,7 @@ kendi gölgeliği kullanılabilir.
 
 ## bebekle-ucak
 anahtar: (bebe|cocu)\w*[a-z ]{0,25}\b(uca[kg]|yolculu|seyahat|tatil)|\buca[kg]\w*[a-z ]{0,25}(bebe|aylik|yenidogan)
-haric: hamile|gebe|bilet|otel|ucuz|fiyat
+haric: hamile|gebe|araba\w* yolcu|uzun yol|bilet|otel|ucuz|fiyat
 kaynak: AAP
 Sağlıklı bir bebekle ilk 7 günde uçulmaz; mümkünse 2–3. aya kadar beklemek önerilir, çünkü kalabalıkta enfeksiyon riski artar.
 Havayollarının yaş kuralı farklı olduğundan önceden sorulur; prematüre ya da hasta bebek için doktora danışılır. Kalkış ve inişte
@@ -1640,7 +1646,7 @@ idrar, çok susama, baş dönmesi, sütün azalması ya da bebeğin ıslak bezin
 azalırsa hemen hastaneye gidilir.
 
 ## ek-gida-cesitleri
-anahtar: (tahil|pirinc|bulgur|makarna|yulaf|irmik|ekmek|tarhana|corba|ispanak|zeytinyag|tereyag|kiyma|\bet\b|tavuk|balik|peynir|kefir|cikolata|biskuvi|mercimek|avokado)\w*[a-z ]{0,25}(ver|yedir|yiyebil|yer mi|ne zaman|basla)|kavanoz mama|hazir mama kavanoz
+anahtar: (tahil|pirinc|bulgur|makarna|yulaf|irmik|ekmek|tarhana|corba|ispanak|zeytinyag|tereyag|kiyma|\bet\b|tavuk|balik|peynir|kefir|cikolata|biskuvi|mercimek|avokado)\w*[a-z ]{0,25}(ver|yedir|yiyebil|yer mi|ne zaman|basla|kon(ur|ul|ma))|kavanoz mama|hazir mama kavanoz
 baglam: bebe|aylik|ek gida|kavanoz
 haric: hamile|gebe|emzir|emziren|alerji
 kaynak: NHS; DSÖ
@@ -2346,3 +2352,786 @@ kaynak: AAP
 başlar, o zaman bile her zaman beceremez. Elinden zorla almak işe yaramaz. "Önce sen, sonra o" diye sıra öğretmek, süre tutmak, takas
 önermek ve paylaşınca övmek yardımcı olur. Çok sevdiği oyuncak misafir gelmeden kaldırılabilir. Siz paylaşırken görmesi en iyi
 derstir. Küçük çocukların yan yana ama ayrı oynaması da normaldir.
+
+## gebelikte-agiz-tadi-ve-tukuruk
+anahtar: (metal|metalik|demir|pas)\w* (bir )?tad|tukuru[kg]|agz\w*[a-z ]{0,15}(tat|tad)\b
+baglam: gebe|hamile
+kaynak: genel bilgi
+Gebelikte ağızda metalik tat ve tükürük artışı, özellikle ilk 3 ayda bulantıyla birlikte sık görülür; hormonlardandır, bebeğe zararı yoktur
+ve çoğunlukla 14. haftadan sonra azalır. Sık sık su yudumlamak, ağzı karbonatlı suyla çalkalamak, şekersiz sakız çiğnemek ve az az, sık
+yemek rahatlatabilir. Tükürük yutulabilir. Kusma yüzünden su bile içilemiyorsa, idrar çok azaldıysa ya da kilo kaybı varsa aynı gün doktora
+gidilir.
+
+## gebelikte-unutkanlik
+anahtar: unutkan|unutuyorum|dikkat\w* daginik|odaklanam
+baglam: gebe|hamile|dogum|lohusa
+kaynak: genel bilgi
+Gebelikte ve doğumdan sonra unutkanlık ve dalgınlık yaygındır; uykusuzluk, hormonlar ve zihnin meşguliyeti etkilidir, kalıcı değildir ve
+zekâyı etkilemez. Liste tutmak, telefona hatırlatıcı kurmak, fırsat buldukça uyumak ve işleri paylaşmak yardımcı olur. Unutkanlıkla birlikte
+sürekli üzüntü, ilgisizlik ya da yoğun kaygı varsa depresyon olabilir; aşırı yorgunluk ve üşüme kansızlık ya da tiroid sorununa bağlı
+olabilir: doktora söylenir.
+
+## gebelikte-araba-ve-ayakkabi
+anahtar: topuklu|araba (kullan|sur)|arac (kullan|sur)|direksiyon
+baglam: gebe|hamile
+haric: bebe[kg]im
+kaynak: genel bilgi
+Gebelikte araba kullanılabilir; baş dönmesi, bulantı ya da çok uykusuzluk varsa kullanılmaz. Uzun yolda en az 2 saatte bir mola verip yürünür,
+direksiyonla karın arasında boşluk bırakılır. Emniyet kemerinin alt bandı karnın altından, üst bandı göğüslerin arasından geçirilir. Yüksek
+topuk, karın büyüdükçe dengeyi bozar ve bel ağrısını artırır; alçak, geniş tabanlı ve kaymayan ayakkabı daha uygundur. Kaza geçirildiyse ağrı
+olmasa bile hastaneye gidilir.
+
+## gebelikte-covid
+anahtar: covid|korona|kovid
+baglam: gebe|hamile|emzir
+uyari: Nefes darlığı, göğüs ağrısı ya da düşmeyen ateş varsa veya bebeğin hareketleri azaldıysa hemen hastaneye gidin.
+kaynak: NHS; CDC
+Gebeler covid'i çoğunlukla hafif geçirir, ama özellikle son 3 ayda ağır hastalık ve erken doğum riski biraz artar. Belirti varsa ya da test
+pozitifse doktor ya da ebe aranır; gerekirse gebelikte kullanılabilen ilaçlar vardır. Evde dinlenilir ve bol sıvı içilir. Covid aşısı
+gebelikte ve emzirirken yapılabilir. Emzirme sürdürülür: süt virüsü geçirmez, koruyucu antikor taşır; emzirirken maske takılır ve eller
+yıkanır.
+
+## gebelikte-kizamikcik
+anahtar: kizamikci[kg]|rubella
+uyari: Gebeyken döküntünüz çıktıysa ya da kızamıkçıklı biriyle temas ettiyseniz hemen doktorunuzu arayın.
+kaynak: NHS
+Kızamıkçık gebeliğin ilk aylarında geçirilirse düşüğe ya da bebekte kalp, göz ve işitme sorunlarına yol açabilir; 20. haftadan sonra bebeğe zararı
+bilinmemektedir. Aşı sayesinde çok nadirdir. Bağışıklık yoksa aşı gebelikte yapılmaz, çünkü canlı aşıdır; doğumdan sonra yapılır ve emzirmeye
+engel değildir. Gebelik planlanıyorsa önce aşı olunur ve 1 ay gebe kalınmaz. Gebeyken döküntüsü olan biriyle temas edildiyse kan testiyle
+bağışıklığa bakılır.
+
+## ileri-yas-gebelik
+anahtar: \b(3[5-9]|4\d)\w* yas\w*[a-z, ]{0,25}(gebe|hamile|dogum|anne|riskli)|(ileri|gec) yas\w*[a-z ]{0,15}(gebe|hamile|anne|dogum)|yas\w* gebeli[kg]\w* risk
+kaynak: Mayo Clinic
+35 yaşından sonra gebeliklerin çoğu sağlıklı sonuçlanır; 35 keskin bir sınır değildir, riskler yaşla yavaş yavaş artar. Gebe kalma şansı
+azalır; düşük, kromozom farklılığı, gebelik şekeri, yüksek tansiyon ve sezaryen olasılığı biraz yükselir. Bu yüzden tarama testleri ve
+kontroller aksatılmaz; isteyen gebeye tanı testleri de önerilebilir. Folik asit almak, sigarayı bırakmak ve süregelen hastalıkları kontrol
+altına almak riski azaltır. 35 yaş üstünde 6 ayda gebelik olmazsa doktora başvurulur.
+
+## kurtaj-sonrasi-gebelik
+anahtar: kurtaj
+uyari: Yeni kürtaj olduysanız ateş, kötü kokulu akıntı, şiddetli ağrı ya da yoğun kanamada hemen hastaneye gidin.
+kaynak: NHS; Mayo Clinic
+Kürtaj, sonradan gebe kalma şansını çoğunlukla etkilemez; sonraki gebelikler genellikle sağlıklı geçer. Tedavi edilmeyen bir rahim enfeksiyonu
+ya da birden çok kez yapılan işlem küçük bir risk taşır. Yumurtlama 2–3 hafta içinde başlayabilir, bu yüzden hemen gebelik istenmiyorsa
+korunmak gerekir. Yeni gebelikte doktora önceki işlemden söz edilir. Üzüntü, rahatlama ya da karışık duygular olağandır; uzun sürerse destek
+almak iyi gelir.
+
+## bos-ve-kimyasal-gebelik
+anahtar: bos gebeli[kg]|bos kese|kimyasal gebeli[kg]|kese\w* bos|anembriyonik
+kaynak: Mayo Clinic
+Boş gebelikte gebelik kesesi oluşur ama içinde embriyo gelişmez; kesin tanı için çoğu kez 1–2 hafta sonra ultrason yinelenir. Kimyasal gebelik,
+testin pozitif çıktığı ama kese ultrasonda görülmeden, 5. haftadan önce sonlanan çok erken kayıptır. İkisi de çoğunlukla rastlantısal bir
+kromozom hatasındandır; yediğiniz, yaptığınız ya da kaldırdığınız bir şeyden olmaz. Yinelemesi beklenmez, kadınların çoğu sonra sağlıklı
+gebelik yaşar. Art arda kayıplarda doktor nedenini araştırır.
+
+## olu-dogum-ve-yas
+anahtar: olu dogum|olu dogdu|bebe\w*[a-z ]{0,15}(kaybettik|kaybettim|oldu\b.*yas)|anne karninda oldu|bebe[kg]im vefat
+kaynak: NHS
+Bebeğini kaybetmek çok ağır bir acıdır ve annenin suçu değildir. Yoğun üzüntü, öfke, boşluk ve suçluluk hissi olağandır; yasın süresi ve doğru biçimi yoktur, eşinizin
+yası farklı olabilir. Bebeği görmek, kucağa almak ya da ondan bir anı saklamak size kalmıştır. Birkaç gün içinde süt gelebilir: sıkı olmayan
+destekleyici sütyen ve soğuk uygulama rahatlatır, doktor sütü kesen ilaç önerebilir. Yeni gebeliğe ne zaman hazır olunacağı doktorla konuşulur.
+Bir yakınınıza ya da psikoloğa anlatmak yardımcı olur.
+
+## es-destegi-ve-dogumda-es
+anahtar: \bes(im|i|in)?\b[a-z ]{0,30}(dogum\w* gir|nasil destek|ne yapabilir)|dogum\w*[a-z ]{0,15}(esim|refakat|yanimda)|(erkek|baba) es\w*
+baglam: gebe|hamile|dogum
+haric: sonra|lohusa
+kaynak: genel bilgi
+Doğumda güvenilen bir kişinin anneye eşlik etmesi önerilir: doğumu kolaylaştırır, ağrıyla baş etmeyi ve memnuniyeti artırır. Eşin doğuma
+girip giremeyeceği hastaneye göre değişir; önceden sorulur. Eş gebelikte kontrollere gelerek, ev işlerini üstlenerek, sigarayı bırakarak ve
+dinleyerek destek olur. Doğumda elini tutmak, belini ovmak, nefesine eşlik etmek, su vermek ve isteklerini ekibe iletmek işe yarar. Sezaryenin
+genel anestezili olduğu durumlarda eş çoğunlukla içeri alınmaz.
+
+## dogum-plani-ve-kursu
+anahtar: dogum plan|dogum kurs|gebe (okul|egitim|sinif)|hamile\w* (egitim|kurs|okul|sinif)|dogum\w* hazirlik
+kaynak: genel bilgi
+Doğum planı, doğumda neler istediğinizi yazdığınız kısa bir nottur: yanınızda kimin olacağı, hareket ve doğum pozisyonu, ağrı kesme yöntemi,
+kordonun geç kesilmesi, ten tene temas ve ilk emzirme. 32–36. haftalarda hazırlanıp doktor ya da ebeyle konuşulur; bir sayfayı geçmez. Doğumun
+gidişi değişirse plan da değişebilir. Gebe okulları nefes, doğum ve bebek bakımını öğretir, kaygıyı azaltır; birçok devlet hastanesinde ve
+sağlıklı hayat merkezinde ücretsizdir.
+
+## dogum-sonrasi-bel-ve-eklem-agrisi
+anahtar: (\bbel\w*|sirt\w*|eklem\w*|bile[kg]\w*|kuyruk soku\w*)[a-z ]{0,20}(agri|tutul)
+baglam: dogum\w* (sonra|yap)|dogurdum|lohusa|emzir|sezaryen|epidural
+haric: hamileyim|gebeyim|gebelikte|hamilelikte
+uyari: Bacakta güçsüzlük, kasıklarda uyuşma, idrar tutamama, ateş ya da şiddetli ve artan ağrı varsa hemen hastaneye gidin.
+kaynak: NHS
+Doğumdan sonra bel, sırt ve bilek ağrısı sık görülür; gevşeyen bağlar, zayıflayan karın kasları ve bebeği sürekli taşımak etkilidir, çoğunlukla
+birkaç ayda azalır. Bebeği dizleri büküp bedene yakın tutarak kaldırmak, emzirirken sırtı yastıkla desteklemek ve bebeği memeye getirmek, alt
+değiştirme yüzeyini bel hizasında tutmak yardımcı olur. Kısa yürüyüş ve ılık uygulama rahatlatır. Birkaç haftada geçmezse doktora ya da
+fizyoterapiste gidilir.
+
+## tek-gogus-az-sut
+anahtar: (tek|bir|sag|sol) (gogs|gogus|meme)\w*[a-z ]{0,25}(az|kucu[kg]|daha|almiyor|emmiyor|istemiyor|sut)|gogs?\w* (farkli|esit degil)|gogus\w* sark
+haric: agri|kizar|sert|kitle|hamile|gebe
+kaynak: genel bilgi
+İki göğsün farklı miktarda süt vermesi yaygındır ve sorun değildir; bebek tek göğüsle bile yeterince beslenebilir. Az veren göğsü artırmak için
+emzirmeye birkaç gün önce ondan başlanır, emzirme sonrası o göğüs sağılır. Göğüslerin geçici olarak farklı büyüklükte görünmesi de olağandır.
+Emzirmek göğsü sarkıtmaz; gebelik, kilo değişimi ve yaş etkilidir. Bebek bir göğsü birden bırakırsa, o göğüste ele gelen kitle, şekil
+bozukluğu ya da kanlı akıntı varsa doktora gidilir.
+
+## emerken-isirma
+anahtar: (emerken|emzirirken)[a-z ]{0,20}isir|meme\w*[a-z ]{0,15}isir|isir\w*[a-z ]{0,20}(emerken|emzir|meme)
+kaynak: La Leche League
+Bebek etkin emerken ısıramaz; ısırma çoğunlukla emzirmenin başında ya da sonunda, diş çıkarırken ya da dikkati dağılınca olur. Isırınca bebeği
+çekmek meme ucunu yaralar: temiz parmağınızı ağzının kenarından sokup emişi keserek ayırın, sakince "ısırmak yok" deyip kısa ara verin.
+Emmesi yavaşlayınca memeden ayırın, emzirmeden önce soğuk diş kaşıyıcı verin. Yüksek sesle tepki bebeği memeden soğutabilir. Yara olursa
+birkaç damla süt ya da saf lanolin sürülür.
+
+## meme-ucu-kremi
+anahtar: (meme|gogus) uc\w*[a-z ]{0,10}krem|lanolin
+kaynak: La Leche League
+Meme ucuna sürülen saf lanolin ya da kendi sütünüz emzirmeden önce silinmez; bebek için güvenlidir. Emzirme sonrası temiz elle ince bir tabaka
+yeter. Başka bir krem ya da doktorun verdiği ilaçlı krem kullanılıyorsa silinip silinmeyeceği eczacıya sorulur. Sabunla yıkamak ucu kurutur.
+Krem ağrının nedenini gidermez: çatlak çoğunlukla bebeğin memeyi yüzeysel kavramasındandır, yerleşme düzeltilir. İrin, artan kızarıklık,
+ateş ya da yanıcı ağrı varsa doktora gidilir.
+
+## evlat-edinme-ve-emzirme
+anahtar: evlat edin\w*[a-z, ]{0,40}(emzir|sut)|dogurmadan emzir|(emzir|sut)\w*[a-z ]{0,30}evlat edin|sutum kesildi[a-z, ]{0,30}(yeniden|tekrar)
+kaynak: AAP; Mayo Clinic
+Evlat edinen anne de emzirebilir: göğsü düzenli uyarmak süt yapımını başlatabilir. Günde birçok kez süt pompasıyla sağmak gerekir, sütün gelmesi
+ortalama 4 haftayı bulur. Süt çoğunlukla tek başına yetmez; mama ile desteklenir ve bebeğin kilosu izlenir. Memeye takılan ince tüplü
+destekleyici, bebeğin emerken mama almasını sağlar. İlaç ya da bitkisel ürün doktora sorulmadan kullanılmaz. Miktar az olsa da ten tene temas
+ve yakınlık değerlidir. Emzirme danışmanıyla plan yapılır.
+
+## buyume-atagi
+anahtar: buyume ata[kg]|atak donem|surekli em(mek|iyor)|hic birakmadan em|kume emzirme|ust uste em
+kaynak: WIC
+Birkaç gün süren çok sık emme çoğunlukla sütün yetmediğini değil, büyüme atağını gösterir; en çok 2–3. hafta, 6. hafta, 3. ay ve 6. ay civarında
+görülür ve 1–7 gün sürer. Sık emmek süt yapımını artırır, bu yüzden mama eklemeden istedikçe emzirilir. Akşam
+saatlerinde art arda emmek de ilk aylarda olağandır. Islak bez sayısı ve kilo alımı iyiyse sorun yoktur; ıslak bez azalır, kilo alımı durur ya
+da bebek halsizleşirse doktora gidilir.
+
+## ilk-sut-ve-kolostrum
+anahtar: kolostrum|agiz sutu|sut(um|un)? (ne zaman gel|gelmedi|gelmeden|hala gelmiyor)|ilk sut
+haric: hamile|gebe|inek
+uyari: Bebek az çiş yapıyor, çok uyuyor ya da sararıyorsa veya 5. güne kadar süt artmadıysa aynı gün doktora gidin.
+kaynak: genel bilgi
+Sütün doğumdan 2–5 gün sonra bollaşması olağandır; ilk 3 günde az gelmesi tek başına sorun göstermez. İlk günlerde gelen koyu, sarı süt (kolostrum) az ama
+bebeğe yeter: yenidoğanın midesi çok küçüktür ve bu süt bağışıklık sağlar. Sezaryen, zor doğum ya da şeker hastalığında süt gecikebilir. Hızlandırmak için
+ten tene temas, günde 8–12 kez emzirme, bebek ememiyorsa elle sağma önerilir. Su ve şekerli su verilmez. 5. güne kadar süt artmadıysa ya da bebek az çiş
+yapıyor, çok uyuyor ve sararıyorsa aynı gün doktora gidilir.
+
+## emzirirken-yenenler
+anahtar: (sogan|sarimsa[kg]|cikolata|aci|baharat|baklagil|sus(h)?i|cilek|bal|fistik)\w*[a-z ]{0,25}(yiyebil|yesem|yersem|yenir|yemek|zarar|dokunur)|hangi (yiyecek|besin)\w*[a-z ]{0,15}dokun
+baglam: emzir|sutum|lohusa
+haric: bebegime|hamile|gebe
+kaynak: genel bilgi
+Emziren annenin yasak listesi yoktur; soğan, sarımsak, baharat, baklagil ve çilek çoğu bebeği rahatsız etmez, tat çeşitliliği ek gıdaya alışmayı
+kolaylaştırabilir. Çikolata, kahve ve çaydaki kafein çok alınırsa bebeği uykusuz bırakabilir, ölçülü tüketilir. Bal yemenizin emzirdiğiniz
+bebeğe zararı yoktur. Bir yiyecekten sonra her seferinde huzursuzluk, döküntü ya da kanlı kaka oluyorsa doktora danışılır; geniş diyetler kendi
+kendine uygulanmaz.
+
+## gece-gunduz-karisikligi
+anahtar: gece\w*[a-z ]{0,10}gunduz\w*[a-z ]{0,10}karis|gunduz uyuyup gece|gece uyanik gunduz|gunduz\w*[a-z ]{0,10}(uyumuyor|uyumaz|uyutam)
+baglam: bebe|yenidogan|aylik|haftalik|oglu|kizi|cocu
+kaynak: genel bilgi
+Yenidoğan gece ile gündüzü ayırt edemez; bedenin saati çoğunlukla 2–4. ayda oturur. Yardımcı olmak için gündüz perdeler açılır, ses kısılmaz, oyun
+oynanır; gece ışık loş tutulur, konuşma ve oyun azaltılır, alt değiştirme kısa sürer. Gündüz uykusunu engellemek geceyi düzeltmez: aşırı
+yorulan bebek daha zor uyur. Esneme, göz ovuşturma ve bakışını kaçırma uyku işaretidir, o anda yatırılır. Bebek beslenmek için de
+uyandırılamıyorsa hemen doktora gidilir.
+
+## kucakta-uyuma
+anahtar: (kuca[kg]\w*|ustumde|gogsumde|sallayarak|sallanarak)[a-z ]{0,20}uy(uyor|utuyor|uyan|umak)|yatagina (koyunca|birakinca)|yata[kg]\w* (koyunca|birakinca)[a-z ]{0,10}uyan|sadece kuca[kg]
+baglam: bebe|yenidogan|aylik|haftalik|oglu|kizi|uyan
+haric: araba|hamile|gebe
+uyari: Uykunuz varken bebekle kanepeye ya da koltuğa oturmayın; siz uyuyakalırsanız bebek boğulabilir.
+kaynak: Lullaby Trust
+İlk aylarda bebeğin yalnızca kucakta uyumak istemesi olağandır; sıcaklık ve kalp sesi yatıştırır, bu onu şımartmaz. Yatağa alıştırmak için uykusu
+gelmiş ama tam dalmamışken sırtüstü yatırılır, önce ayakları ve kalçası, sonra başı bırakılır, el bir süre göğsünde tutulur. Günün ilk
+uykusunda denemek daha kolaydır. Gündüz bebek taşıyıcı kullanılabilir. Uyku kendi yatağında, sert ve boş bir yüzeyde güvenlidir. Yorulunca bebek
+başka birine verilir.
+
+## uyku-gerilemesi
+anahtar: uyku gerile|uyku regres|\b(4|8|18|dort|sekiz)\w*[. ]*ay\w* uyku|uykusu (birden )?(bozuldu|kotulesti)|birden uyumamaya
+kaynak: Cleveland Clinic
+Uyku gerilemesi, iyi uyuyan bebeğin birden sık uyanmaya başlamasıdır; en çok 4. ay civarında, uyku düzeni olgunlaşırken görülür ve her bebekte
+olmaz. Hastalık değildir, çoğunlukla 2–6 haftada geçer. Aynı saatte kısa bir yatma rutini, karanlık ve sakin oda, uykulu ama uyanıkken yatırmak
+ve gece uyanınca birkaç an bekleyip kendi dalmasına fırsat vermek yardımcı olur. Yeni alışkanlıklardan kaçınılır. Ateş, az emme, kulak çekme ya
+da durmayan ağlama varsa neden hastalık olabilir, doktora gidilir.
+
+## beyaz-gurultu
+anahtar: beyaz gurultu|white noise|sac kurutma sesi|supurge sesi|uyku makine|ninni makine
+kaynak: AAP
+Beyaz gürültü bebeğin dalmasını kolaylaştırabilir, ama yüksek ses işitmeye zarar verebilir. Cihaz bebeğin yatağından olabildiğince uzağa, en az 2
+metre öteye konur, en kısık seste (50 desibelin altında; alçak sesli konuşma kadar) çalıştırılır ve bebek dalınca kapatılır. Yatağın içine ya
+da kenarına konmaz. Telefondan açılıyorsa telefon da uzakta tutulur. Gerçek saç kurutma makinesi ya da süpürge uyutmak için kullanılmaz: ses,
+ısı ve yanık riski vardır. Bebek onsuz da uyuyabiliyorsa gerekmez.
+
+## kendi-yataginda-uyuma
+anahtar: kendi yata[kg]\w*[a-z ]{0,20}(yatmak istemi|yatmiyor|uyumuyor|gecir)|bizim yata[kg]|yatagimiza geliyor|yanimizda yat
+baglam: cocu|oglu|kizi|yas
+kaynak: genel bilgi
+Küçük çocuğun kendi yatağında yatmak istememesi yaygındır; korku, ayrılık kaygısı ya da değişen düzen etkili olabilir. Her gece aynı kısa rutin,
+seçebileceği bir oyuncak, loş gece lambası ve "birazdan yine bakacağım" sözünü tutmak işe yarar. Yatağınıza gelirse sakince, az konuşarak geri
+götürülür; tutarlı olmak önemlidir. Sabah övgü ve çıkartma özendirir. Azarlamak ve yatağı ceza olarak kullanmak korkuyu artırır. Kardeş, taşınma
+ya da hastalık döneminde geriye dönüş olağandır.
+
+## bebek-pudrasi
+anahtar: \w*[a-z ]{0,30}pudra\w*[a-z ]{0,15}|\btalk\b
+kaynak: AAP
+Bebeğe pudra sürülmez: havaya karışan toz solununca akciğere zarar verebilir, talkın içinde asbest bulunabilir. Mısır nişastası da solunduğunda
+hava yollarını tahriş eder. Bez bölgesini kuru tutmak için sık alt değiştirmek, nazikçe silip havalandırmak ve çinko oksitli koruyucu krem
+yeterlidir. Boyun ve kasık kıvrımları banyodan sonra yumuşak bezle bastırılarak kurulanır. Pudra kutusu bebeğin eline verilmez; bebek pudra
+soluyup öksürür ya da nefes almakta zorlanırsa hemen 112 aranır.
+
+## bebek-camasiri
+anahtar: (camasir|kiyafet|giysi|zibin|tulum)\w*[a-z ]{0,25}(yika|deterjan)|deterjan|yumusatici
+baglam: bebe|yenidogan
+haric: ictti|yuttu|icti|goz|sut leke
+kaynak: genel bilgi
+Bebeğin yeni alınan giysileri giydirilmeden önce yıkanır. Parfümsüz ve boyasız, hassas ciltler için bir deterjan yeterlidir; özel bebek
+deterjanı şart değildir. İyi durulamak için ek durulama seçilir, yumuşatıcı ve çamaşır suyu kokusu cildi tahriş edebilir. Kakalı ve kusmuklu
+giysiler önce soğuk suyla durulanır, 40–60 °C'de yıkanır ve iyice kurutulur. Ütü şart değildir. Kapsül deterjanlar çocuğun ulaşamayacağı,
+kilitli yerde saklanır. Kızarıklık olursa deterjan değiştirilir.
+
+## bebekle-dus
+anahtar: (birlikte|beraber|benimle|kucagimda) (dus|banyo|yikan)|dus\w* (birlikte|beraber)|bebe\w*[a-z ]{0,20}dus al
+baglam: bebe|cocu|aylik|oglu|kizi
+haric: hamile|gebe
+kaynak: genel bilgi
+Göbek kordonu düşüp yeri kuruduktan sonra bebekle birlikte banyo yapılabilir. Islak ten çok kaygandır: ayakta duşta kucakta tutmak yerine az su
+dolu küvette oturmak daha güvenlidir ve bebeği verip alacak ikinci bir yetişkin bulunmalıdır. Su 37–38 °C olmalı, dirsekle denetlenir;
+duş suyu doğrudan yüzüne tutulmaz. 5–10 dakika yeter, çıkınca hemen havluya sarılır. Kaymaz paspas kullanılır. Bebek suda bir an bile yalnız
+bırakılmaz.
+
+## kulak-deldirme
+anahtar: kula\w*[a-z ]{0,15}del|kupe
+baglam: bebe|kizi|aylik|cocu|yas
+kaynak: AAP
+Kulak deldirmenin kesin bir yaşı yoktur; temiz koşullarda yapılırsa risk her yaşta düşüktür. AAP, çocuk bakımını kendisi yapabilecek yaşa gelene
+kadar beklemeyi önerir; bebekte yapılacaksa en azından ilk aşıları beklemek yaygın bir öneridir. Tek kullanımlık steril iğneyle, sağlık
+çalışanına yaptırılır. Nikelsiz, küçük ve arkası vidalı küpe seçilir, eller yıkanıp delik günde iki kez temizlenir. Küpe düşerse yutulabilir.
+Kızarıklık, irin, şişlik ya da ateşte doktora gidilir.
+
+## sac-kazitma
+anahtar: sac\w*[a-z ]{0,20}(kazi|kestir|sifir|usturaya)|\bakika
+baglam: bebe|cocu|oglu|kizi|yenidogan
+haric: dokul
+kaynak: genel bilgi
+Saçı kazıtmak saçı gürleştirmez ve hızlandırmaz; saçın kalınlığını kökler ve kalıtım belirler. Doğum saçının ilk aylarda dökülüp yerine yenisinin
+gelmesi olağandır. Kazıtmak tıbben gerekli değildir. Gelenek gereği yapılacaksa bıngıldağa bastırmadan, ustura yerine temiz ve koruyucu başlıklı
+bir makineyle, bebek sakinken yapılır; ustura kesiğe ve enfeksiyona yol açabilir. Kazınan baş üşümeden ve güneşten korunur. Yer yer açılan,
+pullu ya da kızarık alan varsa doktora gösterilir.
+
+## yara-ve-siyrik
+anahtar: \byara(yi|si|ladi|landi|lar)?\b|siyr(il|ik|di)|(diz|dirse[kg]|\bel|parma[kg])\w*[a-z ]{0,15}(kana|kani|yara|siyr)|kesti\b|kesik|kiymik|diken bat|dikis gerek
+baglam: cocu|oglu|kizi|bebe|kiymik
+haric: hamile|sezaryen|agz|dogum|sunnet|gobe|pisik|meme|yatak|dikis atil|yarayan
+uyari: 10 dakika bastırınca durmayan kanama, derin ya da açık yara, yüzde kesik ve ısırık yarası varsa hemen acile gidin.
+kaynak: NHS
+Eller yıkanır, kanayan yere temiz bezle birkaç dakika bastırılır. Yara akan içme suyuyla yıkanır, çevresi sabunla temizlenir, kurulanıp yara
+bandıyla kapatılır; bant ıslanınca değiştirilir. Kolonya, tentürdiyot, diş macunu, kahve ve tütün sürülmez. Yüzeydeki kıymık, temizlenmiş
+cımbızla girdiği yönde çekilir; derindeyse zorlanmaz, doktora gidilir. Kir çıkmıyorsa ya da tetanos aşısı eksikse aynı gün doktora gidilir.
+Artan kızarıklık, şişlik, irin ya da ateş enfeksiyon belirtisidir.
+
+## parmak-sikismasi
+anahtar: parma\w*[a-z ]{0,20}(sikis|ezil|kapi)|el(i|ini)[a-z ]{0,15}(kapiya|cekmeceye|kapida)|tirna\w*[a-z ]{0,10}(morar|dustu|kopt)
+baglam: bebe|cocu|oglu|kizi
+kaynak: AAP
+Sıkışan parmak hemen 10 dakika serin suya tutulur ya da beze sarılı buz uygulanır, sonra el yüksekte tutulur; varsa yüzük çıkarılır. Kanama varsa
+temiz bezle bastırılır. Tırnak altında morluk olabilir ve tırnak haftalar içinde düşüp yeniden çıkabilir. Parmağın şekli bozuksa, bükülmüyorsa,
+çok şişmişse, tırnak kalkmış ya da kopmuşsa, derin kesik varsa ya da ağrı birkaç saatte azalmıyorsa acile gidilir; kırık olabilir. Tırnak altı
+evde delinmez. Kapılara sıkışma önleyici takılır.
+
+## goze-kacan-seyler
+anahtar: goz\w*[a-z ]{0,20}(sampuan|sabun|kum|toz|kacti|sicra|deterjan|camasir suyu|krem)|(sampuan|sabun|deterjan|kum|camasir suyu)\w*[a-z ]{0,20}goz
+baglam: bebe|cocu|oglu|kizi
+haric: capak
+uyari: Çamaşır suyu, deterjan ya da başka bir kimyasal kaçtıysa gözü 20 dakika suyla yıkarken 112'yi ya da 114'ü arayın.
+kaynak: NHS
+Göze bebek şampuanı, sabun ya da kum kaçtıysa göz açık tutularak ılık, hafif akan temiz suyla birkaç dakika yıkanır; ovuşturulmaz, damla
+damlatılmaz. Şampuanın yaptığı kızarıklık çoğunlukla bir gün içinde geçer. Küçük çocuk küvette yatırılarak ya da başı lavaboya eğilerek yıkanır.
+Göze batan bir cisim çıkarılmaya çalışılmaz. Ağrı, ışığa bakamama, bulanık görme ya da kızarıklık sürüyorsa aynı gün göz doktoruna gidilir.
+
+## kulaga-buruna-cisim
+anahtar: (kula[kg]|burn|burun)\w*[a-z ]{0,20}(boncuk|nohut|fasulye|cisim|oyuncak|pil|bir sey)[a-z ]{0,15}(kac|sok|kald|tik)
+baglam: bebe|cocu|oglu|kizi
+uyari: Cımbız ya da çubukla çıkarmaya çalışmayın, daha derine gider; kaçan şey düğme pil ya da mıknatıssa hemen acile gidin.
+kaynak: NHS
+Kulağa ya da buruna kaçan cisim cımbız, pamuklu çubuk ya da parmakla çıkarılmaya çalışılmaz; daha derine gider. Kulağa su ya da yağ
+damlatılmaz: nohut ve fasulye şişer. Burundaki cisimde çocuk öbür delik kapatılarak sümkürtülebilir, burnuna çekmesi istenmez. Çıkmazsa aynı gün
+kulak burun boğaz uzmanına ya da acile gidilir. Tek burun deliğinden gelen kötü kokulu akıntı unutulmuş bir cisme bağlı olabilir. Öksürük ya da
+nefes darlığı başlarsa hemen 112 aranır.
+
+## kedi-tirmalamasi-ve-evcil-hayvan
+anahtar: (kedi|kope[kg]|evcil|hayvan)\w*[a-z ]{0,25}(tirmal|cizdi|bebe\w* (zarar|yan|guven)|zarar)|evde (kedi|kope[kg]|kus)|(kedi|kope[kg])\w*[a-z, ]{0,20}(bebek|bebege)|bebe\w*[a-z ]{0,20}(kedi|kope[kg])
+baglam: bebe|cocu|oglu|kizi
+haric: hamile|gebe|\bisir|mama(si|sini) yemiyor|\bkus(uyor|tu)
+uyari: Hayvan ısırdıysa ya da derin tırmaladıysa yarayı 15 dakika sabunlu suyla yıkayın ve aynı gün kuduz aşısı için hastaneye gidin.
+kaynak: Sağlık Bakanlığı; HSE
+Evde kedi ya da köpekle bebek birlikte büyüyebilir; hayvanın aşıları ve parazit ilaçları tam olmalıdır. Bebek uyurken bile hayvanla yalnız
+bırakılmaz, hayvan bebeğin yatağına ve uyuduğu odaya alınmaz. Eve gelmeden önce bebeğin kokusunu taşıyan bir bez koklatılır, ilk tanışma kısa ve
+sakin olur. Hayvana dokunduktan sonra eller yıkanır, kum ve mama kapları ulaşılmayacak yerde durur. Çocuk hayvanı yemek yerken ve uyurken rahatsız
+etmemeyi öğrenir.
+
+## balik-yagi-ve-vitamin
+anahtar: bali[kg] yag|omega ?-?3|multivitamin|vitamin\w*[a-z ]{0,20}(ver|gerek|al|kullan|sur[uü]p)|takviye|bagisiklik\w*[a-z ]{0,15}(guclen|surup)
+baglam: cocu|oglu|kizi|bebe|yas
+haric: hamile|gebe|emzir|d vitamin|demir|devit
+uyari: Doktorun bebeğinize verdiği D vitamini ve demiri kendi kendinize bırakmayın.
+kaynak: AAP
+Sağlıklı ve çeşitli beslenen çocuğa genellikle multivitamin, balık yağı ya da bağışıklık şurubu gerekmez; bunların hastalıktan koruduğu
+gösterilmemiştir. Omega-3 için haftada 1–2 kez balık yeter. İstisna, bebeklere aile hekiminin verdiği D vitamini ve demir desteğidir. Vegan
+beslenme, çok seçici yeme, süregelen hastalık ya da prematüre doğumda doktor destek önerebilir. Fazla A ve D vitamini ile demir zararlıdır; şeker
+gibi vitaminler ulaşılmayacak yerde saklanır. Çok sayıda yutulursa 114 aranır.
+
+## gebelikte-omega-ve-iyot
+anahtar: omega ?-?3|bali[kg] yag|\biyot|\bsut icmek|tatlandirici|dondurma|peynir|hurma
+baglam: gebe|hamile
+haric: emzir|\bmg\b|\bdoz
+kaynak: NHS
+Gebelikte pastörize sütten yapılmış peynir, yoğurt ve dondurma yenebilir; çiğ sütten yapılan taze peynir listeria riski nedeniyle yenmez. Omega-3
+için haftada 1–2 kez iyi pişmiş, cıvası düşük balık (sardalya, hamsi) yeterlidir; balık karaciğeri yağı A vitamini içerdiğinden kullanılmaz.
+İyotlu tuz seçilir, tuz artırılmaz; iyot bebeğin beyni için gereklidir. Süt sevmeyen yoğurt, ayran ve peynirle kalsiyum alır. Onaylı
+tatlandırıcılar ölçülü kullanılabilir. Hurma yenebilir; gebelik şekeri varsa miktarı doktora sorulur.
+
+## gebelikte-su
+anahtar: \bsu\b[a-z ]{0,15}(ne kadar|kac|icmeli|icmek)|(ne kadar|kac \w+) su\b|susuz kal
+baglam: gebe|hamile
+haric: suyum|su gel|bebegin suyu|suyu az
+kaynak: genel bilgi
+Gebelikte günde yaklaşık 8–10 bardak sıvı içilir; sıcak havada, egzersizde ve kusma varsa artar. En iyi içecek sudur; süt ve ayran da sayılır. En
+pratik ölçü idrar rengidir: açık sarıysa yeterlidir, koyuysa daha çok içilir. Yeterli su kabızlığı, baş ağrısını ve idrar yolu enfeksiyonunu
+azaltmaya yardımcı olur. Kahve ve çaydaki kafein sınırlanır. Hiçbir şey içilemiyor, idrar çok azalıyor ya da baş dönüyorsa aynı gün doktora
+gidilir.
+
+## gebelikte-masaj-ve-kozmetik
+anahtar: masaj|\boje|kalici makyaj|botoks|manikur|cilt bakim|deodorant|parfum
+baglam: gebe|hamile
+haric: perine|epilasyon|bebe\w* masaj
+kaynak: NCT
+Gebelikte oje, makyaj, deodorant ve manikür kullanılabilir; oje ve aseton iyi havalandırılan yerde sürülür, manikürde steril araç aranır. Masaj
+ilk 3 aydan sonra, gebelik konusunda eğitimli birine, yan yatarak yaptırılabilir; karna derin baskı uygulanmaz, bazı uçucu yağlar kullanılmaz.
+Botoks, dolgu ve kalıcı makyaj doğum sonrasına bırakılır. Bacakta tek taraflı ağrı ve şişlik varsa oraya masaj yapılmaz: pıhtı olabilir, hemen
+hastaneye gidilir.
+
+## gebelikte-temizlik-ve-telefon
+anahtar: temizli[kg]\w*|camasir suyu|deterjan|\bboya(si|mak)? (kokusu|yap)|ev boya|telefon\w*[a-z ]{0,20}(zarar|kullan|radyasyon|guvenli)|wifi|wi-fi|bilgisayar|mikrodalga
+baglam: gebe|hamile
+haric: icti|yuttu
+kaynak: HSE
+Gebelikte ev temizliği yapılabilir; çamaşır suyunu eldivenle, camı açık bir yerde ve tek başına kullanmanın bebeğe zarar vermesi beklenmez. Çamaşır suyu tuz
+ruhu ya da başka ürünle asla karıştırılmaz; zehirli gaz çıkar. Fırın temizleyici, böcek ilacı ve boya sökücüden uzak durulur; ev boyasını başkası yapar.
+Merdivene çıkılmaz, ağır eşya itilmez. Cep telefonu, kablosuz internet, bilgisayar ve mikrodalga fırın gebelikte güvenle kullanılabilir. Kimyasal
+koklandıktan sonra baş dönmesi, öksürük ya da nefes darlığı olursa temiz havaya çıkılır ve 114 aranır.
+
+## gebelikte-kan-sulandirici-igne
+anahtar: kan sulandir|pihti\w*[a-z ]{0,15}(igne|ilac|onle)|heparin|igne\w*[a-z ]{0,15}pihti|trombofili
+baglam: gebe|hamile|dogum|emzir|lohusa|heparin
+uyari: İğneyi kendi kendinize bırakmayın; tek bacakta şişlik ve ağrı, göğüs ağrısı ya da nefes darlığı olursa hemen 112'yi arayın.
+kaynak: RCOG
+Gebelikte ve doğumdan sonraki 6 haftada damarda pıhtı riski artar; daha önce pıhtı, pıhtılaşma bozukluğu ya da başka riskler varsa doktor karın
+derisine yapılan kan sulandırıcı iğne verebilir. Bu iğneler (düşük molekül ağırlıklı heparin) plasentadan geçmez, bebeğe zarar vermez ve emzirirken
+kullanılabilir. İğne yerinde küçük morluk olağandır. Doğum başlarsa ya da epidural düşünülüyorsa ekibe söylenir. Bol su içmek ve hareket etmek de
+riski azaltır.
+
+## bebek-karinda-ne-duyar
+anahtar: (bebe\w*|karnim\w*)[a-z ]{0,30}(duy(ar|uyor|maya)|sesimi)|sesimi (duy|tani)|karn\w*[a-z ]{0,20}(muzik|konus)|(muzik|ninni)\w*[a-z ]{0,20}dinlet
+baglam: gebe|hamile|karnim|bebe
+haric: aylik|duymuyor|yenidogan|kac ayli
+kaynak: genel bilgi
+Karındaki bebek yaklaşık 18–20. haftada sesleri algılamaya başlar, 24–26. haftadan sonra dış seslere tepki verebilir; en iyi annesinin sesini duyar
+ve doğunca onu tanır. Onunla konuşmak, kitap okumak ve ninni söylemek bağ kurmaya yardımcı olur. Müziğin zekâyı artırdığı gösterilmemiştir;
+normal sesle dinlemek yeterlidir, karna kulaklık dayanmaz. Doğumdan sonra da canlı ninni ve şarkı, kayıttan daha çok gelişim destekler. Çok yüksek
+sesli ortamlarda uzun süre kalınmaz.
+
+## bebekte-el-ayak-morarmasi
+anahtar: (el|ayak|aya[kg])\w*[a-z ]{0,20}(mor|mavi)|akrosiyanoz
+baglam: bebe|yenidogan|aylik|haftalik
+haric: hamile|gebe|sikis|kapi
+uyari: Dudaklar, dil ya da yüz morarıyorsa hemen 112'yi arayın.
+kaynak: Cleveland Clinic
+Yenidoğanın el ve ayaklarının morumsu ve serin olması ilk günlerde ve üşüyünce sık görülür; dolaşım henüz olgunlaşmamıştır ve zararsızdır. Isınınca
+renk düzelir. Ciltte mermer gibi alacalı görünüm de üşümekten olabilir. Bebeğin ısısına ensesinden ve göğsünden bakılır, gerekirse bir kat
+eklenir. Isıtınca geçmeyen morluk, emmeme, uyuşukluk, hızlı soluma ya da soğuk gövde varsa hemen acile gidilir. Tek elde ya da ayakta renk
+değişikliği varsa parmağa dolanmış saç ya da iplik aranır.
+
+## kurdesen
+anahtar: kurdesen|urtiker
+haric: hamileyim|gebeyim
+uyari: Dudak, dil ya da yüz şişerse, nefes almakta zorlanır ya da birden solup gevşerse hemen 112'yi arayın.
+kaynak: NHS
+Kurdeşen, ciltte birden çıkan, kaşıntılı ve yer değiştiren kabarık döküntüdür. Çocuklarda en sık nedeni virüslerdir; yiyecek, ilaç ve böcek ısırığı
+da yapabilir. Çoğunlukla 24 saat ile birkaç gün içinde geçer. Serin uygulama, bol giysi ve kaşımamak rahatlatır; kaşıntı ilacını yaşına göre
+doktor ya da eczacı önerir. 2 günde azalmazsa, yayılırsa, yinelerse ya da yeni bir ilaçtan veya yiyecekten sonra çıktıysa doktora gidilir; o ilaç
+ya da yiyecek doktora sorulmadan yeniden verilmez.
+
+## cocukta-astim-ve-hisilti
+anahtar: \basti?m
+baglam: cocu|oglu|kizi|bebe|yas
+haric: hamile|gebe|\basim
+uyari: Nefes almakta zorlanıyor, konuşamıyor, dudakları morarıyor ya da sprey işe yaramıyorsa hemen 112'yi arayın.
+kaynak: NHS
+Astım yineleyen hışıltı, öksürük, nefes darlığı ve göğüste sıkışma yapar; belirtiler gece, sabaha karşı, koşunca ya da gülünce artar. 5 yaşından
+küçüklerde nezleyle gelen hışıltı çok yaygındır ve her zaman astım değildir; kesin tanı için çoğunlukla 5–6 yaş beklenir, bu arada doktor deneme
+tedavisi verebilir. Sprey, ara hazneyle verilir ve doktorun planına göre kullanılır. Evde ve arabada sigara içilmez. Hışıltı yineliyorsa ya da
+öksürük 3 haftayı geçtiyse doktora gidilir.
+
+## araba-tutmasi
+anahtar: (araba|arac|otobus|yol)\w* tut(uyor|masi|ar)|arabada (kus|mide)
+baglam: cocu|oglu|kizi|bebe|yas|tutmasi
+haric: hamile|gebe|koltu[kg]|kucak
+kaynak: AAP; Mayo Clinic
+Araba tutması en çok 2–12 yaşta görülür. Çocuğun dışarıyı, uzaktaki sabit bir noktayı izlemesi sağlanır; tablet, telefon ve kitap verilmez. Yola
+çıkmadan hafif yemek yenir, araba serin ve havadar tutulur, sigara içilmez, şarkı ve oyunla dikkat dağıtılır. Yolculuk uyku saatine denk
+getirilir, sık mola verilir. Bulantı başlayınca güvenli yerde durup yürümek ve serin hava iyi gelir. Çocuk her zaman kendi oto koltuğunda oturur.
+Bulantı ilacı doktora sorulmadan verilmez. Araba dışında da kusuyor ya da başı ağrıyorsa doktora gidilir.
+
+## ayak-mantari
+anahtar: mantar
+baglam: cocu|oglu|kizi|yas
+haric: hamile|gebe|agz|dil|pisik|bez|yiye|yedir|yemek|zehir|corba
+kaynak: NHS
+Ayak mantarı parmak aralarında kaşıntılı, beyaz, soyulan ve çatlayan deri yapar; kendiliğinden geçmez ama kolay tedavi edilir. Her mantar kremi
+çocuğa uygun değildir: hangisinin kullanılacağı doktora ya da eczacıya sorulur ve belirtiler geçtikten sonra da önerilen süre sürdürülür.
+Ayaklar yıkanıp parmak araları iyice kurulanır, pamuklu çorap her gün değiştirilir, havlu paylaşılmaz, havuzda terlik giyilir. Okula gidebilir. 2
+haftada düzelmezse, yayılırsa ya da ayak şiş ve ağrılıysa doktora gidilir.
+
+## agizda-aft
+anahtar: \baft|agz\w*[a-z ]{0,15}(yara|beyaz leke)|dudag?\w*[a-z ]{0,15}(catl|yara|kuru)
+baglam: cocu|oglu|kizi|bebe|yas
+haric: hamile|gebe|pamukcuk|ucu[kg]|yari[kg]
+kaynak: NHS
+Aft, yanak içi, dudak ya da dilde küçük, beyaz ve ağrılı yaradır; bulaşmaz ve 1–2 haftada kendiliğinden geçer. Yumuşak, ılık ya da serin yiyecek
+verilir; ekşi, tuzlu ve baharatlı yiyecekten kaçınılır, yumuşak diş fırçası kullanılır. Çatlayan dudağa parfümsüz vazelin sürülür, yalaması
+engellenir. Ağız jeli ve gargara yaşına uygunluğu sorulmadan kullanılmaz. Ellerde de döküntü varsa el ayak ağız hastalığı olabilir. İçemiyor,
+ateşi var, yaralar 3 haftayı geçti ya da sık yineliyorsa doktora gidilir.
+
+## sigil
+anahtar: \bsigil
+baglam: cocu|oglu|kizi|bebe|sigil
+haric: hamile|gebe|genital|cinsel
+kaynak: NHS
+Siğil, ciltte bir virüsün yaptığı zararsız, pürtüklü kabarıklıktır; tedavisiz de geçer ama aylar, bazen yıllar sürebilir. Koparılmaz ve kaşınmaz,
+yayılabilir. Bulaşmayı azaltmak için yara bandıyla kapatılır, havlu paylaşılmaz, havuzda terlik giyilir. Eczanedeki siğil ilaçları yüze ve küçük
+çocuğa doktora sorulmadan sürülmez. İncir sütü, sarımsak ve yakma cildi yaralar. Ağrıyan, kanayan, hızla çoğalan, yüzde ya da genital bölgede olan
+siğil doktora gösterilir.
+
+## kirmizi-goz-ve-arpacik
+anahtar: konjonktivit|arpaci[kg]|itdirse|goz\w*[a-z ]{0,20}(kizar|kirmizi|kanli)|kirmizi goz
+baglam: cocu|oglu|kizi|bebe|yenidogan|aylik|arpaci
+haric: hamile|gebe|sampuan|sabun|kacti|carp|flas
+uyari: Bebek 28 günden küçükse, göz çok ağrıyor, ışığa bakamıyor ya da görmesi bozulduysa aynı gün acile gidin.
+kaynak: NHS
+Gözde kızarıklık, çapak ve batma çoğunlukla konjonktivittir; 1–2 haftada kendiliğinden geçebilir ve bulaşıcıdır. Her göz ayrı bir pamukla, kaynatılıp
+ılıtılmış suyla içten dışa silinir, eller sık yıkanır, havlu paylaşılmaz. Damla gerekip gerekmediğine doktor karar verir. Arpacık, kirpik dibinde
+ağrılı şişliktir: günde birkaç kez 5–10 dakika ılık, temiz bez uygulanır, sıkılmaz; çoğu 1–2 haftada iyileşir. Göz kapağı çok şişer, kızarıklık yayılır
+ya da ateş olursa hemen doktora gidilir.
+
+## dis-gicirdatma
+anahtar: gicirdat|dis sik(iyor|ma)
+baglam: cocu|oglu|kizi|bebe|yas|dis
+haric: hamile|gebe|esim|kulakli[kg]|\bfren
+kaynak: AAP
+Diş gıcırdatma küçük çocuklarda çok yaygındır ve çoğunlukla 6 yaşa kadar kendiliğinden geçer; davranış ya da kişilik sorunu göstermez, kurtlarla
+ilgisi gösterilmemiştir. Süt dişleri çıkarken, yorgunken ve heyecanlı günlerde artabilir. Sakin bir yatma rutini, düzenli uyku ve gündüz stresini
+konuşmak yardımcı olur; uyandırmak gerekmez. Sabah çene ya da yüz ağrısı, dişlerde aşınma, horlama ya da nefes durması varsa diş hekimine ya da
+doktora gidilir.
+
+## gozluk-ve-gorme
+anahtar: gozlu[kg]|goz (muayene|bozuk|doktor|tarama)|televizyon\w*[a-z ]{0,15}yakin|gorme (bozuk|sorun|tarama)|miyop|goz tembel
+baglam: cocu|oglu|kizi|bebe|yas
+haric: hamile|gebe|gunes gozlu
+kaynak: AAP
+Televizyona çok yaklaşan, gözünü kısan ya da başını eğen çocuk iyi göremiyor olabilir; göz muayenesi yaptırılır. Şikâyet olmasa da 3 yaş
+civarında ve okuldan önce göz muayenesi gerekir, çünkü göz tembelliği belirti vermeyebilir ve erken tedaviyle düzelir. Gözlük bebeklikte bile takılabilir.
+Bebekte 4. aydan sonra gözlerin kayması olağan değildir. Göz bebeğinde ya da flaşlı fotoğrafta beyaz parlaklık görülürse birkaç gün içinde göz doktoruna
+gidilir.
+
+## gece-alt-islatma
+anahtar: (gece|yata[kg])\w*[a-z ]{0,20}(altin|cisin|isla|kacir|cis yap)|alt(in|ina|ini) (kacir|isla|cis)|gece bezi|yata[kg] islat
+baglam: cocu|oglu|kizi|yas|gece bez
+haric: hamile|gebe|emzir
+kaynak: NHS
+Gece altını ıslatmak 5 yaşından küçüklerde çok yaygındır ve tedavi gerektirmez; çocuk bunu bilerek yapmaz, azarlamak ve ceza sorunu uzatır. Gündüz
+yeterince su içirilir, yatmadan 1 saat önce sıvı azaltılır, yatmadan tuvalete gidilir, gece lambası ve su geçirmez alez kullanılır. Kabızlık
+varsa giderilir. Kuru gece yerine "yatmadan tuvalete gittin" gibi çabası övülür. 5 yaşından sonra sürüyorsa, 6 aydan uzun kuru kaldıktan sonra
+yeniden başladıysa, idrarda yanma ya da çok su içme varsa doktora gidilir.
+
+## kaka-tutma
+anahtar: kaka\w*[a-z ]{0,15}(tut(uyor|ma)|yapmak istemi|yapmaktan kork|kaciriyor)|kakaya cikmak istemi|kilotuna kaka
+baglam: cocu|oglu|kizi|yas|bebe
+haric: hamile|gebe
+kaynak: NHS
+Çocuk çoğunlukla bir kez canı yandığı için kakasını tutar; tuttukça kaka sertleşir ve daha çok acıtır. Kilotta sulu kaka lekesi ishal değil, birikmiş
+sert kakanın çevresinden sızıntı olabilir; bilerek yapılmaz, kızılmaz. Yemeklerden sonra 5–10 dakika, ayakları basamağa basarak oturtulur, çabası
+övülür. Su, meyve, sebze ve hareket artırılır; tuvalet eğitimine bir süre ara verilebilir. Tedavide doktorun verdiği yumuşatıcı ilaç aylarca
+gerekebilir, erken bırakılmaz. Karın şişliği, kusma, kanlı kaka ya da kilo kaybında doktora gidilir.
+
+## cocukta-kilo-fazlaligi
+anahtar: (fazla|asiri) kilolu|kilo\w* fazla|sisman|cok yiyor|kilo (vermeli|versin)|diyet yap
+baglam: cocu|oglu|kizi
+haric: hamile|gebe|emzir
+kaynak: NHS; AAP
+Çocuğun fazla kilolu olup olmadığına göz kararıyla karar verilmez; aile hekimi boyunu, kilosunu ve yaşını büyüme eğrisinde değerlendirir. Çocuğa kendi
+başınıza diyet uygulanmaz, plan doktorla yapılır. Şekerli içecek kesilir, porsiyon yaşına göre küçültülür, sofrada ekran kapatılır, her gün en az 1 saat
+hareket ve yeterli uyku sağlanır. Değişikliği bütün aile yapar. Kilosuyla alay edilmez, yemek ödül ya da ceza olmaz. Hızlı kilo artışı, horlama
+ya da çok su içme varsa doktora gidilir.
+
+## zayif-ve-kisa-cocuk
+anahtar: (cok|cok da) zayif|boy\w*[a-z ]{0,15}(kisa|uzam|gecer mi)|kisa boylu|yasit\w*[a-z ]{0,15}(kucu[kg]|kisa)
+baglam: cocu|oglu|kizi
+haric: hamile|gebe|\bbebe[kg]im
+kaynak: NHS
+Çocukların boyu ve kilosu çok değişir; anne ve babası kısa ya da ince olan çocuk da öyle olabilir. Önemli olan tek ölçüm değil, kendi büyüme eğrisini
+izlemesidir: aile hekiminde düzenli ölçtürülür. Enerjik, iyi uyuyan ve gelişimi yolunda bir çocuk zayıf görünse de çoğunlukla sağlıklıdır; zorla
+yedirmek ve iştah şurubu önerilmez. Büyümesi yavaşladıysa, eğrisinde aşağı düşüyorsa, kıyafet numarası bir yıldır değişmediyse, sık hasta oluyor, ishal
+ya da halsizlik yaşıyorsa çocuk doktoruna gidilir.
+
+## harf-soyleyememe
+anahtar: \b(r|s|k|l)\b (harf|ses)|harf\w*[a-z ]{0,15}(soyle|cikar|yut)|peltek|telaffuz|konusmasi anlasilmi
+baglam: cocu|oglu|kizi|yas
+haric: okuma|yazma|alfabe
+kaynak: ASHA
+Çocuklar sesleri sırayla öğrenir; "r", "s", "ş" ve "l" en geç oturan seslerdir ve 5–6 yaşa, "r" bazen daha geç yaşa kadar yanlış söylenebilir.
+Yanlışı düzelttirip yineletmek yerine doğrusu doğal biçimde söylenir: "Ayaba" derse "Evet, kırmızı araba" denir. Kitap okumak ve karşılıklı konuşmak
+yardımcı olur. 3 yaşında yabancılar konuşmasının çoğunu, 4 yaşında neredeyse tamamını anlamalıdır. Anlaşılmıyorsa, konuşmaktan kaçınıyorsa ya da
+işitmesinden kuşku varsa dil ve konuşma terapistine gidilir ve işitme testi yapılır.
+
+## yalan-soyleme
+anahtar: yalan (soyl|uydur)|hikaye uydur|yalanci|inkar edi
+baglam: cocu|oglu|kizi|yas
+kaynak: AACAP
+Çocuklarda yalan ve uydurma çok yaygındır ve çoğunlukla gelişimin olağan bir parçasıdır; 4–5 yaşta çocuk hayal ile gerçeği tam ayıramaz. Büyüdükçe cezadan kaçmak ya da sizi üzmemek
+için yalan söyleyebilir. "Yalancı" demek ve ağır ceza yalanı artırır. Bildiğiniz bir şeyi sorup tuzak kurmayın; "Süt dökülmüş, birlikte silelim" deyin.
+Doğruyu söylediğinde övün ve siz de ona karşı dürüst olun. Sık ve başkasına zarar veren yalan, çalma ya da büyük bir korku varsa çocuk doktoruna ya
+da psikoloğa danışılır.
+
+## kufur
+anahtar: kufur|kotu (soz|kelime)|ayip (soz|kelime)
+baglam: cocu|oglu|kizi|yas
+kaynak: genel bilgi
+3–5 yaşta çocuk duyduğu kötü sözü anlamını bilmeden, tepki görmek için yineler; yaygındır ve çoğunlukla geçer. Gülmek ya da çok kızmak ilgiyi artırır.
+Sakin ve kısa konuşulur: "Bu söz insanları üzer, evimizde kullanmıyoruz." Öfkesi için başka söz öğretilir: "Çok kızdım" gibi. İlk seferde görmezden
+gelmek işe yarayabilir. Evdekiler ve izledikleri örnek olur. Dövmek ya da ağzına biber sürmek zararlıdır. Sözle birlikte sürekli saldırganlık varsa
+uzmana danışılır.
+
+## utangac-cocuk
+anahtar: utangac|cekingen|yabanci\w*[a-z ]{0,15}(kork|agli)|kimseyle (konus|oyna)mi
+baglam: cocu|oglu|kizi|bebe|yas
+haric: canavar|karanlik
+kaynak: genel bilgi
+Utangaçlık bir mizaç özelliğidir, hastalık değildir; bebeklerde 8–9. ayda başlayan yabancı korkusu da olağandır. Çocuk zorla öne itilmez ve yanında
+"o utangaç" denmez. Yeni ortama erken gidilir, yanında kalınıp alışması beklenir, önce tek bir arkadaşla kısa oyunlar kurulur, küçük adımları övülür.
+Ne olacağı önceden anlatılır. Evde konuşup okulda 1 aydan uzun hiç konuşmuyorsa, göz teması ve ilgi azsa ya da korku günlük yaşamını engelliyorsa
+çocuk doktoruna danışılır.
+
+## ayrilik-kaygisi
+anahtar: (benden|annesinden|yanimdan) (hic )?ayril|yapis(iyor|ik)|tuvalete bile|odadan cikinca agl\w*|pesimden
+baglam: cocu|oglu|kizi|bebe|aylik|yas
+haric: \besim|\bes(im|imden)\b|surekli yapisik meme|kulagi
+kaynak: AAP
+Ayrılık kaygısı 8. ay civarında başlar, 10–18. aylarda artar ve 2–3 yaşta azalır; size bağlandığını gösterir. Ce-ee ve saklambaç, gidenin geri
+döndüğünü öğretir. Giderken gizlice kaçılmaz: kısa, güler yüzlü bir vedayla ne zaman dönüleceği söylenir ve söz tutulur. Önce kısa ayrılıklar
+denenir, tanıdığı biriyle bırakılır. Tok ve uykusunu almışken ayrılmak kolaydır. Sevdiği bir oyuncak yardımcı olur. Okul çağında yoğun sürüyor ya da
+kusma, karın ağrısı yapıyorsa doktora danışılır.
+
+## hayir-deme-ve-inat
+anahtar: hep hayir|hayir diyor|\binat|soz dinlemi|laf dinlemi|2 yas (krizi|sendrom)|iki yas (krizi|sendrom)
+baglam: cocu|oglu|kizi|yas
+kaynak: genel bilgi
+1,5–3 yaşta sürekli "hayır" demek, çocuğun kendi başına karar verme isteğindendir ve sağlıklı bir gelişim basamağıdır. Evet-hayır sorusu yerine iki
+seçenek sunulur: "Mavi mi kırmızı mı?" Komutlar kısa ve olumlu söylenir, geçişler önceden haber verilir. Az sayıda, açık ve değişmeyen kural konur;
+güvenlikte pazarlık yapılmaz. Uyduğunda hemen övülür. Küçük inatlaşmalar görmezden gelinir. Açlık ve yorgunluk inadı artırır. Dövmek ve bağırmak işe
+yaramaz, korkutur ve saldırganlığı artırır.
+
+## odul-ve-mola
+anahtar: \bmola (yontem|ver)|dusunme (kosesi|sandalye)|time ?out|odul|rusvet|cikartma tablo
+baglam: cocu|oglu|kizi|yas|yontem|mola
+haric: yarisma|kitap odul
+kaynak: AAP
+En etkili yöntem iyi davranışı hemen ve belirterek övmektir: "Oyuncağını toplaman çok yardımcı oldu." Çıkartma gibi küçük ödüller yeni alışkanlıkta kısa
+süre işe yarar; şeker ve ekran ödül yapılmaz, ağlayınca susturmak için verilen ödül ağlamayı artırır. Mola, kural bozulunca çocuğu sıkıcı ama güvenli bir
+yerde, yaşı kadar dakika sakinleştirmektir; 2–3 yaştan önce anlamlı değildir. Önce bir kez uyarılır, bitince konu kapatılır. Karanlık odaya kapatmak ve
+utandırmak zararlıdır.
+
+## cocuga-vurduktan-sonra
+anahtar: (cocug|oglu|kizi|bebe)\w*[a-z ]{0,15}(vurdum|dovdum|tokat attim)|(vurdum|dovdum)[a-z, ]{0,20}(pisman|uzgun)|elim kalkti
+uyari: Kendinizi yine tutamayacağınızı hissederseniz çocuğu güvenli bir yere bırakıp uzaklaşın; destek için ALO 183'ü arayın.
+kaynak: AAP
+Pişman olmak, anne babanın değişmek istediğini gösterir. Çocuktan kısa ve açık biçimde özür dilenir: vurmanın yanlış olduğu, bunun çocuğun suçu
+olmadığı ve bir daha başka yol bulunacağı ona söylenir. Vurmak çocuğa zarar verir ve davranışı düzeltmez. Öfke yükselince çocuğu güvenli yerde bırakıp
+birkaç dakika uzaklaşmak, su içmek ve birini aramak işe yarar. Uykusuzluk ve yalnızlık öfkeyi artırır, yardım istenir. Yineliyorsa aile hekimine ya
+da psikoloğa gidilir. Çocukta ağrı, morluk ya da halsizlik varsa hemen doktora götürülür.
+
+## hayali-arkadas
+anahtar: hayali arkadas|gorunmez arkadas
+baglam: cocu|oglu|kizi|yas|bebe
+kaynak: AAP
+Hayali arkadaş 3–6 yaşta yaygın ve olağandır; yalnızlık ya da hastalık göstermez, çocuk onunla duygularını ve ilişkileri dener. Alay edilmez, oyununa saygı
+gösterilir ama yaptığı şeyin sorumluluğu hayali arkadaşa yüklenmez. Oyuna siz yön vermeyin, çocuk isterse katılın. Çoğu çocuk okul çağında kendiliğinden
+bırakır. Hayali arkadaş şiddete itiyor ya da çocuğu korkutuyorsa, çocuk gerçek arkadaş hiç istemiyorsa ya da davranışı birden değiştiyse çocuk doktoruna
+danışılır.
+
+## battaniyeye-baglanma
+anahtar: battaniye\w*[a-z ]{0,20}(ayril|birak|birlikte|tasi)|(oyunca[kg]|ayici[kg])\w*[a-z ]{0,10}ayrilm|uyku arkadas
+baglam: cocu|oglu|kizi|yas|bebe
+uyari: 1 yaşından küçük bebeğin yatağına battaniye ve yumuşak oyuncak koymayın; boğulma riski vardır.
+kaynak: AAP
+Battaniyeye ya da yumuşak bir oyuncağa bağlanmak küçük çocuklarda olağan ve sağlıklıdır; uykuya geçerken ve ayrılıkta çocuğu rahatlatır. Zorla alınmaz,
+saklanmaz ve bununla alay edilmez; çoğu çocuk okul çağında kendisi bırakır. Aynısından bir yedek bulundurmak ve sık yıkamak işe yarar. Zamanla yalnızca
+uyku ve yolculukla sınırlanabilir.
+
+## hayvana-kotu-davranma
+anahtar: (hayvan|kedi|kope[kg])\w*[a-z ]{0,20}(kotu davran|vuruyor|eziyet|canini yak|kuyrug)
+baglam: cocu|oglu|kizi|yas
+kaynak: genel bilgi
+Küçük çocuk hayvanın canının yandığını bilmeden kuyruğunu çekebilir ya da vurabilir; bu yaşta çoğunlukla merak ve güç denemesidir. Hemen araya girilir,
+"Canı yanıyor, yumuşak seviyoruz" denip açık elle okşamak gösterilir. Çocuk hayvanla yalnız bırakılmaz; tepki veren hayvan ısırabilir. Mama ya da su
+verme gibi küçük görevler şefkati öğretir. Okul çağında bilerek, yineleyen biçimde acı vermek ciddi bir işarettir: çocuk şiddet görüyor ya da izliyor
+olabilir, çocuk psikiyatristine başvurulur.
+
+## renk-kalem-ve-okul-olgunlugu
+anahtar: renk\w*[a-z ]{0,15}(ogren|say|bil|taniy)|kalem tut|resim yap|saymayi|sayi\w*[a-z ]{0,10}ogren|okul olgunlu|okula hazir|ilkokul\w*[a-z ]{0,15}(basla|hazir)
+baglam: cocu|oglu|kizi|bebe|yas|ne zaman|olgunlu
+kaynak: genel bilgi
+Çocuk 1,5 yaş civarında karalar, 3 yaşta daire çizmeye başlar, 4 yaşta kalemi parmaklarıyla tutar. Renkleri 3 yaşta ayırt eder, 4 yaşta birkaçının adını
+söyler; 5 yaşta 10'a kadar sayar. Okula hazır olmak harf bilmekten çok kendini anlatmak, sırasını beklemek, tuvalete tek başına gitmek ve
+anneden ayrılabilmektir. Oyun, kitap, kalın boya kalemi ve günlük işlerde birlikte saymak yeter; ders gibi çalıştırmak gerekmez. Kazandığı beceriyi
+yitirirse ya da belirgin geriyse doktora danışılır.
+
+## nesne-atma-ve-agza-goturme
+anahtar: (nesne|oyunca[kg]|yemek|kasi[kg]|her sey)\w*[a-z ]{0,15}(at(iyor|ar)|firlat|agz)|agzina (al|gotur|sok)
+baglam: bebe|aylik|oglu|kizi|cocu
+haric: hap|ilac|yuttu|pil|deterjan|sigara
+kaynak: genel bilgi
+Bebeğin her şeyi ağzına götürmesi dünyayı tanıma yoludur; 3–4. ayda başlar, 2 yaşa doğru azalır. 8–12. aylarda eşyaları bırakıp düşüşünü izlemesi de
+neden-sonuç öğrenmesidir, yaramazlık değildir. Güvenli, yıkanabilir ve tuvalet kâğıdı rulosundan büyük oyuncaklar verilir; düğme pil, bozuk para ve balon
+ulaşamayacağı yere kaldırılır. Atmaması istenen şey sakince alınır, yerine top ve kutu oyunu verilir. Bu dönemde
+bebek yakından izlenir.
+
+## down-sendromu
+anahtar: \bdown (sendrom|risk|test|bebe|cocu|lu)|trizomi ?21
+kaynak: NHS
+Down sendromu, fazladan bir 21. kromozomla olur; anne ya da babanın yaptığı bir şeyden kaynaklanmaz. Tarama testi yalnızca olasılık verir, kesin tanı
+amniyosentez gibi bir testle konur. Tanı sonrası her duygu olağandır; kararlar aceleye getirilmeden genetik danışmanla konuşulur. Çocuklar gelişim
+basamaklarına daha geç ulaşır ama öğrenir, okula gider ve sevgiyle büyür. Yaklaşık yarısında kalp sorunu vardır, bu yüzden kalp ultrasonu, işitme, göz ve
+tiroid kontrolleri yapılır. Erken fizik tedavi, dil terapisi ve özel eğitim çok yararlıdır.
+
+## yarik-dudak-damak
+anahtar: yari[kg] (dudak|damak)|(dudak|dama)\w* yari|tavsan dudak
+kaynak: NHS
+Yarık dudak ve damak sık görülen, ameliyatla düzeltilebilen bir doğum farklılığıdır; çoğunlukla annenin yaptığı bir şeyden olmaz. Dudak ameliyatı
+genellikle 3–6. ayda, damak ameliyatı 6–12. ayda yapılır. Yarık dudaklı bebek çoğunlukla emebilir; yarık damaklı bebek yeterli emiş yapamayabilir, özel
+yumuşak biberonla sağılmış süt verilir ve dik tutulur. Kilo alımı yakından izlenir. Kulak iltihabı ve konuşma için kulak burun boğaz ve dil terapisi
+takibi gerekir. Bu konuda deneyimli bir ekibin olduğu merkeze erken başvurulur.
+
+## pes-ekinovarus
+anahtar: (aya[kg]|ayak)\w*[a-z ]{0,15}(ice donuk|carpik|yamuk)[a-z ]{0,10}dog|carpik ayak|yumru ayak|ekinovarus|clubfoot
+kaynak: NHS
+Doğuştan çarpık ayakta (yumru ayak) ayak içe ve aşağı dönüktür; bebeğe ağrı vermez ve annenin yaptığı bir şeyden olmaz. Tedaviye ilk 1–3 haftada, doku
+yumuşakken başlanır: Ponseti yönteminde ayak nazikçe düzeltilip her hafta alçı yenilenir, 5–8 hafta sürer, çoğu bebekte küçük bir tendon işlemi eklenir.
+Ardından tekrarı önlemek için özel ayakkabılı cihaz 4–5 yaşa kadar, çoğunlukla uykuda takılır. Cihazı bırakmak en sık tekrar nedenidir. Çoğu çocuk
+normal yürür ve koşar. Elle kolayca düzelen ayak ise duruşa bağlıdır ve kendiliğinden geçebilir.
+
+## depremde-bebek
+anahtar: deprem\w*|afet cant|sarsinti
+baglam: bebe|cocu|canta|sirasinda|aninda|olursa|ne yap
+haric: siddet|nerede|kac buyuk
+kaynak: AFAD
+Sarsıntı sırasında koşulmaz, merdiven, balkon ve asansör kullanılmaz. Bebek yanınızdaysa göğsünüze alıp sağlam bir masanın altında ya da yanında çökün,
+üzerine kapanıp başını koruyun, tutunun. Sarsıntı durunca ayakkabı giyilip dışarı çıkılır, gaz ve elektrik kapatılır. Bebeğin yatağı pencereden uzağa konur,
+dolaplar duvara sabitlenir. Çantaya bez, ıslak mendil, yedek giysi, battaniye, su, ilaçları, kimlik ve aşı bilgisi konur; mama alıyorsa mama ve
+temiz su eklenir. Emzirme afette en güvenli beslenmedir, sürdürülür.
+
+## sicak-havada-bebek
+anahtar: (cok )?sica[kg]\w*[a-z ]{0,25}(bebe|koru|serin)|sicak carp|gunes carp|bebe\w*[a-z ]{0,20}(serinlet|sicaktan)|klima\w*[a-z ]{0,20}|vantilator
+baglam: bebe|yenidogan|cocu|aylik|oglu|kizi
+haric: hamile|gebe|su sicak|corba|yemek|mama
+uyari: Çok sıcak ve halsiz, uykuya eğilimli, kusan ya da bilinci bulanık çocuk için hemen 112'yi arayın.
+kaynak: NHS
+Sıcakta bebek 11–16 arasında güneşe çıkarılmaz, gölgede tutulur ve tek kat ince giydirilir; içeride yalnız bez yeter. Bebek arabası örtüyle kapatılmaz,
+içi çok ısınır; şemsiye kullanılır. Daha sık emzirilir; 6 aydan küçük, anne sütü alan bebeğe su gerekmez, mama alana aralarda az kaynatılmış ılık su
+verilebilir. Oda serinletilir: klima çok soğuğa ayarlanmaz, hava akımı bebeğe yöneltilmez. Ilık banyo rahatlatır. Bebek arabada bir an bile
+bırakılmaz. Az çiş, kuru ağız ve çökük bıngıldak susuzluktur, hemen doktora gidilir.
+
+## bebekle-araba-yolculugu
+anahtar: uzun yol|araba\w* yolcul|(bebe|cocu)\w*[a-z ]{0,20}(otobus|tren)
+baglam: bebe|yenidogan|cocu|aylik
+haric: hamile|gebe|tutuyor|tutmasi
+kaynak: AAP
+Bebekle uzun yola çıkılabilir. Her yolculukta arkaya dönük oto koltuğu kullanılır, kemer altında kalın mont giydirilmez; kucakta taşınmaz. En çok 2 saatte
+bir durulur, bebek koltuktan alınıp beslenir, altı değiştirilir ve sırtüstü uzatılır; araç giderken koltuktan çıkarılmaz. Oto koltuğu uyku yeri değildir,
+varınca düz yatağa alınır. Yenidoğanda ve prematürede yolculuk kısa tutulur. Cam güneşliği, yedek giysi ve su alınır. Araçta sigara içilmez ve bebek
+bir an bile yalnız bırakılmaz.
+
+## bebegi-yalniz-birakma
+anahtar: (evde|odada|yalniz) [a-z ]{0,15}yalniz birak|yalniz birak|evde tek basina|(cocu|oglu|kizi)\w*[a-z ]{0,15}evde yalniz
+baglam: bebe|cocu|oglu|kizi|yas
+kaynak: genel bilgi
+Bebek ve küçük çocuk evde, arabada ya da banyoda kısa süreliğine bile yalnız bırakılmaz; markete ya da komşuya giderken yanınıza alın ya da bir
+yetişkinden yardım isteyin. Aynı evde başka odadayken bebek boş ve güvenli yatağında birkaç dakika kalabilir, onu duyabilmeniz gerekir. Küçük kardeş,
+çocuk yaştaki ağabey ya da ablaya emanet edilmez. 12 yaşından küçük çocuk uzun süre tek başına kalmaya hazır sayılmaz. Yardım alacak kimseniz yoksa aile
+hekiminize ya da ALO 183'e danışabilirsiniz.
+
+## bakici-ve-buyukanne
+anahtar: bakici|dadi\b|(buyukanne|anneanne|babaanne|dede)\w*[a-z ]{0,15}bak(iyor|sin|acak|masi)
+baglam: bebe|cocu|bakici|oglu|kizi
+haric: hasta bakici|ucret|maas|fiyat
+kaynak: genel bilgi
+Bebeğe değişmeyen, sevgi dolu ve güvenilir bir kişinin bakması gelişimini destekler; büyükanne ya da bakıcı annenin yerini almaz. Bakıcıda deneyim,
+referans, sağlık durumu ve ilk yardım bilgisi aranır; işe başlamadan birkaç gün birlikte vakit geçirilir. Kurallar yazılı ve net konuşulur: sırtüstü
+uyku, bebeği asla sarsmamak, 1 yaşından önce bal vermemek, sigara içmemek, ekran, ilaç ve acil numaralar. Çocukta açıklanamayan morluk, birden başlayan
+korku ya da içe kapanma ciddiye alınır.
+
+## esle-catisma
+anahtar: \besim(le|le de)?\b[a-z ]{0,30}(kavga|tartis|anlasam|soguk|uzaklas)|evlili[kg]\w*[a-z ]{0,20}(kotu|bozul|sorun)
+baglam: bebe|dogum|cocu|hamile|gebe|esim
+haric: bosan|dava|avukat|vur|dov|siddet|korkuyorum|tehdit
+uyari: Eşiniz size vuruyor, tehdit ediyor ya da korkutuyorsa bu bir tartışma değil şiddettir; ALO 183'ü, tehlikede 112'yi arayın.
+kaynak: genel bilgi
+Bebekten sonra çiftlerin daha çok tartışması yaygındır; uykusuzluk, iş yükü ve az zaman etkilidir. Yorgun ya da kızgınken değil, sakin bir anda
+konuşulur; "Sen hiç…" yerine "Gece kalkınca çok yoruluyorum, sabah sen alır mısın?" gibi somut istekte bulunulur. İşler açıkça bölüşülür, her gün 10
+dakika bebek dışında bir şey konuşulur. Çocuğun önünde bağırılmaz. Biriniz sürekli mutsuz ya da öfkeliyse doğum sonrası depresyon olabilir. Çözülemiyorsa
+aile danışmanı yardımcı olur.
+
+## aile-buyukleri-karismasi
+anahtar: (kayinvalide|kaynana|annem|babaannesi|anneannesi|akraba|herkes)\w*[a-z ]{0,30}(karis|elestir|mudahale|ogut|baski)
+baglam: bebe|cocu|dogum|kayinvalide|kaynana|hamile|gebe
+haric: siddet|vur|dov
+kaynak: genel bilgi
+Aile büyüklerinin bebeğin bakımına karışması çok yaygındır ve yorucudur; çoğu iyi niyetlidir ama bilgisi eski olabilir. Kısa ve kararlı bir yanıt işe
+yarar: "Teşekkür ederim, doktorumuz böyle önerdi." Eşinizle önce ikiniz karar verin, kendi ailesine o söylesin. Yardım isteyeceğiniz işi siz belirleyin:
+yemek ya da ütü gibi. Bal, su, kundak, tuzlama ve yüzüstü yatırma gibi zararlı önerilerde geri adım atılmaz. Sınır koymak saygısızlık değildir. Sürekli
+üzgün ya da baskı altındaysanız destek alın.
+
+## uvey-ebeveyn
+anahtar: uvey (anne|baba|cocu|kardes|kiz|og[lu])|esimin (onceki|ilk) (evlili|cocu)
+kaynak: genel bilgi
+Üvey çocukla bağ kurmak zaman ister, çoğunlukla yıllarla ölçülür; hemen sevmesi ya da "anne" demesi beklenmez. Önce güvenilir bir yetişkin olarak birlikte
+hoş vakit geçirilir, disiplini ilk dönemde öz ebeveyni üstlenir. Öbür ebeveyni hakkında kötü konuşulmaz, onu sevmesi size ihanet sayılmaz. Kurallar
+eşinizle birlikte belirlenir ve bütün çocuklara eşit uygulanır. Öfke ve mesafe kişisel algılanmaz. Çocuk uzun süre içine kapanır, okulu bozulur ya da
+evde sürekli çatışma olursa aile danışmanı yardımcı olur.
+
+## bebek-kan-grubu
+anahtar: kan grub\w*
+baglam: bebe|cocu|yenidogan|kimden
+haric: uyusmaz|\brh\b|negatif
+kaynak: genel bilgi
+Bebeğin kan grubu anne ve babadan gelen genlerle belirlenir, ikisinden de farklı olabilir: örneğin A ve B grubu anne babanın çocuğu A, B, AB ya da 0
+olabilir. İki 0 grubu ebeveynin çocuğu ise 0 olur. Kesin sonuç kan testiyle öğrenilir; annenin kan grubu 0 ya da Rh negatifse doğumda kordon kanından
+bakılır, öbür bebeklerde rutin değildir. Kan grubu kişiliği ve sağlığı belirlemez. Bebekte ilk gün başlayan ya da hızla artan sarılık kan uyuşmazlığından
+olabilir, hemen doktora gidilir.
+
+## karin-sisligi-bebekte
+anahtar: karn\w*[a-z ]{0,15}(sis\b|sis(ti|kin)|davul|gergin)
+baglam: bebe|yenidogan|aylik|oglu|kizi|cocu
+haric: hamile|gebe|dogumdan sonra
+uyari: Karın sert ve gergin, bebek yeşil kusuyor, kaka ya da gaz yapamıyor ya da çok halsizse hemen acile gidin.
+kaynak: AAP
+Bebeklerin karnı beslenme sonrası yuvarlak ve dolgun görünür; karın kasları zayıf olduğundan bu olağandır. Beslenmeler arasında yumuşak olmalıdır. Gazdan
+şişen karın için bebek beslenince dik tutulup gazı çıkarılır, karnı saat yönünde ovulur, bacaklarına bisiklet hareketi yaptırılır. Birkaç gün kaka
+yapmayan ama yumuşak kaka yapan, emen ve neşeli bebekte çoğunlukla sorun yoktur. Kilo almıyor, sık kusuyor ya da karnı giderek büyüyorsa doktora
+gösterilir.
+
+## asiri-besleme
+anahtar: kusana kadar|asiri besl|doydugunu (anla|bilm)|fazla (mama|sut) (ver|ic)|cok (mama|sut) (iciyor|emiyor)
+baglam: bebe|aylik|haftalik|yenidogan|oglu|kizi
+haric: inek
+kaynak: WIC
+Emzirilen bebek çoğunlukla doyunca bırakır; memeyi yalnız açlıktan değil rahatlamak için de ister. Çok hızlı akan süt ya da biberon ise gerektiğinden fazla
+almasına ve kusmasına yol açabilir. Başını çevirmesi, ağzını kapaması, ellerini gevşetmesi ve yavaşlaması doyduğunu gösterir; biberonu bitirmesi için
+zorlanmaz. Biberon yataya yakın tutulur, sık ara verilir, yavaş akışlı emzik seçilir. Doyduktan sonra emmek istiyorsa emzik ya da kucak denenebilir. Fışkırır
+gibi ya da yeşil kusma varsa hemen doktora gidilir.
