@@ -46,6 +46,7 @@ def main() -> int:
     from config.settings import APP_NAME, ModelSettings, model_file
     from inference.engine import LocalModel
     from storage.history import ConversationStore
+    from storage.jsonlist import FeedbackStore, QuestionStore
     from storage.profile import Profile, ProfileStore
     from ui.main_window import MainWindow
 
@@ -60,6 +61,8 @@ def main() -> int:
         store=ConversationStore(data_dir / "history"),
         settings_path=data_dir / "settings.json",
         profile_store=ProfileStore(data_dir / "profile.json"),
+        question_store=QuestionStore(data_dir / "sorular.json"),
+        feedback_store=FeedbackStore(data_dir / "hatali.json"),
     )
     window.setAttribute(Qt.WA_DontShowOnScreen, True)
     window.resize(1180, 780)

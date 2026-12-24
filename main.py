@@ -11,6 +11,7 @@ from PySide6.QtWidgets import QApplication
 from config.settings import APP_ID, APP_NAME, app_data_dir, load_settings, model_file, settings_file
 from inference.engine import LocalModel
 from storage.history import ConversationStore
+from storage.jsonlist import FeedbackStore, QuestionStore
 from storage.profile import ProfileStore
 from ui.main_window import MainWindow
 
@@ -33,6 +34,8 @@ def main(argv: list[str] | None = None) -> int:
         store=ConversationStore(app_data_dir() / "history"),
         settings_path=settings_file(),
         profile_store=ProfileStore(app_data_dir() / "profile.json"),
+        question_store=QuestionStore(app_data_dir() / "doktora-sorulacaklar.json"),
+        feedback_store=FeedbackStore(app_data_dir() / "hatali-cevaplar.json"),
     )
     window.show()
     return app.exec()

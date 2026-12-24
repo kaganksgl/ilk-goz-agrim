@@ -11,10 +11,13 @@ from PySide6.QtWidgets import (
     QApplication,
     QFrame,
     QHBoxLayout,
+    QInputDialog,
     QLabel,
+    QLineEdit,
     QListWidget,
     QListWidgetItem,
     QMainWindow,
+    QMenu,
     QMessageBox,
     QPushButton,
     QScrollArea,
@@ -33,13 +36,17 @@ from knowledge.cards import load_cards
 from safety.dose import DOSE_REFUSAL_MESSAGE, is_dose_request
 from safety.emergency import detect as detect_emergency
 from safety.emergency import emergency_message, notice_for
-from storage.history import ConversationStore
+from storage.history import ConversationStore, date_group
+from storage.jsonlist import FeedbackStore, QuestionStore
 from storage.profile import Profile, ProfileStore
+from ui.feedback_dialog import FeedbackDialog
 from ui.profile_dialog import ProfileDialog
+from ui.questions_dialog import QuestionsDialog
 from ui.settings_dialog import SettingsDialog
 from ui.style import FONT_SCALES, build_stylesheet
 from ui.theme import PALETTES, effective_scheme, qt_palette
-from ui.widgets import ChatInput, EmergencyBubble, MessageBubble, ThinkingIndicator
+from ui.topics import FOR_YOU, TOPICS, questions_for
+from ui.widgets import ChatInput, EmergencyBubble, FlowLayout, MessageBubble, ScrollContent, ThinkingIndicator
 from ui.worker import InferenceWorker
 
 DISCLAIMER = (
@@ -84,6 +91,8 @@ class MainWindow(QMainWindow):
         store: ConversationStore | None = None,
         settings_path: Path | None = None,
         profile_store: ProfileStore | None = None,
+        question_store: QuestionStore | None = None,
+        feedback_store: FeedbackStore | None = None,
     ):
         super().__init__()
         self.settings = settings
@@ -96,7 +105,10 @@ class MainWindow(QMainWindow):
         self.transcript: list[dict] = []
         self.profile_store = profile_store
         self.profile = profile_store.load() if profile_store is not None else None
+        self.question_store = question_store
+        self.feedback_store = feedback_store
         self._thinking: ThinkingIndicator | None = None
+        self._replaced: dict | None = None  # "Yeniden sor" ile değiştirilen cevap; yenisi gelmezse geri konur
         self.state = "not_loaded"
         self.model_path: str | None = None
         self._model_file = initial_model_path
@@ -111,6 +123,8 @@ class MainWindow(QMainWindow):
         self.apply_appearance()
         QApplication.instance().styleHints().colorSchemeChanged.connect(self._on_system_scheme_changed)
         self._update_profile_ui()
+        self._update_questions_button()
+        self.show_topic(None)
         self.refresh_conversation_list()
 
         self._model = model
@@ -192,7 +206,18 @@ class MainWindow(QMainWindow):
         self.new_chat_button.setToolTip("Yeni sohbet (Ctrl+N)")
         self.new_chat_button.clicked.connect(self.new_conversation)
         s.addWidget(self.new_chat_button)
+        self.questions_button = QPushButton(objectName="secondaryButton")
+        self.questions_button.setToolTip("Muayenede sormak istediklerinizin listesi; yazdırabilirsiniz")
+        self.questions_button.clicked.connect(self.open_questions)
+        self.questions_button.setVisible(self.question_store is not None)
+        s.addWidget(self.questions_button)
         s.addWidget(QLabel("Geçmiş sohbetler", objectName="sidebarTitle"))
+        self.search = QLineEdit()
+        self.search.setPlaceholderText("Sohbetlerde ara…")
+        self.search.setAccessibleName("Geçmiş sohbetlerde ara")
+        self.search.setClearButtonEnabled(True)
+        self.search.textChanged.connect(lambda _text: self.refresh_conversation_list())
+        s.addWidget(self.search)
         self.conversation_list = QListWidget(objectName="conversationList")
         self.conversation_list.setAccessibleName("Geçmiş sohbetler")
         self.conversation_list.setWordWrap(True)
@@ -202,14 +227,24 @@ class MainWindow(QMainWindow):
         self.conversation_list.setResizeMode(QListWidget.Adjust)
         self.conversation_list.itemActivated.connect(self._on_conversation_activated)
         self.conversation_list.itemClicked.connect(self._on_conversation_activated)
+        self.conversation_list.setContextMenuPolicy(Qt.CustomContextMenu)
+        self.conversation_list.customContextMenuRequested.connect(self._show_conversation_menu)
+        self.conversation_list.currentItemChanged.connect(lambda *_: self._update_controls())
         s.addWidget(self.conversation_list, 1)
         self.history_note = QLabel(objectName="sidebarNote")
         self.history_note.setWordWrap(True)
         s.addWidget(self.history_note)
-        self.delete_button = QPushButton("Sohbeti sil", objectName="dangerButton")
+        # Sağ tık menüsündeki işlemler, menüyü bilmeyenler ve klavye kullananlar için burada da var.
+        self.rename_button = QPushButton("Adlandır", objectName="secondaryButton")
+        self.rename_button.setAccessibleName("Seçili sohbeti yeniden adlandır")
+        self.rename_button.clicked.connect(self.rename_selected_conversation)
+        self.delete_button = QPushButton("Sil", objectName="dangerButton")
         self.delete_button.setAccessibleName("Seçili sohbeti sil")
         self.delete_button.clicked.connect(self.delete_selected_conversation)
-        s.addWidget(self.delete_button)
+        row = QHBoxLayout()
+        row.addWidget(self.rename_button, 1)
+        row.addWidget(self.delete_button, 1)
+        s.addLayout(row)
         return sidebar
 
     def _build_chat_area(self) -> QWidget:
@@ -245,7 +280,12 @@ class MainWindow(QMainWindow):
         body.addWidget(self.notice)
 
         self.stack = QStackedWidget()
-        self.stack.addWidget(self._build_welcome())
+        welcome_scroll = QScrollArea(objectName="welcomeScroll")
+        welcome_scroll.setWidgetResizable(True)
+        welcome_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        welcome_scroll.setWidget(self._build_welcome())
+        welcome_scroll.viewport().setAutoFillBackground(False)
+        self.stack.addWidget(welcome_scroll)
         self.scroll = QScrollArea(objectName="messages")
         self.scroll.setWidgetResizable(True)
         # "Yapışkan" kaydırma: kullanıcı en alttaysa cevabı takip eder; yukarı kaydırdıysa yerinde bırakır.
@@ -281,22 +321,34 @@ class MainWindow(QMainWindow):
         return area
 
     def _build_welcome(self) -> QWidget:
-        page = QWidget(objectName="welcome")
+        page = ScrollContent(objectName="welcome")
         w = QVBoxLayout(page)
         w.addStretch(1)
         title = QLabel("Merhaba! Size nasıl yardımcı olabilirim?", objectName="welcomeTitle")
         title.setAlignment(Qt.AlignCenter)
+        title.setWordWrap(True)
         w.addWidget(title)
         text = QLabel(WELCOME_TEXT, objectName="welcomeText")
         text.setAlignment(Qt.AlignCenter)
         text.setWordWrap(True)
         w.addWidget(text)
         w.addSpacing(12)
+        self.topic_buttons: dict[str, QPushButton] = {}
+        chips = FlowLayout()
+        for topic in [FOR_YOU, *TOPICS]:
+            chip = QPushButton(topic, objectName="topicButton")
+            chip.setCheckable(True)
+            chip.setAccessibleName("Konu: " + topic)
+            chip.clicked.connect(lambda _checked=False, t=topic: self.show_topic(t))
+            self.topic_buttons[topic] = chip
+            chips.addWidget(chip)
+        w.addLayout(chips)
+        w.addSpacing(8)
         self.example_buttons: list[QPushButton] = []
         for question in EXAMPLE_QUESTIONS:
             button = QPushButton(question, objectName="exampleButton")
             button.setAccessibleName("Örnek soru: " + question)
-            button.clicked.connect(lambda _checked=False, q=question: self.ask_example(q))
+            button.clicked.connect(lambda _checked=False, b=button: self.ask_example(b.text()))
             self.example_buttons.append(button)
             row = QHBoxLayout()
             row.addStretch(1)
@@ -311,10 +363,25 @@ class MainWindow(QMainWindow):
         w.addStretch(2)
         return page
 
+    def show_topic(self, topic: str | None) -> None:
+        """Örnek soruları seçilen konuya göre değiştirir; None: profil varsa ona uygun, yoksa genel sorular."""
+        usable = self.profile is not None and self.profile.is_current()
+        self.topic_buttons[FOR_YOU].setVisible(usable)
+        if topic is None and usable:
+            topic = FOR_YOU
+        questions = EXAMPLE_QUESTIONS if topic is None else questions_for(self.profile) if topic == FOR_YOU else TOPICS[topic]
+        for name, chip in self.topic_buttons.items():
+            chip.setChecked(name == topic)
+        for button, question in zip(self.example_buttons, questions):
+            button.setText(question)
+            button.setAccessibleName("Örnek soru: " + question)
+
     def _build_shortcuts(self) -> None:
         shortcuts = {
             "Ctrl+N": self.new_conversation,
             "Esc": self.stop_generation,
+            "Ctrl+F": lambda: self.search.setFocus(),
+            "F2": self.rename_selected_conversation,
             "Ctrl+,": self.open_settings,
             "Ctrl+=": lambda: self.change_font_scale(+1),
             "Ctrl++": lambda: self.change_font_scale(+1),
@@ -350,9 +417,13 @@ class MainWindow(QMainWindow):
         self.profile_button.setEnabled(self.state != "generating")
         self.new_chat_button.setEnabled(self.state != "generating")
         self.conversation_list.setEnabled(self.state != "generating")
-        self.delete_button.setEnabled(
-            self.state != "generating" and self.conversation_list.currentItem() is not None
-        )
+        selected = self.state != "generating" and self._selected_id() is not None
+        self.delete_button.setEnabled(selected)
+        self.rename_button.setEnabled(selected)
+        self.search.setEnabled(self.state != "generating")
+        for bubble in self.bubbles() if self.scroll.widget() is not None else []:
+            if "retry" in bubble.actions:
+                bubble.actions["retry"].setEnabled(self.state == "ready")
 
     def show_notice(self, text: str) -> None:
         self.notice_label.setText(text)
@@ -391,13 +462,14 @@ class MainWindow(QMainWindow):
         self._scrolling_programmatically = False
 
     def _reset_messages(self) -> None:
-        inner = QWidget(objectName="messagesInner")
+        inner = ScrollContent(objectName="messagesInner")
         self.messages_layout = QVBoxLayout(inner)
         self.messages_layout.setContentsMargins(0, 4, 4, 4)
         self.messages_layout.setSpacing(8)
         self.messages_layout.addStretch(1)
         self.scroll.setWidget(inner)  # önceki mesajlar Qt tarafından silinir
         self._current_bubble = None
+        self._replaced = None
         self._thinking = None
         self._alert: MessageBubble | None = None
         self._follow_bottom = True
@@ -444,8 +516,22 @@ class MainWindow(QMainWindow):
     def refresh_conversation_list(self) -> None:
         self.conversation_list.blockSignals(True)
         self.conversation_list.clear()
-        conversations = self.store.list_conversations() if self.store is not None else []
-        for info in conversations:
+        query = self.search.text().strip()
+        conversations = self.store.list_conversations(query) if self.store is not None else []
+        groups = [date_group(info.updated_at) for info in conversations]
+        shown = None
+        for info, group in zip(conversations, groups):
+            # Tek grup varsa ("Bugün") başlık bir şey söylemez; yalnızca birden çok grup varken gösterilir.
+            if group != shown and len(set(groups)) > 1:
+                header = QListWidgetItem(group)
+                header.setFlags(Qt.NoItemFlags)
+                header.setData(Qt.AccessibleTextRole, f"Tarih başlığı: {group}")
+                font = self.conversation_list.font()
+                font.setBold(True)
+                font.setPixelSize(round(11 * self.settings.font_scale))
+                header.setFont(font)
+                self.conversation_list.addItem(header)
+            shown = group
             item = QListWidgetItem(info.title)
             item.setData(Qt.UserRole, info.id)
             item.setToolTip(f"{info.title}\n{info.updated_at.replace('T', ' ')}")
@@ -453,7 +539,9 @@ class MainWindow(QMainWindow):
             if info.id == self.conversation_id:
                 self.conversation_list.setCurrentItem(item)
         self.conversation_list.blockSignals(False)
-        if not self.settings.save_history:
+        if query and not conversations:
+            self.history_note.setText("Aramayla eşleşen sohbet yok.")
+        elif not self.settings.save_history:
             self.history_note.setText("Geçmiş kaydı kapalı; yeni sohbetler kaydedilmiyor.")
         elif not conversations:
             self.history_note.setText("Henüz kayıtlı sohbet yok.")
@@ -492,10 +580,18 @@ class MainWindow(QMainWindow):
             for m in (question, answer)
         ]
         self._reset_messages()
+        question = ""
         for message in self.transcript:
             bubble = self.add_message(message["role"], message["content"], message.get("rules"))
+            if message["role"] == "user":
+                question = message["content"]
             if "cards" in message:
                 bubble.set_basis(self._basis_for(message["cards"]))
+            if message["role"] == "assistant":
+                self._add_answer_actions(bubble, question, message)
+            elif message["role"] == "warning" and message["content"] == DOSE_REFUSAL_MESSAGE:
+                self._add_doctor_action(bubble, question, "")
+        self._update_retry()
         self._update_controls()
 
     @staticmethod
@@ -504,16 +600,48 @@ class MainWindow(QMainWindow):
 
     def _on_conversation_activated(self, item: QListWidgetItem) -> None:
         conversation_id = item.data(Qt.UserRole)
-        if conversation_id != self.conversation_id:
+        if conversation_id is not None and conversation_id != self.conversation_id:
             self.open_conversation(conversation_id)
         self._update_controls()
 
     def confirm(self, title: str, text: str) -> bool:
         return QMessageBox.question(self, title, text) == QMessageBox.Yes
 
+    def _selected_id(self) -> str | None:
+        item = self.conversation_list.currentItem()
+        return item.data(Qt.UserRole) if item is not None else None  # tarih başlıklarında None
+
+    def _show_conversation_menu(self, position) -> None:
+        item = self.conversation_list.itemAt(position)
+        if item is None or item.data(Qt.UserRole) is None or self.state == "generating":
+            return
+        self.conversation_list.setCurrentItem(item)
+        menu = QMenu(self)
+        menu.addAction("Yeniden adlandır…", self.rename_selected_conversation)
+        menu.addAction("Sil…", self.delete_selected_conversation)
+        menu.exec(self.conversation_list.viewport().mapToGlobal(position))
+
+    def ask_title(self, current: str) -> str | None:
+        title, accepted = QInputDialog.getText(self, "Sohbeti adlandır", "Yeni ad (boş bırakırsanız ilk soru kullanılır):", text=current)
+        return title if accepted else None
+
+    def rename_selected_conversation(self) -> None:
+        conversation_id = self._selected_id()
+        if conversation_id is None or self.store is None or self.state == "generating":
+            return
+        title = self.ask_title(self.conversation_list.currentItem().text())
+        if title is None:
+            return
+        try:
+            self.store.rename(conversation_id, title)
+        except (OSError, ValueError) as exc:
+            QMessageBox.warning(self, "Sohbet adlandırılamadı", f"Sohbet dosyası yazılamadı: {exc}")
+            return
+        self.refresh_conversation_list()
+
     def delete_selected_conversation(self) -> None:
         item = self.conversation_list.currentItem()
-        if item is None or self.store is None or self.state == "generating":
+        if self._selected_id() is None or self.store is None or self.state == "generating":
             return
         if not self.confirm("Sohbeti sil", f"“{item.text()}” sohbeti kalıcı olarak silinsin mi?"):
             return
@@ -522,6 +650,96 @@ class MainWindow(QMainWindow):
         if conversation_id == self.conversation_id:
             self.new_conversation()
         self.refresh_conversation_list()
+
+    # ---- cevap düğmeleri -------------------------------------------------
+    def _add_answer_actions(self, bubble: MessageBubble, question: str, message: dict) -> None:
+        bubble.add_action("copy", "Kopyala", "Cevabı panoya kopyala", lambda: self.copy_answer(bubble, question))
+        if "cards" not in message:
+            return  # selam, teşekkür: yalnızca kopyalanabilir
+        bubble.add_action("retry", "Yeniden sor", "Aynı soruya yeni bir cevap iste", self.retry_last_answer)
+        self._add_doctor_action(bubble, question, message["content"])
+        if self.feedback_store is not None:
+            bubble.add_action("wrong", "Hatalı", "Bu cevabı hatalı olarak işaretle",
+                              lambda: self.report_answer(bubble, question, message))
+
+    def _add_doctor_action(self, bubble: MessageBubble, question: str, answer: str) -> None:
+        if self.question_store is not None:
+            bubble.add_action("doctor", "Doktora sor", "Soruyu doktora sorulacaklar listesine ekle",
+                              lambda: self.add_doctor_question(bubble, question, answer))
+
+    def _update_retry(self) -> None:
+        """Yalnızca son cevap yeniden sorulabilir; öncekiler değişirse sohbetin devamı anlamsızlaşır."""
+        bubbles = [b for b in self.bubbles() if not b.isHidden()]
+        for bubble in bubbles:
+            if "retry" in bubble.actions:
+                bubble.actions["retry"].setVisible(bubble is bubbles[-1])
+
+    def copy_answer(self, bubble: MessageBubble, question: str) -> None:
+        # Panodaki metin uygulamanın dışına çıkar; uyarı da onunla gitsin.
+        text = f"Soru: {question}\n\n{clean_answer(bubble.text())}\n\n({APP_NAME} · yapay zekâ cevabı, tıbbi tavsiye değildir)"
+        QApplication.clipboard().setText(text)
+        bubble.actions["copy"].setText("Kopyalandı")
+        QTimer.singleShot(2000, bubble, lambda: bubble.actions["copy"].setText("Kopyala"))
+
+    def add_doctor_question(self, bubble: MessageBubble, question: str, answer: str) -> None:
+        try:
+            self.question_store.add(question, answer)
+        except OSError as exc:
+            QMessageBox.warning(self, "Soru eklenemedi", f"Liste dosyası yazılamadı: {exc}")
+            return
+        bubble.mark_done("doctor", "Listeye eklendi")
+        self._update_questions_button()
+
+    def ask_feedback(self, question: str) -> dict | None:
+        dialog = FeedbackDialog(question, self)
+        return dialog.result_fields() if dialog.exec() else None
+
+    def report_answer(self, bubble: MessageBubble, question: str, message: dict) -> None:
+        fields = self.ask_feedback(question)
+        if fields is None:
+            return
+        try:
+            self.feedback_store.append(question=question, answer=message["content"], cards=message.get("cards", []),
+                                       version=APP_VERSION, **fields)
+        except OSError as exc:
+            QMessageBox.warning(self, "Kaydedilemedi", f"Dosya yazılamadı: {exc}")
+            return
+        bubble.mark_done("wrong", "İşaretlendi")
+
+    def retry_last_answer(self) -> None:
+        if self.state != "ready" or not self.transcript or self.transcript[-1]["role"] != "assistant":
+            return
+        self._replaced = self.transcript.pop()
+        self.history.pop()
+        old = self.bubbles()[-1]
+        old.setParent(None)
+        old.deleteLater()
+        self._start_generation()
+
+    def _restore_replaced(self) -> bool:
+        """Yeni cevap gelmediyse (durduruldu, hata) eskisini geri koyar."""
+        message, self._replaced = self._replaced, None
+        if message is None:
+            return False
+        self.history.append({"role": "assistant", "content": message["content"]})
+        self.transcript.append(message)
+        bubble = self.add_message("assistant", message["content"])
+        bubble.set_basis(self._basis_for(message["cards"]))
+        self._add_answer_actions(bubble, self.history[-2]["content"], message)
+        self._update_retry()
+        return True
+
+    # ---- doktora sorulacaklar --------------------------------------------
+    def _update_questions_button(self) -> None:
+        if self.question_store is None:
+            return
+        count = len(self.question_store.load())
+        self.questions_button.setText(f"Doktora soracaklarım ({count})" if count else "Doktora soracaklarım")
+
+    def open_questions(self) -> None:
+        label = self.profile.label() if self.profile is not None and self.profile.is_current() else ""
+        QuestionsDialog(self.question_store, label, self).exec()
+        self._update_questions_button()
 
     # ---- profil ----------------------------------------------------------
     def _update_profile_ui(self) -> None:
@@ -551,6 +769,7 @@ class MainWindow(QMainWindow):
             return
         self.profile = profile
         self._update_profile_ui()
+        self.show_topic(None)
 
     # ---- ayarlar ---------------------------------------------------------
     def _persist_settings(self) -> None:
@@ -594,6 +813,7 @@ class MainWindow(QMainWindow):
             self.store.directory if self.store is not None else None,
             len(self.store.list_ids()) if self.store is not None else 0,
             self,
+            self.feedback_store,
         )
 
     def open_settings(self) -> None:
@@ -660,6 +880,7 @@ class MainWindow(QMainWindow):
             message = emergency_message(detections)
             self.add_message("user", text)
             self._alert = self.add_message("emergency", message, rules)
+            self._update_retry()
             self._follow_bottom = False
             QTimer.singleShot(0, self, lambda: self._alert is not None and self._show_alert_top())
             private = {"private": True} if notice_for(rules).private else {}
@@ -671,7 +892,8 @@ class MainWindow(QMainWindow):
         if is_dose_request(text):
             self.input.clear()
             self.add_message("user", text)
-            self.add_message("warning", DOSE_REFUSAL_MESSAGE)
+            self._add_doctor_action(self.add_message("warning", DOSE_REFUSAL_MESSAGE), text, "")
+            self._update_retry()
             self.transcript += [{"role": "user", "content": text}, {"role": "warning", "content": DOSE_REFUSAL_MESSAGE}]
             self._save_history()
             return
@@ -686,6 +908,11 @@ class MainWindow(QMainWindow):
         self.add_message("user", text)
         self.history.append({"role": "user", "content": text})
         self.transcript.append({"role": "user", "content": text})
+        self._replaced = None
+        self._update_retry()
+        self._start_generation()
+
+    def _start_generation(self) -> None:
         self._set_state("generating")
         self._show_thinking("Sorunuz okunuyor")
         self.request_generate.emit(list(self.history), self.profile)
@@ -710,6 +937,7 @@ class MainWindow(QMainWindow):
         if self.history and self.history[-1]["role"] == "user":
             self.history.pop()
         self._hide_thinking()
+        self._replaced = None
         self.add_message("warning", message)
         self.transcript.append({"role": "warning", "content": message})
         self._save_history()
@@ -731,7 +959,9 @@ class MainWindow(QMainWindow):
             bubble.append(" … *(durduruldu)*")
         if bubble is not None and not text.strip() and not cancelled:
             bubble.append("*(Model boş bir cevap döndürdü.)*")
+        restored = False
         if text.strip():
+            self._replaced = None
             answer = {"role": "assistant", "content": text}
             questions = [m["content"] for m in self.history if m["role"] == "user"]
             basis = {}
@@ -742,7 +972,12 @@ class MainWindow(QMainWindow):
                     bubble.set_basis(self._basis_for(basis["cards"]))
             self.history.append(answer)
             self.transcript.append({**answer, **basis})
+            if bubble is not None:
+                self._add_answer_actions(bubble, questions[-1], self.transcript[-1])
+                self._update_retry()
         else:
+            restored = self._restore_replaced()
+        if not text.strip() and not restored:
             # Cevapsız kalan kullanıcı mesajı bir sonraki istekte iki kez gönderilmesin.
             self.history.pop()
             self.transcript.pop()
@@ -754,8 +989,10 @@ class MainWindow(QMainWindow):
         bubble, self._current_bubble = self._current_bubble, None
         self._hide_thinking()
         if bubble is not None and not bubble.text():
+            bubble.setParent(None)
             bubble.deleteLater()
-        if self.history and self.history[-1]["role"] == "user":
+        restored = self._restore_replaced()
+        if not restored and self.history and self.history[-1]["role"] == "user":
             self.history.pop()
             self.transcript.pop()
         self.add_message("error", message + (f"\n\nAyrıntı: {detail}" if detail else ""))

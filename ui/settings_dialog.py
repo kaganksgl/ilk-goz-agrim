@@ -6,6 +6,7 @@ kalite ayarlarıdır ve config/ altında yönetilir.
 
 from __future__ import annotations
 
+import json
 from dataclasses import replace
 from pathlib import Path
 
@@ -14,7 +15,9 @@ from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
     QDialogButtonBox,
+    QFileDialog,
     QFormLayout,
+    QHBoxLayout,
     QLabel,
     QMessageBox,
     QPushButton,
@@ -22,6 +25,7 @@ from PySide6.QtWidgets import (
 )
 
 from config.settings import APP_VERSION, MODEL_NAME, ModelSettings
+from storage.jsonlist import FeedbackStore
 from ui.style import FONT_SCALES
 from ui.theme import THEME_CHOICES
 
@@ -38,12 +42,14 @@ class SettingsDialog(QDialog):
         data_dir: Path | None,
         conversation_count: int,
         parent=None,
+        feedback: FeedbackStore | None = None,
     ):
         super().__init__(parent)
         self.setWindowTitle("Ayarlar")
         self.setMinimumWidth(460)
         self._settings = settings
         self.delete_all_requested = False
+        self._feedback = feedback
 
         form = QFormLayout()
         self.theme_combo = QComboBox()
@@ -68,6 +74,19 @@ class SettingsDialog(QDialog):
         self.delete_all_button.setEnabled(conversation_count > 0)
         self.delete_all_button.clicked.connect(self._on_delete_all)
         form.addRow("", self.delete_all_button)
+
+        if feedback is not None:
+            self.feedback_label = QLabel()
+            self.export_button = QPushButton("Dışa aktar…")
+            self.export_button.clicked.connect(self._choose_export)
+            self.clear_feedback_button = QPushButton("Sil", objectName="dangerButton")
+            self.clear_feedback_button.clicked.connect(self._clear_feedback)
+            row = QHBoxLayout()
+            row.addWidget(self.feedback_label, 1)
+            row.addWidget(self.export_button)
+            row.addWidget(self.clear_feedback_button)
+            form.addRow("Hatalı cevaplar:", row)
+            self._refresh_feedback()
 
         model_label = QLabel(f"{MODEL_NAME} ({Path(model_path).name})" if model_path else "Model yüklenmedi")
         model_label.setToolTip(model_path or "")
@@ -97,6 +116,31 @@ class SettingsDialog(QDialog):
 
     def confirm(self, title: str, text: str) -> bool:
         return QMessageBox.question(self, title, text) == QMessageBox.Yes
+
+    def _refresh_feedback(self) -> None:
+        count = len(self._feedback.load())
+        self.feedback_label.setText(f"{count} işaretlenmiş cevap")
+        self.export_button.setEnabled(count > 0)
+        self.clear_feedback_button.setEnabled(count > 0)
+
+    def _choose_export(self) -> None:
+        path, _ = QFileDialog.getSaveFileName(self, "Dışa aktar", "hatali-cevaplar.json", "JSON (*.json)")
+        if path:
+            self.export_feedback(Path(path))
+
+    def export_feedback(self, path: Path) -> None:
+        """Dosya sorduğunuz soruları içerir; paylaşmadan önce okunabilsin diye düz JSON olarak yazılır."""
+        try:
+            path.write_text(json.dumps(self._feedback.load(), ensure_ascii=False, indent=2), encoding="utf-8")
+        except OSError as exc:
+            QMessageBox.warning(self, "Dışa aktarılamadı", f"Dosya yazılamadı: {exc}")
+            return
+        QMessageBox.information(self, "Dışa aktarıldı", "Dosyada sorduğunuz sorular da var; paylaşmadan önce gözden geçirin.")
+
+    def _clear_feedback(self) -> None:
+        if self.confirm("Hatalı cevapları sil", "İşaretlenen cevapların kaydı kalıcı olarak silinsin mi?"):
+            self._feedback.clear()
+            self._refresh_feedback()
 
     def _on_delete_all(self) -> None:
         if self.confirm("Tüm sohbetleri sil", "Kayıtlı tüm sohbetler kalıcı olarak silinsin mi?"):

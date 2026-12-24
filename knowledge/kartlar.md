@@ -340,6 +340,7 @@ gebelik arasında en az 18–24 ay olması önerilir.
 
 ## dogum-sonrasi-huzun
 anahtar: huzun|huzn|depresyon
+anahtar: (dogum|lohusa)\w*[a-z ]{0,30}\bagliyorum|\bagliyorum[a-z ]{0,30}(dogum|lohusa)
 kaynak: DSÖ; ACOG
 Doğum sonrası hüzün annelerin çoğunda görülür: ilk günlerde başlayan ağlama, duygusal iniş çıkış ve kaygı
 genellikle 2 hafta içinde kendiliğinden geçer. Belirtiler 2 haftadan uzun sürerse, şiddetliyse ya da günlük
@@ -879,7 +880,7 @@ değişiminde ince bir tabaka çinko oksitli bariyer kremi sürün. Parfümlü �
 
 ## aglayan-bebek
 anahtar: \bagli(yor|ma|masi|yan|r)|\baglar\b|\bagliyo|sakinles|susmuyor|huzursuz
-haric: gebe|hamile
+haric: gebe|hamile|^(?!.*\bagliyo(r)?\b).*\bagliyorum
 kaynak: AAP; CDC
 Bebekler en çok açlık, gaz, ıslak bez, yorgunluk, sıcak ya da soğuk olma ve kucak ihtiyacı nedeniyle ağlar.
 Sakinleştirmek için: ihtiyaçlarını kontrol edin, kundağa sarar gibi sarmalayın, kucakta hafifçe sallayın,

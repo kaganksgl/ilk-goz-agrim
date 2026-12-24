@@ -44,7 +44,8 @@ bulut hizmeti, hesap, reklam ya da veri toplama yoktur.
 | **İlaç dozu vermez** | Doz ve miktar sorularını, ilacın marka adıyla sorulsa da cevaplamaz; doktor, ebe ya da eczacıya yönlendirir |
 | **Konusunda kalır** | Gebelik ve çocuk bakımı dışındaki soruları (yazılım, siyaset, spor…) kibarca reddeder |
 | **İnternetsiz çalışır** | Kurulumdan sonra internet gerekmez; yapay zekâ modeli bilgisayarınızda çalışır |
-| **Sohbet geçmişi** | Sohbetler yalnızca bilgisayarınızda saklanır; istediğiniz zaman silebilir ya da kaydı kapatabilirsiniz |
+| **Sohbet geçmişi** | Sohbetler yalnızca bilgisayarınızda saklanır; aranabilir, adlandırılabilir, silinebilir ya da kaydı kapatılabilir |
+| **Doktora soracaklarım** | Sorularınızı tek tıkla bir listeye ekler, muayeneden önce yazdırır ya da PDF olarak kaydedersiniz |
 | **Rahat okuma** | Açık / koyu tema, ayarlanabilir metin boyutu, klavye kısayolları |
 
 <table>
@@ -96,11 +97,23 @@ Bebeğinizin yaşını ya da gebelik haftanızı yazarsanız ("Bebeğim 4 aylık
 sonraki cevaplar buna göre verilir. Her sohbette yeniden yazmamak için sağ üstteki **Profil ekle** düğmesini
 kullanabilirsiniz; yaş ve hafta zamanla kendiliğinden ilerler, aynı pencereden tek tıkla silinir.
 
+Karşılama ekranındaki konu başlıkları (Gebelik, Emzirme, Uyku…) örnek soruları değiştirir; profiliniz varsa "Sizin için"
+başlığında yaşa ya da haftaya uygun sorular çıkar. Her cevabın altındaki düğmeler:
+
+| Düğme | İşlev |
+|---|---|
+| Kopyala | Soruyu ve cevabı panoya kopyalar |
+| Yeniden sor | Son soruya yeni bir cevap ister; yeni cevap gelmezse eskisi kalır |
+| Doktora sor | Soruyu "Doktora soracaklarım" listesine ekler |
+| Hatalı | Cevabı yanlış ya da eksik olarak işaretler. Kayıt yalnızca bilgisayarınızda kalır; paylaşmak isterseniz Ayarlar'dan dışa aktarırsınız |
+
+
 | Kısayol | İşlev |
 |---|---|
 | Enter / Shift+Enter | Gönder / yeni satır |
 | Esc | Cevap üretimini durdur |
 | Ctrl+N | Yeni sohbet |
+| Ctrl+F / F2 | Sohbetlerde ara / seçili sohbeti adlandır |
 | Ctrl+, | Ayarlar (tema, metin boyutu, geçmiş kaydı, tüm sohbetleri silme) |
 | Ctrl++ / Ctrl+- / Ctrl+0 | Metni büyüt / küçült / sıfırla |
 
@@ -283,12 +296,16 @@ modele göre ayarlıdır.
   |---|---|
   | Ayarlar | `%LOCALAPPDATA%\IlkGozAgrim\settings.json` |
   | Sohbetler | `%LOCALAPPDATA%\IlkGozAgrim\history\*.json` |
+  | Doktora soracaklarım | `%LOCALAPPDATA%\IlkGozAgrim\doktora-sorulacaklar.json` |
+  | Hatalı işaretlenen cevaplar | `%LOCALAPPDATA%\IlkGozAgrim\hatali-cevaplar.json` |
   | Profil (isteğe bağlı; yalnızca doğum tarihi ya da gebelik başlangıcı) | `%LOCALAPPDATA%\IlkGozAgrim\profile.json` |
 
   Sohbet kaydı Ayarlar'dan kapatılabilir; tüm sohbetler yine Ayarlar'dan silinebilir. Klasör,
   `ILK_GOZ_AGRIM_DATA_DIR` ortam değişkeniyle değiştirilebilir.
 - **Bazı mesajlar hiç kaydedilmez:** şiddet ya da kendine zarar verme düşüncesi nedeniyle uyarı alan mesajlar,
   bilgisayarı paylaşan birinin görmemesi için sohbet geçmişine yazılmaz.
+- **Ayrı listeler ayrı silinir:** bir sohbeti silmek, o sohbetten "Doktora soracaklarım" listesine eklenen ya da hatalı
+  işaretlenen soruları silmez; bunlar kendi pencerelerinden silinir.
 - **Model yoksa cevap yok:** model yüklenmemişse uygulama bunu açıkça söyler; asla örnek ya da uydurma
   cevap göstermez.
 
@@ -328,7 +345,7 @@ projenin kendi yayımladığı hazır işlemci paketini (wheel) kullanır ve der
 .venv\Scripts\python tools\stress_test.py --analyze sonuc.jsonl          # otomatik denetim ve özet
 ```
 
-- 671 hızlı test ve 10 gerçek modelli entegrasyon testi vardır; hepsi geçmektedir.
+- 742 hızlı test ve 10 gerçek modelli entegrasyon testi vardır; hepsi geçmektedir.
 - Tüm testler, Python seviyesindeki ağ bağlantılarını engelleyen bir fikstürle çalışır.
 - Arayüz testleri ekransız çalışır (`QT_QPA_PLATFORM=offscreen`).
 - Talimatlarda, bilgi kartlarında ya da güvenlik kurallarında yapılan her değişiklikten sonra 394 senaryoluk
@@ -358,7 +375,8 @@ knowledge/
 storage/
   history.py            Yerel sohbet geçmişi (JSON, atomik yazma)
   profile.py            İsteğe bağlı bebek / gebelik profili
-ui/                     Ana pencere, arka plan işçisi, mesaj balonları, profil ve ayarlar pencereleri, temalar
+  jsonlist.py           Doktora sorulacaklar ve hatalı işaretlenen cevaplar
+ui/                     Ana pencere, arka plan işçisi, mesaj balonları, konu başlıkları, diğer pencereler, temalar
 tools/
   download_model.py     Modeli indirir ve SHA256 ile doğrular
   stress_test.py        394 senaryoluk test ve otomatik denetimler

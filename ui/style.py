@@ -30,6 +30,7 @@ QLabel#sidebarTitle {{ font-size: {small}px; font-weight: 600; color: {muted}; }
 QLabel#sidebarNote {{ font-size: {small}px; color: {muted}; }}
 QListWidget#conversationList {{ background: transparent; border: none; font-size: {body_s}px; outline: none; }}
 QListWidget#conversationList::item {{ padding: 8px 6px; border-radius: 6px; color: {text}; }}
+QListWidget#conversationList::item:disabled {{ color: {muted}; padding: 10px 6px 2px 6px; }}
 QListWidget#conversationList::item:selected {{ background: {selection}; color: {text}; }}
 QListWidget#conversationList::item:hover {{ background: {hover}; }}
 
@@ -39,6 +40,7 @@ QFrame#notice {{ background: {error_bg}; border: 1px solid {error_border}; borde
 QLabel#noticeText {{ color: {error_text}; font-size: {body_s}px; }}
 
 QScrollArea#messages {{ border: none; background: transparent; }}
+QScrollArea#welcomeScroll {{ border: none; background: transparent; }}
 QWidget#messagesInner, QWidget#welcome {{ background: transparent; }}
 QLabel#welcomeTitle {{ font-size: {welcome}px; font-weight: 600; color: {title}; }}
 QLabel#welcomeText {{ font-size: {body}px; color: {muted}; }}
@@ -84,6 +86,24 @@ QPushButton#sendButton:disabled {{ background: {accent_disabled}; color: {accent
 QPushButton#secondaryButton {{ background: {surface}; color: {title}; border: 1px solid {title}; }}
 QPushButton#secondaryButton:hover {{ background: {hover}; }}
 QPushButton#secondaryButton:disabled {{ color: {disabled_text}; border-color: {border}; }}
+QPushButton#actionButton {{ background: transparent; color: {muted}; border: 1px solid transparent; border-radius: 6px;
+                          padding: 3px 8px; font-size: {small}px; }}
+QPushButton#actionButton:hover {{ background: {hover}; color: {text}; }}
+QPushButton#actionButton:disabled {{ color: {muted}; }}
+QPushButton#actionButton:focus {{ border: 1px solid {focus}; }}
+QPushButton#topicButton {{ background: transparent; color: {title}; border: 1px solid {input_border}; border-radius: 14px;
+                         padding: 5px 12px; font-size: {body_s}px; }}
+QPushButton#topicButton:hover {{ background: {hover}; }}
+QPushButton#topicButton:checked {{ background: {accent}; color: {accent_text}; border-color: {accent}; }}
+QLineEdit {{ background: {surface}; color: {text}; border: 1px solid {input_border}; border-radius: 8px;
+            padding: 6px 8px; font-size: {body_s}px; }}
+QLineEdit:focus {{ border: 2px solid {focus}; }}
+QListWidget#questionList {{ background: {surface}; color: {text}; border: 1px solid {border}; border-radius: 8px;
+                          font-size: {body_s}px; }}
+QListWidget#questionList::item {{ padding: 8px 6px; color: {text}; }}
+QListWidget#questionList::item:selected {{ background: {selection}; color: {text}; }}
+QMenu {{ background: {surface}; color: {text}; border: 1px solid {border}; }}
+QMenu::item:selected {{ background: {selection}; }}
 QPushButton#linkButton {{ background: transparent; color: {title}; border: none; text-decoration: underline; }}
 QPushButton#linkButton:hover {{ background: {hover}; }}
 QPushButton#dangerButton {{ background: {surface}; color: {danger}; border: 1px solid {danger}; }}

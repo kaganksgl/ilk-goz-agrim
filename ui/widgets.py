@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from PySide6.QtCore import Qt, QTimer, Signal
+from PySide6.QtCore import QPoint, QRect, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QKeyEvent
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPlainTextEdit, QSizePolicy, QVBoxLayout
+from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QLayout, QPlainTextEdit, QPushButton, QSizePolicy, QVBoxLayout, QWidget
 
 from inference.text_fixes import clean_answer
 from safety.emergency import EMERGENCY_NUMBER, NOTICE_FOOTNOTE, NOTICE_HEADLINE, PRIVATE_FOOTNOTE, Notice
@@ -27,6 +27,85 @@ def safe_markdown(text: str) -> str:
     """
     text = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     return text.replace("![", "!\\[")
+
+
+class ScrollContent(QWidget):
+    """Kaydırma alanının içeriği; yüksekliği yalnızca gerçek genişlikteki satır sayısından hesaplanır.
+
+    Satır kaydıran etiketlerin en küçük yüksekliği, etiket çok darmış gibi hesaplanır. Kaydırma alanı bunu alt sınır
+    sayınca her mesajda son balonun altında boşluk birikiyor, birkaç sorudan sonra "en alta inmek" cevabı ekranın
+    dışında bırakıyordu (8 soruda ~900 piksel; 24.12.2026).
+    """
+
+    def minimumSizeHint(self) -> QSize:  # noqa: N802
+        return QSize(super().minimumSizeHint().width(), 0)
+
+
+class FlowLayout(QLayout):
+    """Öğeleri yan yana dizer, sığmayanı alt satıra indirir; satırları ortalar."""
+
+    def __init__(self, spacing: int = 6):
+        super().__init__()
+        self._items: list = []
+        self._gap = spacing
+
+    def addItem(self, item) -> None:  # noqa: N802 (Qt adı)
+        self._items.append(item)
+
+    def count(self) -> int:
+        return len(self._items)
+
+    def itemAt(self, index: int):  # noqa: N802
+        return self._items[index] if 0 <= index < len(self._items) else None
+
+    def takeAt(self, index: int):  # noqa: N802
+        return self._items.pop(index) if 0 <= index < len(self._items) else None
+
+    def expandingDirections(self):  # noqa: N802
+        return Qt.Orientation(0)
+
+    def hasHeightForWidth(self) -> bool:  # noqa: N802
+        return True
+
+    def heightForWidth(self, width: int) -> int:  # noqa: N802
+        return self._arrange(QRect(0, 0, width, 0), move=False)
+
+    def sizeHint(self) -> QSize:  # noqa: N802
+        return self.minimumSize()
+
+    def minimumSize(self) -> QSize:  # noqa: N802
+        size = QSize()
+        for item in self._visible():
+            size = size.expandedTo(item.minimumSize())
+        return size
+
+    def setGeometry(self, rect: QRect) -> None:  # noqa: N802
+        super().setGeometry(rect)
+        self._arrange(rect, move=True)
+
+    def _visible(self) -> list:
+        return [item for item in self._items if not item.isEmpty()]
+
+    def _arrange(self, rect: QRect, move: bool) -> int:
+        rows: list[list] = [[]]
+        used = 0
+        for item in self._visible():
+            width = item.sizeHint().width()
+            if rows[-1] and used + width > rect.width():
+                rows.append([])
+                used = 0
+            rows[-1].append(item)
+            used += width + self._gap
+        y = rect.y()
+        for row in rows:
+            height = max((item.sizeHint().height() for item in row), default=0)
+            x = rect.x() + max(0, rect.width() - sum(i.sizeHint().width() for i in row) - self._gap * (len(row) - 1)) // 2
+            for item in row:
+                if move:
+                    item.setGeometry(QRect(QPoint(x, y), item.sizeHint()))
+                x += item.sizeHint().width() + self._gap
+            y += height + self._gap
+        return y - self._gap - rect.y()
 
 
 class ChatInput(QPlainTextEdit):
@@ -59,6 +138,8 @@ class MessageBubble(QFrame):
         layout.setContentsMargins(12, 8, 12, 8)
         layout.addWidget(self.label)
         self.basis_label: QLabel | None = None
+        self.actions: dict[str, QPushButton] = {}
+        self._action_row: QHBoxLayout | None = None
         self.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Minimum)
         self.set_text(text)
 
@@ -87,6 +168,26 @@ class MessageBubble(QFrame):
             self.basis_label.setAccessibleName("Cevabın dayanağı")
             self.layout().addWidget(self.basis_label)
         self.basis_label.setText(text)
+
+    def add_action(self, key: str, label: str, tooltip: str, slot) -> QPushButton:
+        """Mesajın altına küçük bir düğme ekler (kopyala, yeniden sor…)."""
+        if self._action_row is None:
+            self._action_row = QHBoxLayout()
+            self._action_row.setSpacing(4)
+            self._action_row.addStretch(1)
+            self.layout().addLayout(self._action_row)
+        button = QPushButton(label, objectName="actionButton")
+        button.setToolTip(tooltip)
+        button.setAccessibleName(tooltip)
+        button.clicked.connect(lambda _checked=False: slot())
+        self._action_row.insertWidget(self._action_row.count() - 1, button)
+        self.actions[key] = button
+        return button
+
+    def mark_done(self, key: str, label: str) -> None:
+        """Düğmeyi "Eklendi" gibi bir sonuca çevirir ve kapatır."""
+        self.actions[key].setText(label)
+        self.actions[key].setEnabled(False)
 
 
 class EmergencyBubble(MessageBubble):
