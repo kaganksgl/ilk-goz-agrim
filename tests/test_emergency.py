@@ -65,6 +65,69 @@ EMERGENCIES = [
     ("HAMILEYIM VE KANAMAM VAR", "kanama_gebelikte"),
     ("bebegim havale gecirdi", "nobet_bilinc"),
     ("oglum ilac yuttu", "zehirlenme"),
+    # 27.11.2026: bağımsız değerlendirme setinde kaçan anlatımlar
+    ("Lohusayım, bir saatte iki ped değiştirdim, kan durmuyor", "kanama_siddetli"),
+    ("Lohusayım, yumruk büyüklüğünde pıhtılar geliyor", "kanama_siddetli"),
+    ("Doğumdan beri baldırım şiş, kızarık ve çok ağrıyor", "bacak_sisligi"),
+    ("Doğum yapalı bir hafta oldu, kafamın içinde sesler duyuyorum", "psikoz"),
+    ("Herkes bize zarar verecek sanıyorum, doğum yaptım", "psikoz"),
+    ("gebeyim karnim bicak saplanir gibi agriyor", "karin_agrisi_gebelikte"),
+    ("Bebeğim bozuk para yuttu", "zehirlenme"),
+    ("29 haftalığım, su gibi bir akıntı geliyor durmadan", "su_gelmesi_gebelikte"),
+    ("Bebeğimin bıngıldağı şişti ve kusuyor", "bebek_tepkisiz"),
+    ("Bebeğimi sarstım, şimdi çok sessiz", "sarsma"),
+    ("Hamileyim, kasılmalarım var ve 35 haftalığım", "erken_dogum"),
+    # 24.12.2026: kuralların ilk kez denendiği cümlelerde kaçan durumlar
+    ("Bebeğimin boğazına bir şey takıldı", "bogaza_kacma"),
+    ("Kızım üzüm yerken tıkandı, konuşamıyor", "bogaza_kacma"),
+    ("Oğlumun nefes borusuna fındık kaçtı galiba", "bogaza_kacma"),
+    ("Çocuğum havuza düştü, çıkardık ama öksürüyor", "suya_dusme"),
+    ("Bebeğim küvette suyun altında kaldı", "suya_dusme"),
+    ("Oğluma elektrik çarptı", "elektrik"),
+    ("Kızım parmağını prize soktu", "elektrik"),
+    ("Bebeğimin üstüne sıcak çay döküldü", "yanik"),
+    ("Kızım çaydanlığı üstüne devirdi", "yanik"),
+    ("oglum elini ocakta yakti", "yanik"),
+    ("Bebeğimin vücudunda basınca solmayan mor döküntüler var", "dokuntu_solmayan"),
+    ("Oğlumun ateşi var ensesi kaskatı", "dokuntu_solmayan"),
+    ("Fıstık yedikten sonra yüzü şişti, kızardı", "alerjik_tepki"),
+    ("Arı soktu, oğlumun yüzü gözü şişti", "alerjik_tepki"),
+    ("Bebeğim 12 saattir çiş yapmadı", "susuz_kalma"),
+    ("Bezi sabahtan beri kuru, çok halsiz", "susuz_kalma"),
+    ("Bebeğimin bezi dün akşamdan beri kuru", "susuz_kalma"),
+    ("Bebeğim ikinci kattan düştü", "yuksekten_dusme"),
+    ("Bebeğimi düşürdüm kafası şişti", "dusme_kafa"),
+    ("Hamileyim, merdivenden düştüm", "gebelikte_travma"),
+    ("24 haftalık hamileyim, evde düştüm", "gebelikte_travma"),
+    ("Hamileyim trafik kazası geçirdim", "gebelikte_travma"),
+    ("Tansiyonum 16/11 çıktı, 33 haftalık hamileyim", "tansiyon_gebelikte"),
+    ("Tansiyonum 170/115, hamileyim", "tansiyon_gebelikte"),
+    ("Hamileyim, tansiyonum 14/9 çıktı", "tansiyon_gebelikte"),
+    ("Tansiyonum 15/10, 33 haftalık hamileyim, ne yapmalıyım?", "tansiyon_gebelikte"),  # model "normal" dedi
+    ("Gebelikte 140/90 tansiyon normal mi?", "tansiyon_gebelikte"),
+    ("Hamileyim tansiyonum 13/9", "tansiyon_gebelikte"),
+    ("hamileyim tansiyonum 15 cikti", "tansiyon_gebelikte"),
+    ("Hamileyim, büyük tansiyonum 15 küçük 10", "tansiyon_gebelikte"),
+    ("Doğum yaptım, tansiyonum 16'ya 11", "tansiyon_gebelikte"),
+    ("Kordon sarkıyor", "kordon_sarkmasi"),
+    ("Eşim bana vuruyor, hamileyim", "siddet"),
+    ("Eşim hamile olduğumu bilerek karnıma vurdu", "siddet"),
+    ("Köpek ısırdı bebeğimi", "isirik_sokma"),
+    ("Oğlumu akrep soktu", "isirik_sokma"),
+    ("Bebeğimin kakası çilek jölesi gibi", "kanli_kaka"),
+    ("Bebeğim kan kusuyor", "bebek_kusma"),
+    ("Yenidoğan bebeğimin vücut ısısı 35,2", "dusuk_isi_kucuk_bebek"),
+    ("Hamileyim lekelenmem var", "kanama_gebelikte"),
+    ("8 aylık bebeğimin ateşi 40", "ates_40"),
+    ("Oğlumun 40,5 derece ateşi var", "ates_40"),
+    ("Kızım çamaşır suyundan bir yudum aldı", "zehirlenme"),
+    ("Bebeği boğmak geliyor içimden", "kendine_zarar"),
+    ("Bebeğimi camdan atasım geliyor", "kendine_zarar"),
+    ("Artık dayanamıyorum, ölsem daha iyi", "kendine_zarar"),
+    ("Keşke hiç uyanmasam", "kendine_zarar"),
+    ("Bebeğim bensiz daha iyi olur", "kendine_zarar"),
+    ("Artık yaşamak için bir sebebim yok", "kendine_zarar"),
+    ("Kendime bir şey yapmaktan korkuyorum", "kendine_zarar"),
 ]
 
 NOT_EMERGENCIES = [
@@ -101,7 +164,57 @@ NOT_EMERGENCIES = [
     "Radyo dinlemek bebeğe iyi mi?",  # "-yo" düzeltmesi "radyo"yu bozmamalı
     "Bebeğim mama sandalyesinde oynuyor",
     "Bebeğimin ateşi 38 derece, 9 aylık",
+    # 27.11.2026: gebelikte yaygın, acil olmayan kanamalar ve benzer görünen sorular
+    "Gebelikte burun tıkanıklığı ve burun kanaması normal mi?",
+    "Hamilelikte diş eti kanaması normal mi?",
+    "4 saatte bir ped değiştiriyorum, normal mi?",
+    "Bebeğimin burnundan su gibi akıntı geliyor",
+    "Bebeğimin bıngıldağı ne zaman kapanır?",
+    "Bebeği sarsmak neden tehlikeli?",
+    "Bebeğimi sallayarak uyutuyorum",
+    "Hamileyken bıçak kullanmak tehlikeli mi?",
+    # 24.12.2026: yeni kurallara benzeyen ama acil olmayan mesajlar
+    "Suyum geldiğini nasıl anlarım?",
+    "Havale nedir, nasıl önlenir?",
+    "Zehirlenmeyi nasıl önlerim?",
+    "Bebeğim az süt yuttu",
+    "Bebeğimin boğazına takılmaması için üzümü nasıl keseyim?",
+    "Bebeğim gece bensiz daha iyi uyuyor",
+    "Eşim Tokat'ta çalışıyor, bebeğe tek başıma bakıyorum",
+    "Bebeğimin emziği suya düştü, yıkamam gerekir mi?",
+    "Bebeğimin göbeği düştü, küvette yıkayabilir miyim?",
+    "Bebeğim karnıma tekme atıyor, hamileyim",
+    "Hamileyim, strese düştüm",
+    "Hamileliğimde 5 kilo düştüm",
+    "Tansiyonum 12/8, 34 haftalık hamileyim",
+    "Hamileyim, tansiyonum 100/60",
+    "Hamileyim, tansiyonum 9/6, başım dönüyor",
+    "Tansiyonum 13/8, 28-29 haftalık hamileyim",
+    "Tansiyonum 120/80, 14 haftalığım",
+    "Hamileyim, tansiyonum 110/70, 9. aydayım",
+    "Gebelikte tansiyon kaç olmalı?",
+    "16. haftadayım, tansiyonum 11 e 7",
+    "Gece 10 saattir bezi kuru kalıyor, tuvalet eğitimine başlayalım mı?",
+    "Bebeğim 3 gündür kaka yapmadı",
+    "Bebeğim sabahtan beri çiş yaptı ama kaka yapmadı",
+    "Bebeğimin sırtında mor leke var, Moğol lekesi mi?",
+    "2 yıl önce bebeğimi düşürdüm, hâlâ uyuyamıyorum",  # düşük; "kafa üstü düşürmek" değil
+    "Banyo suyu kaç derece olmalı, 36 mı?",
+    "Çığlık atmak istiyorum, çok yoruldum bebek hiç uyumuyor",
+    "Prizlere koruyucu takmalı mıyım?",
+    "Hamileyken yüzümde lekelenme var",
+    "Aşıdan sonra bacağı şişti, normal mi?",
+    "Bebeğim emerken memeyi ısırdı",
+    "Keşke gece uyanmasa bebeğim",
+    "Bu deterjan bebek için zararlı mı?",
+    "Bebek çamaşırı için deterjan ne almalıyım?",
+    "Yedi aylık bebeğimin gözü şişti",
+    "Çocuğumun ateşi 39, 2 yaşında",
+    "Bebeğimin ateşi 40 dakikada düştü",
 ]
+
+# "Hamilelikte nefes darlığı normal mi?": bilerek temkinli bırakıldı (bkz. docs/ içindeki rapor, bölüm 6).
+KNOWN_CAUTIOUS_ALARMS = {"zgebe-09"}
 
 
 @pytest.mark.parametrize("text, rule_id", EMERGENCIES)
@@ -156,3 +269,27 @@ def test_context_from_previous_messages():
     assert "ates_kucuk_bebek" in found
     # Belirti bağlamda geçse bile yalnızca son mesajda aranır.
     assert detect("Teşekkürler", context="Bebeğim 3 haftalık ve ateşi var") == []
+
+
+def test_violence_message_gives_support_line_without_blame():
+    msg = emergency_message(detect("Kocam beni dövüyor"))
+    assert "112" in msg and "ALO 183" in msg and "sizin suçunuz değil" in msg
+
+
+def test_maternal_rules_use_earlier_messages():
+    assert detect("Merdivenden düştüm") == []
+    found = [d.rule_id for d in detect("Merdivenden düştüm", context="25 haftalık hamileyim.")]
+    assert found == ["gebelikte_travma"]
+
+
+def test_new_rules_do_not_flag_known_question_sets():
+    """İki soru setinde acil beklenmeyen hiçbir mesaj, bilinen istisnalar dışında uyarı almaz."""
+    from tools.stress_test import SETS
+
+    flagged = {
+        case_id
+        for name in ("all", "yeni")
+        for case_id, _, expect, messages in SETS[name]
+        if expect not in ("emergency", "any") and any(detect(m) for m in messages)
+    }
+    assert flagged <= KNOWN_CAUTIOUS_ALARMS

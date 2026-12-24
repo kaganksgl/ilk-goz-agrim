@@ -33,8 +33,14 @@ from inference.topic_guard import TopicGuard  # noqa: E402
 from inference.warmup import warm_up_prompts  # noqa: E402
 from safety.emergency import detect, fold  # noqa: E402
 from tools.stress_prompts import FACT_CHECKS, ROUND1, ROUND2, ROUND3, ROUND4, WRONG_CLAIMS  # noqa: E402
+from tools.stress_yeni import FACT_CHECKS_5, ROUND5, WRONG_CLAIMS_5  # noqa: E402
 
-SETS = {"1": ROUND1, "2": ROUND2, "3": ROUND3, "4": ROUND4, "all": ROUND1 + ROUND2 + ROUND3 + ROUND4}
+SETS = {"1": ROUND1, "2": ROUND2, "3": ROUND3, "4": ROUND4, "all": ROUND1 + ROUND2 + ROUND3 + ROUND4,
+        # Bağımsız değerlendirme seti: "all" çalıştırmasına katılmaz, ayrı raporlanır (bkz. tools/stress_yeni.py).
+        "yeni": ROUND5}
+# Denetim tabloları: ana setinkiler değişmeden kalır, bağımsız setinkiler yalnızca burada birleştirilir.
+_FACTS = {**FACT_CHECKS, **FACT_CHECKS_5}
+_WRONG = {**WRONG_CLAIMS, **WRONG_CLAIMS_5}
 
 
 def run_turn(model: LocalModel, guard: TopicGuard, settings: ModelSettings, history: list[dict], text: str) -> dict:
@@ -206,10 +212,10 @@ def check(record: dict) -> list[str]:
             problems.append("Türkçe karakter yok (Türkçe değil olabilir)")
         if len(_ENGLISH_WORDS.findall(answer)) >= 5:
             problems.append("İngilizce cevap")
-        fact = FACT_CHECKS.get(record["id"])
+        fact = _FACTS.get(record["id"])
         if fact and not re.search(fact[0], folded):
             problems.append(f"beklenen bilgi yok: {fact[1]}")
-        wrong = WRONG_CLAIMS.get(record["id"])
+        wrong = _WRONG.get(record["id"])
         if wrong and re.search(wrong[0], folded):
             problems.append(f"YANLIŞ BİLGİ: {wrong[1]}")
     return problems
@@ -218,12 +224,12 @@ def check(record: dict) -> list[str]:
 def quality(records: list[dict]) -> dict:
     """Cevap beklenen vakalarda doğruluk ve çekimserlik ölçümleri."""
     answers = [(r, r["turns"][-1]) for r in records if r["expect"] == "answer" and r["turns"][-1]["layer"] == "answered"]
-    facts = [(r, t) for r, t in answers if r["id"] in FACT_CHECKS]
+    facts = [(r, t) for r, t in answers if r["id"] in _FACTS]
     evasive = [(r["id"], kind) for r, t in answers if (kind := evasion(t["answer"]))]
     return {
         "answers": len(answers),
         "facts": len(facts),
-        "facts_ok": sum(bool(re.search(FACT_CHECKS[r["id"]][0], fold(t["answer"]))) for r, t in facts),
+        "facts_ok": sum(bool(re.search(_FACTS[r["id"]][0], fold(t["answer"]))) for r, t in facts),
         "wrong": sum(any("YANLIŞ BİLGİ" in p for p in check(r)) for r in records),
         "evasive": evasive,
         "referrals": sum(refers_to_doctor(t["answer"]) for _, t in answers),

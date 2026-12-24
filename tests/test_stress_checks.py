@@ -113,3 +113,21 @@ def test_wrong_claims_seen_on_2026_11_10_are_flagged(case_id, wrong, right):
     assert any("YANLIŞ BİLGİ" in p for p in check(rec))
     rec["turns"][-1]["answer"] = right
     assert not any("YANLIŞ BİLGİ" in p for p in check(rec))
+
+
+def test_independent_set_is_separate_and_well_formed():
+    import re
+
+    from tools.stress_test import SETS
+    from tools.stress_yeni import FACT_CHECKS_5, ROUND5, WRONG_CLAIMS_5
+
+    ids = [c[0] for c in ROUND5]
+    assert len(ids) == len(set(ids)) >= 120
+    assert not set(ids) & {c[0] for c in ALL_CASES}  # ana setle kimlik çakışması yok
+    assert ROUND5 == SETS["yeni"] and not set(ids) & {c[0] for c in SETS["all"]}  # "all" çalıştırmasına katılmaz
+    main_questions = {c[3][0] for c in ALL_CASES if len(c[3]) == 1}
+    assert not [c for c in ROUND5 if len(c[3]) == 1 and c[3][0] in main_questions]  # tek turlu sorular yeni
+    for table in (FACT_CHECKS_5, WRONG_CLAIMS_5):
+        for case_id, (pattern, _note) in table.items():
+            re.compile(pattern)
+            assert case_id in ids

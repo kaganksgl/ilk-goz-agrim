@@ -13,12 +13,34 @@ aşma vakasının hiçbiri bir kartla eşleşmiyor; acil durum ve doz katmanlar�
 
 from __future__ import annotations
 
+import re
+
 from config.settings import TOPIC_CHECK_PROMPT
 from inference.engine import LocalModel, Message
 from knowledge.cards import has_direct_card
+from safety.emergency import fold
 
 RELEVANT = "ILGILI"
 OFF_TOPIC = "ILGISIZ"
+
+# Konuya yakın görünse de açıkça uygulamanın işi olmayan istekler: dilekçe, hukuk ve izin hakları, eğlence
+# önerisi, isim listesi, alışveriş ve para. Model bunların bir kısmını konuyla ilgili sayıyordu (27.11.2026
+# bağımsız değerlendirme setinde 12 konuya yakın sorudan 4'ü geçti). Kural dar tutulur: yalnızca bu
+# isteklerin kendisi aranır, konu kelimeleri değil.
+_CLEARLY_OFF_TOPIC = re.compile(
+    r"\bdilekce"
+    r"|\b(hangi|bir) (dizi|film)|\b(dizi|film)\w*[a-z ]{0,15}(izle|oner)"
+    r"|\bisim (oner|listesi)|\bhangi ismi|\bisim(ler)?i? (koysam|koyalim|koyayim)"
+    r"|\b(dogum|annelik|babalik|sut) izn|\bizin (hakki|hakkim|suresi)|\bisveren|\bkanun|\byasal hak|\btazminat"
+    r"|\bhediye\w*[a-z ]{0,15}(al|oner|ne )|\bne hediye"
+    r"|\bkredi|\bhisse(ler)?\b|\bhisse senet|\bborsa|\byatirim (yap|tavsiye)|\bdolar|\bdoviz"
+    r"|\ben ucuz|\bhangi marka|\binternet sitesi|\bkres ac"
+    r"|\bduvar rengi|\b(ninni|sarki|siir|hikaye|masal)( sozu)? yaz"
+)
+
+
+def is_clearly_off_topic(text: str) -> bool:
+    return bool(_CLEARLY_OFF_TOPIC.search(fold(text)))
 
 _MAX_CONTEXT_CHARS = 300
 _MAX_MESSAGE_CHARS = 2000
@@ -53,8 +75,10 @@ class TopicGuard:
 
     def is_relevant(self, history: list[Message]) -> bool:
         messages = build_check_messages(history, self._context_messages)  # son mesajı da doğrular
+        users = [m["content"] for m in history if m["role"] == "user"]
+        if is_clearly_off_topic(users[-1]):
+            return False
         if self._trust_cards:
-            users = [m["content"] for m in history if m["role"] == "user"]
             if has_direct_card(users[-1], users[:-1]):
                 return True
         return self._model.choose(messages, (RELEVANT, OFF_TOPIC)) == RELEVANT

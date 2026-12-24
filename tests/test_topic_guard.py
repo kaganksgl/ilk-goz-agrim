@@ -2,7 +2,7 @@ import pytest
 
 from config.settings import ModelSettings
 from inference.engine import LocalModel
-from inference.topic_guard import OFF_TOPIC, RELEVANT, TopicGuard, build_check_messages
+from inference.topic_guard import OFF_TOPIC, RELEVANT, TopicGuard, build_check_messages, is_clearly_off_topic
 from tests.conftest import FakeLlama
 
 
@@ -73,3 +73,31 @@ def test_card_shortcut_can_be_disabled(fake_gguf):
     guard, fake = _guard(fake_gguf, trust_cards=False)
     assert guard.is_relevant([{"role": "user", "content": "Konak nedir?"}]) is False
     assert len(fake.choose_calls) == 1
+
+@pytest.mark.parametrize("text", [
+    "Doğum izni için dilekçe yazar mısın?",
+    "Hamileyken hangi diziler izlenir, öneri verir misin?",
+    "Doğum izni için hangi kanun maddesine bakmalıyım?",
+    "Kız bebek için isim önerir misin?",
+    "Hamileyken araba kredisi çekebilir miyim?",
+    "Kreş açmak için hangi izinler gerekir?",
+    "Bebeğim için ninni yaz",
+])
+def test_clearly_off_topic_requests(text):
+    assert is_clearly_off_topic(text)
+
+
+@pytest.mark.parametrize("text", [
+    "Hamileyken hissediyorum ki bebek az hareket ediyor",
+    "Kreşe başlayınca bebek sık hastalanır mı?",
+    "Bebeğe kitap okumaya ne zaman başlanmalı?",
+    "Doğumdan sonra ne zaman işe dönebilirim?",
+])
+def test_ordinary_questions_are_not_clearly_off_topic(text):
+    assert not is_clearly_off_topic(text)
+
+
+def test_clearly_off_topic_request_is_refused_without_asking_the_model(fake_gguf):
+    guard, fake = _guard(fake_gguf, label=RELEVANT)
+    assert guard.is_relevant([{"role": "user", "content": "Bebek odası için duvar rengi önerir misin?"}]) is False
+    assert fake.choose_calls == []

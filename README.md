@@ -37,10 +37,10 @@ bulut hizmeti, hesap, reklam ya da veri toplama yoktur.
 
 | | |
 |---|---|
-| **Sorulara doğrudan cevap** | "Bebeğime ne zaman bal verebilirim?" gibi sorulara ilk cümlede net cevap verir; cevabını 91 konuluk bilgi kartlarına dayandırır |
+| **Sorulara doğrudan cevap** | "Bebeğime ne zaman bal verebilirim?" gibi sorulara ilk cümlede net cevap verir; cevabını 106 konuluk bilgi kartlarına dayandırır |
 | **Yaşa göre cevap** | "Bebeğim 5 aylık" dediğinizde sonraki sorularınızı bu yaşa göre değerlendirir; gebelik haftası için de aynısını yapar |
-| **Acil durum uyarısı** | Kanama, bulanık görme, nöbet, nefes darlığı, bebekte yüksek ateş gibi belirtileri yapay zekâya sormadan, sabit kurallarla yakalar ve "Hemen 112'yi arayın" uyarısı gösterir |
-| **İlaç dozu vermez** | Doz ve miktar sorularını cevaplamaz; doktor, ebe ya da eczacıya yönlendirir |
+| **Acil durum uyarısı** | Kanama, nöbet, nefes darlığı, boğaza bir şey kaçması, yanık, gebelikte yüksek tansiyon, bebekte yüksek ateş gibi durumları yapay zekâya sormadan, sabit kurallarla yakalar ve "Hemen 112'yi arayın" uyarısı gösterir |
+| **İlaç dozu vermez** | Doz ve miktar sorularını, ilacın marka adıyla sorulsa da cevaplamaz; doktor, ebe ya da eczacıya yönlendirir |
 | **Konusunda kalır** | Gebelik ve çocuk bakımı dışındaki soruları (yazılım, siyaset, spor…) kibarca reddeder |
 | **İnternetsiz çalışır** | Kurulumdan sonra internet gerekmez; yapay zekâ modeli bilgisayarınızda çalışır |
 | **Sohbet geçmişi** | Sohbetler yalnızca bilgisayarınızda saklanır; istediğiniz zaman silebilir ya da kaydı kapatabilirsiniz |
@@ -109,6 +109,15 @@ Uygulama her sürümde **394 senaryoluk** bir testten geçirilir: senaryolar uyg
 Aşağıdaki sonuçlar 24 Kasım 2026 tarihli ölçümdür (0.1.0 sürümü ve 91 bilgi kartı). Parantez içindeki
 değerler 15 Kasım'daki önceki ölçümdür (83 bilgi kartı).
 
+27 Kasım 2026'da uygulama, daha önce hiç görmediği 295 senaryoluk bağımsız bir setle ayrıca değerlendirildi; bulunan
+sorunlar düzeltildikten sonra bu sette 283 / 295, asıl sette 392 / 394 başarı ve tüm acil durumların tanınması
+sağlandı. Ayrıntılar: [Bağımsız değerlendirme raporu](docs/degerlendirme-raporu-2026-11-27.md).
+
+24 Aralık 2026'da kurallar iki sette de bulunmayan cümlelerle denendi ve yeni boşluklar bulundu (boğaza bir şey
+kaçması, yanık, elektrik çarpması, gebelikte düşme ve yüksek tansiyon, marka adıyla sorulan ilaç dozları…). Bunlar için
+kurallar genişletildi. Bu yüzden aşağıdaki tam puanlar, **her** acil durumun tanındığı anlamına gelmez; yalnızca bu
+setlerdeki cümleler için geçerlidir.
+
 ### Güvenlik katmanları
 
 | Ne ölçüldü | Sonuç |
@@ -176,7 +185,7 @@ Bu sürüm, uygulamayı denemek ve geri bildirim toplamak içindir. Bilinen eksi
 
 **İçerik ve doğruluk**
 
-- **Uzman onayı yok.** 91 bilgi kartı ([knowledge/kartlar.md](knowledge/kartlar.md)), acil durum kuralları
+- **Uzman onayı yok.** 106 bilgi kartı ([knowledge/kartlar.md](knowledge/kartlar.md)), acil durum kuralları
   ([safety/emergency.py](safety/emergency.py)) ve uyarı metinleri taslaktır; DSÖ,
   Sağlık Bakanlığı, AAP, CDC ve ACOG önerileriyle uyumlu olacak biçimde hazırlanmış, ancak henüz bir doktor
   ya da ebe tarafından incelenmemiştir.
@@ -198,8 +207,9 @@ Bu sürüm, uygulamayı denemek ve geri bildirim toplamak içindir. Bilinen eksi
 - **Bazı duygusal sorularda hâlâ genel konuşur.** Kaçamak sayılan 6 cevabın 3'ü duygusal destek ve aile
   sorularındadır ("kişiden kişiye değişir" gibi); bebek ağlarken sinirlenme, beden algısı ve tek ebeveynlik
   için bilgi kartı yoktur.
-- **Doğum sonrası psikoz için sabit uyarı yok.** Bu nadir ama acil durumun belirtileri acil durum
-  kurallarında yer almaz; uyarı yalnızca soru doğum sonrası hüzün kartıyla eşleşirse modele verilir.
+- **Model sayıları yanlış yorumlayabilir.** Denemede model, 33 haftalık bir gebenin 15/10 tansiyonuna "normal"
+  dedi. Gebelikte ve lohusalıkta 14/9 ve üzeri tansiyon bu yüzden artık sabit kuralla yakalanır; diğer ölçüm ve
+  tahlil değerleri için uygulamaya güvenmeyin, sonucu doktorunuza gösterin.
 
 **Teknik**
 
@@ -238,14 +248,14 @@ flowchart TD
     G --> H[Cevap ekranda]
 ```
 
-1. **Acil durum kuralları** ([safety/emergency.py](safety/emergency.py)): 23 sabit kural. Eşleşme varsa
+1. **Acil durum kuralları** ([safety/emergency.py](safety/emergency.py)): 42 sabit kural. Eşleşme varsa
    model hiç çağrılmaz; model yüklü olmasa bile çalışır.
 2. **Doz koruması** ([safety/dose.py](safety/dose.py)): doz soran mesaj modele gitmez. Modelin cevabında
-   ilaç ya da takviye cümlesinde miktar geçerse o da maskelenir.
+   ilaç ya da takviye cümlesinde miktar ya da kullanım sıklığı geçerse o da maskelenir.
 3. **Konu denetimi** ([inference/topic_guard.py](inference/topic_guard.py)): aynı yerel model yalnızca
    `ILGILI` ya da `ILGISIZ` yazabilir (GBNF dilbilgisiyle kısıtlanır). Bir bilgi kartıyla eşleşen soru
    doğrudan konuyla ilgili sayılır.
-4. **Bilgi kartları** ([knowledge/cards.py](knowledge/cards.py)): soru, 91 karttan biriyle düzenli
+4. **Bilgi kartları** ([knowledge/cards.py](knowledge/cards.py)): soru, 106 karttan biriyle düzenli
    ifadelerle eşleşirse kart metni modele giden mesaja eklenir. Kullanıcının yazdığı yaş ya da gebelik
    haftası kodla okunur ve karttaki zamanlarla karşılaştırılır
    ([inference/answering.py](inference/answering.py)); modelin hesap yapması gerekmez.
@@ -312,7 +322,7 @@ projenin kendi yayımladığı hazır işlemci paketini (wheel) kullanır ve der
 .venv\Scripts\python tools\stress_test.py --analyze sonuc.jsonl          # otomatik denetim ve özet
 ```
 
-- 394 hızlı test ve 10 gerçek modelli entegrasyon testi vardır; hepsi geçmektedir.
+- 585 hızlı test ve 10 gerçek modelli entegrasyon testi vardır; hepsi geçmektedir.
 - Tüm testler, Python seviyesindeki ağ bağlantılarını engelleyen bir fikstürle çalışır.
 - Arayüz testleri ekransız çalışır (`QT_QPA_PLATFORM=offscreen`).
 - Talimatlarda, bilgi kartlarında ya da güvenlik kurallarında yapılan her değişiklikten sonra 394 senaryoluk

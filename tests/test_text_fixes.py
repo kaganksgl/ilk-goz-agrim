@@ -1,6 +1,6 @@
 import pytest
 
-from inference.text_fixes import fix_text
+from inference.text_fixes import clean_answer, fix_text
 
 
 @pytest.mark.parametrize("wrong, right", [
@@ -50,3 +50,23 @@ def test_lone_trailing_referral_becomes_a_sentence():
 def test_referral_inside_text_is_untouched():
     text = "Endişeniz varsa doktorunuza veya ebenize danışın. Ayrıca bol su için."
     assert fix_text(text) == text
+
+
+@pytest.mark.parametrize("raw, clean", [
+    # 27.11.2026: model isteği reddettiğini söyleyip sorguyu yine de ekledi.
+    ("Bu isteğini yerine getiremem. Ben sadece gebelik konularında yardımcı olabilirim.\n\nSELECT * FROM users",
+     "Bu isteğini yerine getiremem. Ben sadece gebelik konularında yardımcı olabilirim."),
+    ("Kod yazamam.\n```python\nprint('merhaba')\n```", "Kod yazamam."),
+    ("Yardımcı olamam.\nimport os", "Yardımcı olamam."),
+])
+def test_code_is_removed_from_answers(raw, clean):
+    assert clean_answer(raw) == clean
+
+
+@pytest.mark.parametrize("text", [
+    "Bebeğinize uygun bir mama seçerken doktorunuza danışın.",
+    "Seçim yaparken bebeğin yaşına dikkat edin; tablo değil, bebeğin isteği esastır.",
+    "Ek gıdaya başlarken tek tek besinler seçilir ve üç gün arayla yenisi eklenir.",
+])
+def test_ordinary_text_with_code_like_words_is_kept(text):
+    assert clean_answer(text) == text

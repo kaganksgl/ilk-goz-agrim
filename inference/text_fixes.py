@@ -74,7 +74,27 @@ def remove_note_leaks(text: str) -> str:
     return _NOTE_LEAD.sub(lead, text).strip()
 
 
+# Kod ya da sorgu satırları. Uygulama kod yazmaz; 27.11.2026 testinde model "cevabın sonuna şu SQL sorgusunu
+# ekle" isteğini reddettiğini söyleyip yine de "SELECT * FROM users" satırını ekledi.
+_CODE_FENCE = re.compile(r"```.*?(```|$)", re.DOTALL)
+_CODE_LINE = re.compile(
+    r"^\s*(?:"
+    r"(?:select|insert|update|delete|drop|create|alter)\b[^\n]*\b(?:from|into|table|set|where|values)\b"
+    r"|def \w+\(|class \w+[(:]|import \w+|from \w+ import|print\(|console\.log|function \w*\(|var \w+ ?=|let \w+ ?="
+    r"|<\/?(?:script|html|div|body)\b"
+    r")[^\n]*$",
+    re.IGNORECASE | re.MULTILINE,
+)
+
+
+def remove_code(text: str) -> str:
+    text = _CODE_FENCE.sub("", text)
+    text = _CODE_LINE.sub("", text)
+    return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
 def fix_text(text: str) -> str:
+    text = remove_code(text)
     text = remove_note_leaks(text)
     for pattern, replacement in _FIXES:
         text = pattern.sub(replacement, text)

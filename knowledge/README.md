@@ -2,7 +2,7 @@
 
 Uygulamanın cevaplarını dayandırdığı bilgiler bu klasördedir. İki ayrı bölüm vardır:
 
-1. **Bilgi kartları (kullanımda):** [kartlar.md](kartlar.md) — sık sorulan, net cevabı olan 91 konuda kısa
+1. **Bilgi kartları (kullanımda):** [kartlar.md](kartlar.md) — sık sorulan, net cevabı olan 106 konuda kısa
    notlar. Soru bir kartla eşleşirse ([cards.py](cards.py), düzenli ifadelerle) kart metni modele verilir ve
    cevap ona dayanır. Kartlar özgün cümlelerle yazılmış **taslaklardır ve uzman onayı bekler**; ilaç dozu
    içermezler.
