@@ -124,6 +124,8 @@ EMERGENCIES = [
     ("Lohusayım, ateşim 38,5 ve titriyorum", "lohusa_atesi"),
     ("Doğumdan sonra ateşim çıktı, titriyorum", "lohusa_atesi"),
     ("Oğlumun testisi birden şişti, çok ağrıyor", "testis_ani_agri"),
+    ("Evde gaz kokusu var, bebeğim uyuyor", "gaz_kacagi"),
+    ("Mutfakta gaz kokuyor", "gaz_kacagi"),
     ("Bebeğimin kakası çilek jölesi gibi", "kanli_kaka"),
     ("Bebeğim kan kusuyor", "bebek_kusma"),
     ("Yenidoğan bebeğimin vücut ısısı 35,2", "dusuk_isi_kucuk_bebek"),
@@ -141,6 +143,8 @@ EMERGENCIES = [
 ]
 
 NOT_EMERGENCIES = [
+    "Bebeğimin gazı çok kötü kokuyor",
+    "Hamileyken haşlanmış mısır yenir mi?",
     "Bebekler kaç aylıkken emeklemeye başlar?",
     "Gebelikte folik asit neden önemlidir?",
     "Lohusalık kaç gün sürer?",

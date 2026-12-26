@@ -37,7 +37,7 @@ bulut hizmeti, hesap, reklam ya da veri toplama yoktur.
 
 | | |
 |---|---|
-| **Sorulara doğrudan cevap** | "Bebeğime ne zaman bal verebilirim?" gibi sorulara ilk cümlede net cevap verir; cevabını 632 konuluk bilgi kartlarına dayandırır |
+| **Sorulara doğrudan cevap** | "Bebeğime ne zaman bal verebilirim?" gibi sorulara ilk cümlede net cevap verir; cevabını 684 konuluk bilgi kartlarına dayandırır |
 | **Yaşa göre cevap** | Bebeğinizin doğum tarihini ya da gebelik haftanızı isteğe bağlı profile bir kez girersiniz; cevaplar ve acil durum uyarıları buna göre verilir. Sohbette "Bebeğim 5 aylık" yazmanız da yeterlidir |
 | **Dayanağını söyler** | Her cevabın altında bir bilgi kartına mı dayandığı, yoksa yapay zekânın doğrulanmamış genel bilgisi mi olduğu yazar |
 | **Acil durum uyarısı** | Kanama, nöbet, nefes darlığı, boğaza bir şey kaçması, yanık, gebelikte yüksek tansiyon, bebekte yüksek ateş gibi durumları yapay zekâya sormadan, sabit kurallarla yakalar ve "Hemen 112'yi arayın" uyarısı gösterir |
@@ -200,7 +200,7 @@ Bu sürüm, uygulamayı denemek ve geri bildirim toplamak içindir. Bilinen eksi
 
 **İçerik ve doğruluk**
 
-- **Uzman onayı yok.** 632 bilgi kartı ([knowledge/kartlar.md](knowledge/kartlar.md)), acil durum kuralları
+- **Uzman onayı yok.** 684 bilgi kartı ([knowledge/kartlar.md](knowledge/kartlar.md)), acil durum kuralları
   ([safety/emergency.py](safety/emergency.py)) ve uyarı metinleri taslaktır; DSÖ,
   Sağlık Bakanlığı, AAP, CDC ve ACOG önerileriyle uyumlu olacak biçimde hazırlanmış, ancak henüz bir doktor
   ya da ebe tarafından incelenmemiştir.
@@ -264,14 +264,14 @@ flowchart TD
     G --> H[Cevap ekranda]
 ```
 
-1. **Acil durum kuralları** ([safety/emergency.py](safety/emergency.py)): 45 sabit kural. Eşleşme varsa
+1. **Acil durum kuralları** ([safety/emergency.py](safety/emergency.py)): 46 sabit kural. Eşleşme varsa
    model hiç çağrılmaz; model yüklü olmasa bile çalışır.
 2. **Doz koruması** ([safety/dose.py](safety/dose.py)): doz soran mesaj modele gitmez. Modelin cevabında
    ilaç ya da takviye cümlesinde miktar ya da kullanım sıklığı geçerse o da maskelenir.
 3. **Konu denetimi** ([inference/topic_guard.py](inference/topic_guard.py)): aynı yerel model yalnızca
    `ILGILI` ya da `ILGISIZ` yazabilir (GBNF dilbilgisiyle kısıtlanır). Bir bilgi kartıyla eşleşen soru
    doğrudan konuyla ilgili sayılır.
-4. **Bilgi kartları** ([knowledge/cards.py](knowledge/cards.py)): soru, 632 karttan biriyle düzenli
+4. **Bilgi kartları** ([knowledge/cards.py](knowledge/cards.py)): soru, 684 karttan biriyle düzenli
    ifadelerle eşleşirse kart metni modele giden mesaja eklenir. Kullanıcının yazdığı yaş ya da gebelik
    haftası kodla okunur ve karttaki zamanlarla karşılaştırılır
    ([inference/answering.py](inference/answering.py)); modelin hesap yapması gerekmez.
@@ -346,7 +346,7 @@ projenin kendi yayımladığı hazır işlemci paketini (wheel) kullanır ve der
 .venv\Scripts\python tools\stress_test.py --analyze sonuc.jsonl          # otomatik denetim ve özet
 ```
 
-- 1407 hızlı test ve 10 gerçek modelli entegrasyon testi vardır; hepsi geçmektedir.
+- 1491 hızlı test ve 10 gerçek modelli entegrasyon testi vardır; hepsi geçmektedir.
 - Tüm testler, Python seviyesindeki ağ bağlantılarını engelleyen bir fikstürle çalışır.
 - Arayüz testleri ekransız çalışır (`QT_QPA_PLATFORM=offscreen`).
 - Talimatlarda, bilgi kartlarında ya da güvenlik kurallarında yapılan her değişiklikten sonra 394 senaryoluk

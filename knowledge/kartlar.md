@@ -334,7 +334,7 @@ kokulu akıntı, ateş ya da büyük pıhtılar olursa hemen başvurulmalıdır.
 ## adet-ve-yeni-gebelik
 anahtar: dogum\w* sonra\w*[a-z ]{0,15}(hamile|gebe) kal\w*|\badet|regl|(tekrar|yeniden) (hamile|gebe)|emzir\w*[a-z ]{0,25}(hamile|gebe) kal|iki gebeli[kg] aras
 anahtar: korunma|dogum kontrol
-haric: \bdusuk (yap|sonra|olan)|\bdusukten
+haric: bayram|\bdusuk (yap|sonra|olan)|\bdusukten
 kaynak: DSÖ; ACOG
 Emzirmeyen annelerde adet genellikle doğumdan 6–8 hafta sonra başlar; emzirenlerde aylarca gecikebilir.
 İlk adetten önce de yumurtlama olabildiği için emzirirken gebe kalınabilir; emzirmek güvenilir bir korunma
@@ -443,7 +443,7 @@ futbol topu ya da koltuk altı tutuşu (sezaryen sonrası ve ikizlerde rahattır
 ve sezaryen sonrası rahattır). Yastıkla destek sırt ve omuz ağrısını azaltır.
 
 ## emzirme-teknigi
-anahtar: meme uc|catla|memeye[a-z ]{0,25}yerles|nasil emzir|kavra|emerken[a-z ]{0,30}(aci|agri)|gogs\w*[a-z ]{0,25}(sert|kizar|agri|hassas)|mastit
+anahtar: meme uc|(gogs|gogus|meme|uc)\w*[a-z ]{0,15}catla|memeye[a-z ]{0,25}yerles|nasil emzir|kavra|emerken[a-z ]{0,30}(aci|agri)|gogs\w*[a-z ]{0,25}(sert|kizar|agri|hassas)|mastit
 kaynak: DSÖ; Sağlık Bakanlığı
 Emzirirken ağrının ve meme ucu çatlağının en sık nedeni bebeğin memeyi yanlış kavramasıdır. Doğru
 kavramada bebeğin ağzı geniş açıktır, yalnızca meme ucunu değil kahverengi bölgenin (areola) büyük kısmını
@@ -712,6 +712,7 @@ uzaklaşmak ve yardım istemek doğrudur.
 
 ## oto-koltugu
 anahtar: oto koltu|araba\w*[a-z ]{0,30}(kuca[kg]|tasi|koltu[kg])|arac\w*[a-z ]{0,30}(kuca[kg]|koltu[kg])|on koltu|arkaya donuk|mama sandalye|puset|ana kucag
+haric: kemer\w*[a-z ]{0,10}(cozuyor|cikariyor|takmiyor|istemiyor)
 kaynak: AAP; DSÖ
 Bebek ve çocuklar her yolculukta, kısa mesafede bile, yaşına uygun oto koltuğunda taşınır; kucakta taşımak
 güvenli değildir. Oto koltuğu arka koltuğa takılır; hava yastığı açık ön koltuğa arkaya dönük koltuk
@@ -922,6 +923,7 @@ huni boyu ya da emiş gücü uygun değildir. Kullanımdan sonra parçalar sıca
 ## ten-tene-temas
 anahtar: ten ?tene|kanguru bakim|dogum\w* sonra\w*[a-z ]{0,20}(gogs|kucag)|ilk saat\w*[a-z ]{0,25}(emzir|bebe)
 anahtar: \b(asi|topu[kg]\w* kan|igne|kan al)\w*[a-z ]{0,30}\b(agri|aglama|acimasin|aci\b|acir)
+haric: sark|\bkarma asi
 kaynak: DSÖ; AAP; arka plan: MAK-002, MAK-010, MAK-011
 Ten tene temas, bebeğin çıplak olarak annenin (ya da babanın) çıplak göğsüne yatırılıp üzerinin
 örtülmesidir. Sağlıklı bebeklerde doğumdan hemen sonra başlanması ve en az bir saat kesintisiz
@@ -1014,6 +1016,7 @@ vurulmaz. Öfke sık sık geliyorsa ya da bebeğe zarar vermekten korkuyorsanız
 
 ## tek-ebeveyn
 anahtar: tek bas(ima|ina)[a-z ]{0,25}(bebe|cocu|bak|buyut|anne)|bekar anne|tek ebeveyn|yardim edecek kimse|\bkimsem yok|bana destek (olan )?yok
+haric: ikiz|ucuz
 kaynak: NHS
 Tek başına bebek büyütmek yorucudur; zorlanmak yetersizlik değildir. Bebek için en önemlisi sevgi ve ilgi gösteren
 bir bakım verendir. Yakınlardan somut işler istemek (yemek, alışveriş, bir saat bebeğe bakmak), bebek uyuyunca
@@ -2450,7 +2453,7 @@ dinleyerek destek olur. Doğumda elini tutmak, belini ovmak, nefesine eşlik etm
 genel anestezili olduğu durumlarda eş çoğunlukla içeri alınmaz.
 
 ## dogum-plani-ve-kursu
-anahtar: dogum plan|dogum kurs|gebe (okul|egitim|sinif)|hamile\w* (egitim|kurs|okul|sinif)|dogum\w* hazirlik
+anahtar: dogum plan|dogum kurs|gebe (okul|egitim|sinif)|hamile\w* (egitim|kurs(u|lari)?\b|okul|sinif)|dogum\w* hazirlik
 kaynak: genel bilgi
 Doğum planı, doğumda neler istediğinizi yazdığınız kısa bir nottur: yanınızda kimin olacağı, hareket ve doğum pozisyonu, ağrı kesme yöntemi,
 kordonun geç kesilmesi, ten tene temas ve ilk emzirme. 32–36. haftalarda hazırlanıp doktor ya da ebeyle konuşulur; bir sayfayı geçmez. Doğumun
@@ -3931,7 +3934,7 @@ dokunduğundan şüpheleniyorsanız doktora gidin.
 ## lenf-bezi-sisligi
 anahtar: (lenf|\bbeze)\w*[a-z ]{0,20}(sis|buyu)?\w*|(boyn|kasi[kg]|koltuk alt|kula[kg] arka|ense)\w*[a-z ]{0,20}(sisli[kg]|sisti|\bsis\b|yumru|beze|nohut)\w*
 baglam: bebe|cocu|oglu|kizi|yas|aylik
-haric: hamileyim|gebeyim|fitik|yumurtali[kg]
+haric: beze yap|kaka|hamileyim|gebeyim|fitik|yumurtali[kg]
 kaynak: NHS; AAP
 Çocuklarda boyun, koltuk altı ve kasıkta nohut kadar, oynayan lenf bezleri sık bulunur; nezle, boğaz, kulak ya da diş enfeksiyonunda büyür ve haftalarca kalabilir.
 2 santimden küçük, yumuşak ve çocuk iyiyse çoğunlukla önemsizdir, sık elleyip sıkmayın. İki haftadan uzun büyümeyi sürdürüyorsa, 2 santimi geçtiyse, sert ve
@@ -5664,3 +5667,411 @@ uyari: 3 aydan küçükte ateş, kanlı ya da yeşil kusma, saatlerdir çiş yap
 kaynak: Sağlık Bakanlığı; NHS
 112: zor soluma, morarma, uyandırılamama, nöbet, durmayan kanama, solmayan mor leke, ağır darbe. Acil servis: 3 aydan küçükte ateş, saatlerdir çiş yapmama, kanlı ya da yeşil kusma, kırık ve büyük yanık, şiddetli karın ağrısı. 114 Ulusal Zehir Danışma Merkezi: ilaç, deterjan ya da bilinmeyen madde içilince; ücretsizdir, gün boyu açıktır, kusturmayın. Aile hekimi: nezle, hafif ateş, ishal, döküntü, aşı, büyüme izlemi; çoğu yakınma önce burada çözülür. Kararsızsanız ve çocuğun hali içinize sinmiyorsa götürmek doğrudur. Giderken
 aşı kartını, ilaçları ve belirtilerin saatini alın.
+
+## gebelikte-el-titremesi-ve-uyusma
+anahtar: \bel(im|ler|lerim)?\w*[a-z ]{0,8}titr\w*[a-z ]{0,10}|(sol|sag) (kol|el)\w*[a-z ]{0,10}(uyus|karincalan)\w*[a-z ]{0,10}
+baglam: gebe|hamile
+uyari: Yüzde kayma, konuşma bozukluğu, tek yanlı güçsüzlük ya da göğüs ağrısı varsa hemen 112'yi arayın.
+kaynak: genel bilgi
+Gebelikte elde hafif titreme çoğunlukla açlık, kahve, yorgunluk ya da heyecandandır: oturun, bir şeyler yiyin, su için. Yedikten sonra geçmiyor, sık oluyor ya da çarpıntı ve terleme eşlik ediyorsa kan şekeri, tiroid ve kansızlık için doktora gidin. Ellerde, en çok gece olan uyuşma bilekteki sinirin sıkışmasındandır: bileği düz tutmak, elleri yastığa
+yükseltmek ve atel rahatlatır. Kol üstüne yatınca olan uyuşma konum değiştirince geçer. Birden başlayan ve geçmeyen tek kol uyuşması olağan sayılmaz.
+
+## karinda-tek-yanli-sertlik
+anahtar: (karn|gobe[kg])\w*[a-z ]{0,15}(tek|bir|sag|sol)\w*[a-z ]{0,15}(sert|cikinti|sislik|yumru)\w*[a-z ]{0,10}
+baglam: gebe|hamile
+uyari: Karın sürekli tahta gibi sertse, ağrı ya da kanama varsa veya bebek az oynuyorsa hemen hastaneye gidin.
+kaynak: genel bilgi
+Karnın bir yanında ele gelen sertlik ya da çıkıntı çoğunlukla bebeğin sırtı, poposu ya da ayağıdır; bebek dönünce yer değiştirir. Karnın bütünüyle kısa süre sertleşip gevşemesi ise yalancı sancı olabilir: su içip yan yatın, çoğunlukla azalır. Bastırıp itmeyin. Sertlik düzenli aralıklarla geliyor, 37. haftadan önce saatte dört ya da daha çok
+oluyorsa, belde ağrı ve baskı eşlik ediyorsa erken doğum olabilir, beklemeden arayın. Hep aynı yerde duran, ağrılı bir sertliği kontrolde gösterin.
+
+## gebelikte-cilt-kurulugu-ve-degisimler
+anahtar: (cild|dudag|dudak|cilt)\w*[a-z ]{0,10}(kuru|catl)\w*[a-z ]{0,10}|yuz\w*[a-z ]{0,8}kizar\w*[a-z ]{0,10}|(burn|aya[kg]|ses)\w*[a-z ]{0,8}(buyu|kalinlas)\w*[a-z ]{0,10}|sac\w*[a-z ]{0,8}yaglan\w*[a-z ]{0,10}
+baglam: gebe|hamile
+haric: ates|sicak bas
+kaynak: genel bilgi
+Gebelikte hormonlar ve artan kan miktarı bedeni değiştirir: yüz kolay kızarır, cilt ve dudaklar kurur, saç çabuk yağlanır, burun ve ayaklar biraz büyüyebilir, ses kalınlaşabilir. Çoğu doğumdan sonraki aylarda düzelir, ayak numarası kalıcı değişebilir. Kısa ve ılık duş alın, kokusuz nemlendirici sürün, bol su için, güneşten korunun, saçı yumuşak
+şampuanla istediğiniz sıklıkta yıkayın. Yüzün ve ellerin birden şişmesi ise değişim değil gebelik zehirlenmesi işareti olabilir, aynı gün tansiyon ölçtürün. Avuç ve ayak tabanında şiddetli kaşıntı da bekletilmez.
+
+## gebelikte-cinsellik-sorulari
+anahtar: orgazm\w*[a-z ]{0,20}|masturbasyon\w*[a-z ]{0,10}|oral seks\w*[a-z ]{0,10}|kayganlastir\w*[a-z ]{0,10}|\besim\w* sogud\w*[a-z ]{0,10}
+baglam: gebe|hamile
+kaynak: NHS; Mayo Clinic
+Sorunsuz gebelikte orgazm ve mastürbasyon güvenlidir; sonrasında karında kısa süren sertleşme olağandır, dinlenince geçer ve doğumu başlatmaz. Oral seks de yapılabilir, ama vajinaya hava üflenmez: nadiren damara hava kaçabilir. Kuruluk varsa su bazlı, kokusuz kayganlaştırıcı uygundur. İsteğin azalması ya da artması, eşten geçici olarak soğumak yaygındır; bunu
+suçlamadan konuşun, sarılmak ve yakınlık da yeter. Kanama, su gelmesi, plasentanın aşağıda olması, erken doğum riski ya da eşte uçuk ve enfeksiyon varsa ara verilir. İstemediğinizde hayır deme hakkınız vardır.
+
+## gebelikte-vajinal-bakim
+anahtar: vajinal dus\w*[a-z ]{0,10}|tampon\w*[a-z ]{0,15}|(vajina|genital|intim)\w*[a-z ]{0,10}(yikama|temizli|sabun|jel)\w*[a-z ]{0,10}|gunluk ped\w*
+baglam: gebe|hamile
+haric: araba|kedi
+kaynak: ACOG; genel bilgi
+Gebelikte vajinanın içi yıkanmaz: vajinal duş yararlı bakterileri bozar, enfeksiyon ve erken doğum riskini artırabilir. Dış bölgeyi günde bir kez ılık suyla, isterseniz kokusuz ve sabunsuz bir temizleyiciyle önden arkaya yıkayıp kurulayın. Tampon kullanılmaz; akıntı için kokusuz ped takın, sık değiştirin. Pamuklu çamaşır giyin, parfümlü ped ve sprey
+kullanmayın. Beyaz, kokusuz akıntının artması olağandır. Kötü koku, yeşil-sarı renk, kaşıntı ve yanma varsa ya da berrak sıvı sürekli sızıyorsa doktora gidin; su gelmesi olabilir.
+
+## gebelikte-tuy-dokucu-ve-dis-beyazlatma
+anahtar: tuy dokucu\w*[a-z ]{0,15}|dis\w* beyazlat\w*[a-z ]{0,15}
+baglam: gebe|hamile|emzir
+kaynak: MotherSafe
+Tüy dökücü krem gebelikte kullanılabilir: hormonlar cildi duyarlı yaptığı için önce küçük bir yerde deneyin, süresini aşmayın, iyi havalanan yerde sürün, genital bölgenin iç kısmına ve tahriş olmuş cilde uygulamayın. Tıraş makinesi ve ağda da olur; karın büyüyünce ayna ya da yardım gerekir. Lazer doğum sonrasına bırakılır. Diş beyazlatmanın gebelikteki
+güvenliği yeterince araştırılmadığı için doğumdan sonraya ertelenir; diş taşı temizliği ise güvenlidir ve önerilir. Karbonat ve limonla dişleri ovmak minesini aşındırır. Diş eti kanıyorsa diş hekimine gidin.
+
+## gebelikte-diyet-ve-detoks
+anahtar: detoks\w*[a-z ]{0,15}|keto\w*[a-z ]{0,15}|(kilo ver|zayifla|diyet)\w*[a-z ]{0,20}
+baglam: gebe|hamile
+haric: gebelik sekeri|emzir|dogumdan sonra
+kaynak: NHS
+Gebelikte detoks yapılmaz ve kilo vermek için diyet uygulanmaz; ketojenik beslenme ve uzun açlık da uygun değildir. Bebeğe gereken karbonhidrat, folat, demir ve lif eksik kalabilir, uzun açlıkta artan ketonlar bebeğe geçer. Detoks çayları ishal ve su kaybı yapar, bazı bitkiler kasılmayı artırabilir; bedeni karaciğer ve böbrek zaten
+temizler. Kilonuz fazlaysa hedefinizi doktorla belirleyin: şekerli içeceği kesmek, tabağın yarısını sebzeye ayırmak ve her gün yürümek yeter. İlk aylarda bulantıyla birkaç kilo vermek olabilir; içtiğinizi tutamıyor ve idrarınız azalıyorsa aynı gün başvurun.
+
+## gebelikte-icecekler-ve-sirke
+anahtar: (kefir|kombu|sirke|salgam|boza|limonata|ayran|meyve suyu|alkolsuz bira)\w*[a-z ]{0,20}
+baglam: gebe|hamile
+haric: temizli|bebe[kg]im\w* ver
+kaynak: MotherToBaby; genel bilgi
+Pastörize sütten yapılmış kefir ve ayran gebelikte içilebilir. Kombu çayı mayalanırken alkol oluştuğu ve çoğu pastörize edilmediği için önerilmez; aynı nedenle bekletilmiş boza da içilmez. Sirke salatada kullanılabilir, ama elma sirkesini suyla içmenin kanıtlanmış yararı yoktur, mideyi yakar ve dişi aşındırır. Şalgam ve turşu suyu çok tuzludur, az içilir. Taze
+sıkılmış meyve suyu evde iyi yıkanmış meyveden hemen içilecekse olur, günde bir küçük bardağı geçmesin; meyvenin kendisi daha iyidir. "Alkolsüz" biralarda az da olsa alkol kalabilir, etiketine bakın.
+
+## gebelikte-gece-acikma-ve-tiksinme
+anahtar: gece\w*[a-z ]{0,10}(acik|yemek)\w*[a-z ]{0,10}|(yemek|et|tavu[kg]|koku)\w*[a-z ]{0,10}tiksin\w*[a-z ]{0,10}|tiksin\w*[a-z ]{0,10}
+baglam: gebe|hamile
+kaynak: genel bilgi
+Gebeliğin başında etten, tavuktan ya da kahveden tiksinmek çok yaygındır ve çoğunlukla ilk aylardan sonra azalır. Zorlamayın: proteini yumurta, yoğurt, peynir, mercimek ve kuruyemişten alın, eti soğuk ya da başka yemeğin içinde deneyin, demir için kan sayımına baktırın. Gece acıkmak da olağandır; akşam yemeğine protein ve tam tahıl ekleyin, yatmadan yoğurt ya da
+bir avuç kuruyemiş yiyin, başucuna galeta koyun. Mide yanıyorsa yemekten hemen sonra yatmayın. Çok susama ve sık idrarla birlikte aşırı acıkma varsa şekerinizi ölçtürün. Kilo veriyorsanız doktora gidin.
+
+## gebelikte-riskli-sporlar
+anahtar: \b(dalis|tuplu|lunapark|at(a)? bin|kayak|motosiklet|motor|tenis|kosu|jogging|paten|kaykay|parasut|trambolin|crossfit|karate|basketbol|voleybol)\w*[a-z ]{0,20}
+baglam: gebe|hamile
+haric: motorlu tasit vergi
+kaynak: NHS
+Gebelikte tüplü dalış yapılmaz, bebek vurgundan korunamaz. Dövüş ve çarpışmalı top sporları, ata binmek, kayak, paten, trambolin ve lunaparktaki hızlı aletler düşme, çarpma ve sert sarsıntı nedeniyle önerilmez. Motosiklette denge değişir ve kaza riski yüksektir, başka araç seçin. Gebelikten önce düzenli koşan ya da tenis oynayan kadın, sorunsuz gebelikte temposunu
+düşürerek sürdürebilir; konuşabildiğiniz hızda kalın, susuz ve sıcakta yapmayın. Yeni başlayanlara yürüyüş ve yüzme uygundur. Karna darbe, düşme, kanama, su gelmesi, göğüs ağrısı ya da kasılmada durup hemen başvurun.
+
+## gebelikte-gece-vardiyasi-ve-riskli-is
+anahtar: gece vardiya\w*[a-z ]{0,15}|(kuafor|veteriner|hemsire|ciftci|temizlikci|fabrika|laboratuvar|tarla)\w*[a-z ]{0,20}|kursun (boya|kursun)\w*
+baglam: gebe|hamile
+haric: rontgen|izin|maas|tazminat
+kaynak: CDC
+İşyerine gebeliğinizi erken bildirin, risk değerlendirmesi isteyin. Sık gece vardiyası düşük ve erken doğum riskini biraz artırabilir, gündüze geçmeyi isteyin. Kuaförde boyayı eldivenle ve havalandırarak uygulayın. Sağlık çalışanı kanser ilacı, anestezi gazı ve ışından; veteriner ve çiftçi doğum yapan koyun-keçiden, kedi dışkısından ve tarım ilacından uzak durur. Tarım ilacı atılan
+yere etiketindeki süre dolmadan girilmez, iş giysisi ayrı yıkanır. Eski kurşunlu boya kazınmaz. Uzun ayakta kalmaya oturarak ara verin. Baş dönmesi, kasılma ya da kimyasal teması olursa çıkıp doktorunuzu arayın.
+
+## gebelikte-bocek-ilaci-ve-naftalin
+anahtar: bocek ilac\w*[a-z ]{0,15}|ilaclama\w*[a-z ]{0,15}|naftalin\w*[a-z ]{0,15}|\b(oda kokusu|tutsu|mum|oda spreyi|koku makine)\w*[a-z ]{0,20}
+baglam: gebe|hamile|bebe|emzir
+haric: icti|yuttu|yedi|dogum gunu
+kaynak: MotherToBaby; Pregnancy Birth and Baby
+Gebelikte ve bebekli evde böcek ilacını siz hazırlayıp sıkmayın. Önce yiyeceği kapatmak, çatlakları tıkamak ve yapışkan tuzak kullanmak denenir; ilaçlama gerekirse başkası yapsın, etikette yazan süre boyunca evde durmayın, dönünce havalandırıp yüzeyleri silin. Bir kez kısa süre solumak çoğunlukla zarar vermez, yine de baş ağrısı, bulantı olursa temiz havaya çıkıp 114'ü arayın.
+Naftalin kullanmayın, çok solunursa kan hücrelerine zarar verir, bakla hastalığı olanda tehlikelidir. Tütsü, mum ve oda spreyi havayı kirletir, bebeğin odasında yakılmaz; en iyisi pencereyi açmaktır.
+
+## gaz-kokusu-ve-karbonmonoksit
+anahtar: (dogal ?gaz|gaz) kok\w*[a-z ]{0,20}|karbon ?monoksit\w*[a-z ]{0,20}|(soba|kombi|sofben)\w*[a-z ]{0,20}(zehirlen|guvenli|onlem)\w*
+uyari: Baş ağrısı, bulantı, sersemlik varsa ya da gaz kokuyorsa hemen dışarı çıkın, 112'yi ve gaz kaçağı için 187'yi arayın.
+kaynak: genel bilgi
+Gaz kokusu alınca ateş yakmayın, elektrik düğmesine ve zile dokunmayın, pencereyi açın, vanayı kapatın ve herkesi dışarı çıkarın; telefonu dışarıda kullanın. Karbonmonoksit ise kokusuzdur: soba, şofben, mangal ve bacadan sızar. Evde birkaç kişide birden baş ağrısı, bulantı, sersemlik olması uyarıcıdır. Gebede bebek anneden daha ağır etkilenir, belirti hafif olsa bile hastaneye gidilir.
+Karbonmonoksit alarmı takın, bacayı her yıl temizletin, sobayı yatarken söndürün, şofbeni banyoya kurdurmayın, içeride mangal yakmayın.
+
+## gebelikte-halk-inanislari
+anahtar: \b(orgu|dikis|iplik)\w*[a-z ]{0,20}(kordon|dolan)?\w*|\b(cenaze|mezarlik|muska|ayna|\bresme? bak|benze(r|sin)|ay tutul|esik)\w*[a-z ]{0,25}|korkarsa|korktum\w*[a-z ]{0,10}bebe\w*
+baglam: gebe|hamile
+haric: sezaryen|epizyo|dogum korku
+kaynak: genel bilgi
+Örgü örmek, kolları kaldırmak ya da ipin altından geçmek kordonu dolamaz; kordon bebeğin hareketiyle dolanır ve çoğunlukla zararsızdır. Cenazeye gitmek, aynaya bakmak, birinin resmine bakmak ya da ay tutulması bebeği etkilemez, görünüşünü genler belirler. Birden korkmak bebeğe leke ya da hastalık yapmaz, birkaç dakikalık çarpıntı zararsızdır. İçinizi rahatlatan dua ve gelenekleri
+sürdürebilirsiniz; sizi yormasın, ilaç ve doktor kontrolünün yerini almasın. Yutulan, vajinaya konan ya da cilde sürülen karışımlar ise zararlı olabilir, doktora sormadan kullanmayın.
+
+## gebelikte-deprem-ve-afet
+anahtar: \b(deprem\w*|sel|yangin\w*)\b[a-z ]{0,30}
+baglam: gebe|hamile
+uyari: Karna darbe, kanama, su gelmesi, düzenli kasılma ya da bebeğin az oynaması varsa hemen 112'yi arayın.
+kaynak: AFAD; genel bilgi
+Deprem korkusuyla çarpıntı ve titreme bebeğe zarar vermez; oturun, yavaş nefes alın, su için. Sarsıntıda sağlam bir masanın yanına yan yatıp ya da çömelip başınızı ve karnınızı koruyun, merdivene ve balkona koşmayın. Çantanıza ilaçlarınızı, gebelik dosyanızın fotoğrafını, su, atıştırmalık, ped, rahat ayakkabı, bebek bezi ve giysisini koyun. Toplanma alanında ağır kaldırmayın,
+yan yatarak dinlenin, temiz su için, gebe olduğunuzu görevliye söyleyin. Kontrolünüzü en yakın sağlık noktasında sürdürün. Uykusuzluk ve sürekli tetikte olma haftalarca sürerse destek isteyin.
+
+## gebeligi-duyurmak
+anahtar: (hamileli|gebeli)\w*[a-z ]{0,20}(ne zaman )?(soyle|duyur|acikla|sakla)\w*[a-z ]{0,20}|(buyuk cocu|oglum|kizim)\w*[a-z ]{0,20}(hamileli|kardes gelece|kardesi olaca)\w*[a-z ]{0,20}
+kaynak: AAP; genel bilgi
+Gebeliği ne zaman duyuracağınız size kalmıştır. Birçok kişi düşük riskinin belirgin azaldığı 12. haftayı bekler; erken söylemek ise bir sorun olursa destek almanızı kolaylaştırır. İşyerine, iş riskliyse hemen bildirin. Büyük çocuğa karnınız belli olmaya başlayınca, başkasından duymadan söyleyin: karnınızda bir bebeğin büyüdüğünü ve onu hep seveceğinizi anlatın. Küçük çocuk için zamanı
+mevsimle ya da doğum günüyle tarif edin. Kitap okuyun, bebeklik fotoğraflarına bakın, küçük hazırlıklara katın. Yatak ya da oda değişikliğini doğumdan aylar önce yapın. Kıskanması ve bebeksi davranması olağandır.
+
+## bebek-odasi-ve-isim
+anahtar: bebek odasi\w*[a-z ]{0,20}(hazir|ne zaman|boya|kur)\w*[a-z ]{0,10}|isim (sec|koy|bul)\w*[a-z ]{0,10}|ezan\w*[a-z ]{0,10}|ad koy\w*[a-z ]{0,10}
+baglam: gebe|hamile|bebe|yenidogan
+haric: site|marka|sirket|kopek|kedi
+kaynak: AAP; genel bilgi
+Odayı 7. ayın sonuna kadar bitirmek rahattır. Boyayı başkası yapsın, az kokulu su bazlı boya seçin, doğumdan en az birkaç hafta önce bitirip havalandırın. Beşiği pencere, perde ipi, kablo ve kaloriferden uzağa koyun; dolabı duvara sabitleyin. İlk 6 ay bebek sizinle aynı odada, kendi yatağında uyur, bu yüzden odası sonraya da kalabilir. İsim için acele etmeyin: yüksek sesle söyleyin,
+soyadıyla deneyin, eşinizle ayrı listeler yapıp ortak olanlara bakın; son karar anne babanındır. Törende isim fısıldanırken ses alçak olsun, bebek yorulmasın, hasta olan yaklaşmasın.
+
+## emzirmemeyi-secmek
+anahtar: (emzirmek|emdirmek|emzirmeyi)\w*[a-z ]{0,10}(istemiyor|hic istem)\w*[a-z ]{0,10}|sut\w*[a-z ]{0,15}(durdur|gelmesin|kurut)\w*[a-z ]{0,15}
+haric: bebe[kg]im\w* emm|gece emz
+uyari: Memede kızarık, sıcak, sert bölge ya da ateş olursa aynı gün doktora gidin.
+kaynak: NHS
+Emzirmemek sizin kararınızdır; bebek uygun mamayla da sağlıklı büyür ve kucağınızda beslenince bağ kurulur. Kararınızı doğumdan önce ebenize söyleyin. Süt yine de 2–5. günde gelir: göğüsleri sıkmayan, destekli bir sütyen giyin, soğuk uygulama yapın, emzirmeye uygun ağrı kesiciyi sorun. Boşaltmak üretimi sürdürür, çok gerginse yalnızca rahatlayacak kadar elle sağın. Göğsü bağlamayın. Birkaç
+günde yumuşar, sızıntı haftalarca sürebilir. Sütü kesen ilaç bazı kadınlara uygun değildir, tansiyonu olan doktora sormalıdır. Emziriyorduysanız birden değil, günler içinde azaltın. İlk günlerde fikriniz değişirse yeniden denenebilir.
+
+## dogum-sonrasi-yakinlik
+anahtar: (esim|kocam)\w*[a-z ]{0,10}(dokun|yaklas)\w*[a-z ]{0,20}|vajina\w*[a-z ]{0,10}(genis|gevse|bol)\w*[a-z ]{0,10}|(cinsel )?(istek|isteksiz)\w*[a-z ]{0,15}
+baglam: dogum|lohusa|emzir
+haric: hamile|gebe|vuruyor|zorla
+kaynak: NHS; Tommy's
+Doğumdan sonra dokunulmak istememek ve isteğin azalması çok yaygındır: uykusuzluk, emzirme hormonları, ağrı ve gün boyu bebeği taşımak etkilidir. Hazır olmadan başlamak zorunda değilsiniz, 6 hafta bir zorunluluk değil en erken zamandır. Eşinize bunun sevginizle ilgili olmadığını söyleyin; sarılmak, birlikte dinlenmek ve iş bölümü yakınlığı korur. Vajina doğumda esner, aylar içinde büyük
+ölçüde toparlanır, Kegel egzersizi yardımcı olur. Emzirirken kuruluk için su bazlı kayganlaştırıcı kullanın, korunmayı unutmayın. Ağrı sürüyorsa bu olağan sayılmaz, doktora ya da pelvik taban fizyoterapistine gidin. Zorlanıyorsanız ALO 183'ü arayın.
+
+## dogum-sonrasi-beden-sorulari
+anahtar: dogum\w* sonra\w*[a-z ]{0,20}(leke|catlak|goz\w* boz|dis\w* curu|sac\w* boya|sac bakim|gogs\w* sark|gobe\w* sark)\w*[a-z ]{0,20}
+haric: bebe[kg]im
+kaynak: genel bilgi
+Gebelikte koyulaşan lekeler ve karın çizgisi çoğunlukla 6–12 ayda solar, güneş koruyucu sürün. Çatlaklar bütünüyle silinmez ama kızarıklığı gidip incelir; pahalı krem gerekmez, nemlendirmek kaşıntıyı azaltır. Karın 6 haftada küçülmeye başlar, aylar sürer. Göğüsün biçimini emzirme değil, gebelik ve kilo değişimi etkiler. Saç boyatabilirsiniz, emzirmeye engel değildir. Bebek dişinizden kalsiyum
+çalmaz; çürük, kusma ve atlanan fırçalamadandır, diş hekimine gidin. Görmedeki hafif değişim aylar içinde düzelir. Birden bulanık görme ve şiddetli baş ağrısı ise acildir, tansiyonunuzu ölçtürün.
+
+## ise-donus-kararsizligi
+anahtar: ise (don|basla)\w*[a-z ]{0,20}(istem|kork|sucluluk|hazir degil|uzul)\w*[a-z ]{0,15}|(calisan anne|evden calis)\w*[a-z ]{0,20}
+baglam: dogum|bebe|cocu|anne
+haric: hamile|gebe|sut|emzir
+kaynak: AAP; genel bilgi
+İşe dönerken üzülmek, suçluluk duymak ya da rahatlamak olağandır; çalışan annenin çocuğu da sizinle güvenli bağ kurar, belirleyici olan birlikteyken ilgili olmanızdır. Birkaç hafta önce bakıcıya ya da kreşe kısa sürelerle alıştırın, ilk iş gününü haftanın sonuna denk getirin. Sabah kısa ve hep aynı vedayı yapın, gizlice gitmeyin. Akşam ilk 15 dakikayı telefonsuz ona ayırın. Ev işini eşinizle
+yazılı paylaşın. Evden çalışıyorsanız bebeğe başka biri bakmalı ya da işi uyku saatlerine bölmelisiniz; küçük çocuğu gözetimsiz bırakmayın. Haklarınızı işyerinizden öğrenin. Keyifsizlik iki haftayı aşarsa doktora danışın.
+
+## yeni-anneye-ipuclari
+anahtar: yeni anne\w*[a-z ]{0,25}|(sosyal hayat|arkadaslarim)\w*[a-z ]{0,15}(bitti|kalmadi)\w*|annem yok\w*[a-z ]{0,15}|(kimsem|yardim eden|destek) (yok|olan yok)\w*[a-z ]{0,10}
+baglam: anne|bebe|dogum|lohusa
+haric: hamile|gebe|maddi|para
+kaynak: NHS; genel bilgi
+İlk haftalarda üç iş yeter: bebeği beslemek, kendiniz yiyip içmek ve fırsat buldukça uyumak. Mükemmel ev ve mükemmel anne yoktur. Gece nöbetini bölüşün, tencere yemeği ve çamaşır gibi belirli bir iş isteyin. Anneniz ya da yakınınız yanınızda değilse aile sağlığı merkezindeki ebe ve hemşireyi arayın, komşuya haftada bir saat rica edin, belediyenin anne-bebek gruplarını sorun. Her gün
+dışarı çıkıp yürümek ve başka bir anneyle konuşmak iyi gelir. Herkesin öğüdünü uygulamak zorunda değilsiniz, kafanız karışırsa doktorunuza sorun. İki haftadan uzun süren mutsuzlukta, umutsuzlukta ya da bebeğe zarar verme düşüncesinde hemen yardım isteyin.
+
+## ikiz-bakimi
+anahtar: (ikiz|ucuz)\w*[a-z ]{0,20}(bak|uyut|uyku|duzen|yetis|ayni anda|basa cik)\w*[a-z ]{0,15}|ucuzler\w*[a-z ]{0,15}
+haric: ucuz (urun|bez|fiyat)|hamile|gebe
+kaynak: NHS; Twins Trust
+İki bebeği benzer saatte beslemek hayatı kolaylaştırır: biri uyanınca ötekini de yavaşça uyandırın. Emzirme, bez ve ilaçları bebeğin adıyla bir çizelgeye yazın. Aynı odada, ayrı yataklarda sırtüstü uyutun; küçükken yan yana aynı beşikte yatırılacaksa aralarına yastık ya da rulo konmaz, dönmeye başlayınca mutlaka ayrılır. Biri ağlayınca öteki çoğunlukla uyanmaz. İkisi birden ağlarsa daha sakin olanı güvenli
+yere bırakıp ötekinden başlayın, ikisiyle konuşun. Her gün her biriyle ayrı birkaç dakika geçirin, karşılaştırmayın. İlk aylarda düzenli bir yardımcı ayarlayın, ikiz aileleriyle görüşün. Tükenme ve depresyon daha sıktır, erken söyleyin.
+
+## buyuk-cocuga-zaman
+anahtar: buyuk (cocu|oglu|kizi)\w*[a-z ]{0,20}(vakit|zaman|ilgi|ihmal)\w*[a-z ]{0,20}|(iki|uc|dort) cocu\w*[a-z ]{0,20}(bas et|yetis|bak)\w*[a-z ]{0,15}|kaliteli (zaman|vakit)\w*[a-z ]{0,10}
+haric: hamile|gebe
+kaynak: AAP; genel bilgi
+Çocuk sayısı artınca her birine yetişememek suçluluk verir; önemli olan sürenin uzunluğu değil, düzenli ve bölünmeden olmasıdır. Her çocuğa günde 10–15 dakika verin: telefon yok, oyunu o seçer, siz yalnızca katılırsınız. Bebeği beslerken büyüğe kitap okuyun, yalnız o zaman çıkan bir oyuncak kutusu hazırlayın. Yaşına uygun iş verin ama küçüğe bakma görevi yüklemeyin. Sabah için akşamdan hazırlık yapın, evin iki üç kuralı
+olsun, ev işinde eksik bırakmayı kabul edin. Haftada bir çocukları eşinizle bölüşüp ayrı ayrı çıkın. Sürekli bağırıyor ya da tükeniyorsanız yardım isteyin.
+
+## bebegi-tutma-ve-tasima
+anahtar: bebe\w*[a-z ]{0,10}(nasil )?(kucag\w* al|tut(ulur|mali|mam)|kaldir)\w*[a-z ]{0,10}|bas\w*[a-z ]{0,8}(nasil )?destekle\w*[a-z ]{0,10}|sirt\w* tasi\w*[a-z ]{0,10}|sirtimda\w*
+baglam: bebe|yenidogan|aylik
+haric: hamile|gebe|surekli kucak|sirti agri
+kaynak: AAP
+İlk 3–4 ay başını kendisi tutamaz: bir elinizi başının ve ensesinin, ötekini poposunun altına koyun, göğsünüze yaklaştırıp yavaşça kaldırın; bırakırken önce poposu, sonra başı değsin. Kollarından ya da koltuk altından başı desteksiz kaldırmayın, uykudayken bebekle koltukta oturmayın. Kucakta sıcak içecek taşımayın, merdivende bir eliniz boş kalsın. Kanguruda yüzü görünür, çenesi göğsünden ayrık, dizleri poposundan
+yukarıda olsun. Sırtta taşımaya başını ve gövdesini iyi tutunca, yaklaşık 6. aydan sonra, uygun taşıyıcıyla başlanır. Boyun tutuşu 4. ayda hâlâ zayıfsa doktora gösterin.
+
+## bebekle-konusma-ninni-masal
+anahtar: bebe\w*[a-z ]{0,10}(nasil konus|ninni|masal|sarki|ne anlat)\w*[a-z ]{0,15}|ninni\w*[a-z ]{0,10}|ayna oyun\w*|bebe\w*[a-z ]{0,10}(ayna|kitab)\w*[a-z ]{0,10}
+haric: hamile|gebe|karnim
+kaynak: AAP; CDC
+Bebeğiniz sesinizi doğduğu günden tanır, konuşmak dilinin ve bağınızın temelidir. Yaptığınız işi anlatın, tiz ve ezgili, ağır konuşun, ses çıkarınca durup yanıt verin, sanki sohbet ediyormuş gibi. Her gün birkaç dakika kitap gösterin: ilk aylarda siyah-beyaz resimler, 6. aydan sonra kalın sayfalı kitaplar; ağzına alması ve sayfa atlaması olağandır. Aynı ninniyi uykudan önce söylemek uykuya hazırlar, sesinizin güzel
+olması gerekmez. Aynada yüzünü ve sizi göstermek, adını söylemek eğlendirir. Televizyon ve kayıt sizin sesinizin yerini tutmaz. 6 ayda sese dönmüyor, 9 ayda hece çıkarmıyorsa işitme testi isteyin.
+
+## bebek-anneyi-tanir-mi
+anahtar: (beni|annesini|babasini|bizi)\w*[a-z ]{0,10}(tani|bil|unut)\w*[a-z ]{0,15}
+baglam: bebe|yenidogan|aylik
+haric: hamile|gebe|\besim beni|telefon
+kaynak: AAP
+Bebek annesinin kokusunu ve sesini ilk günlerden tanır; yüzünü haftalar içinde ayırt eder, 2–3. ayda gülümser, 6–9. ayda yabancıdan ayırıp size uzanır. Gün boyu çalışan baba ya da anne unutulmaz: her gün aynı işi üstlenin, örneğin banyo ya da akşam rutini, kucaklayın, ten tene tutun, konuşun. Uzun ayrılıktan sonra yüzünü çevirmesi, ağlaması olağandır; zorlamayın, yanında oturup oynayın, birkaç günde alışır. Bir süre yalnız
+birinizi istemesi ötekini sevmediğini göstermez. 3 ayda yüzünüze bakmıyor, 9 ayda tanıdıkla yabancıyı hiç ayırmıyorsa doktora danışın.
+
+## kisa-gunduz-uykusu
+anahtar: (30|40|20|yarim) ?(dakika|saat)\w*[a-z ]{0,15}(uyu|uyan)\w*[a-z ]{0,10}|kisa (uyku|uyu)\w*[a-z ]{0,10}|(sadece|yalniz)[a-z ]{0,10}(araba|puset|hareket)\w*[a-z ]{0,10}uyu\w*
+baglam: bebe|aylik|cocu
+haric: hamile|gebe
+kaynak: AAP; genel bilgi
+İlk 5–6 ayda 30–45 dakikalık gündüz uykuları olağandır, uyku döngüsü bu kadardır; çoğu bebekte 6. aydan sonra uzar. Yorgunluk belirtisinde (göz ovuşturma, dalgın bakış) hemen yatırın, odayı karartın, kısa bir rutin yapın. Uyanınca birkaç dakika bekleyin, yeniden dalabilir. Yalnız arabada uyuyan bebeği günde bir uykuda yatağına alıştırın, ötekilerde yardım edin; hareket durunca sırtüstü düz yatağa alın, oto koltuğunda
+uzun uyutmayın. Uykuyu uzatmak için yatağa oyuncak, yastık koymayın. Toplam uykusu yaşına göre yeterli ve uyanınca keyifliyse sorun yoktur.
+
+## gece-uyanip-oynama
+anahtar: gece\w*[a-z0-9 ]{0,20}(uyanip|kalkip) (oyn|gul|konus)\w*[a-z ]{0,10}|gece\w*[a-z0-9 ]{0,20}(saatlerce|2 saat) (uyanik|uyumuyor)\w*
+baglam: bebe|cocu|oglu|kizi|aylik|yas
+haric: hamile|gebe
+kaynak: genel bilgi
+Gecenin ortasında uyanıp bir iki saat keyifle oynamak çoğunlukla gündüz uykusunun fazla ya da geç olmasından, erken yatmaktan veya yeni bir beceri öğrenmekten olur ve birkaç haftada geçer. Işığı açmayın, ekran göstermeyin, oyuna katılmayın; ağlamıyorsa kendi başına yatağında kalabilir. Ağlarsa kısa ve sıkıcı biçimde sakinleştirin. Gündüz uykusunu biraz kısaltıp son uykuyu öne alın, sabah hep aynı saatte uyandırın, gündüz bol ışık ve
+hareket verin. Emekleme gibi becerileri gündüz çalıştırın. Gece kaşınıyor, horluyor, bacaklarını sürekli oynatıyor ya da halsizse doktora gidin.
+
+## besikten-yataga
+anahtar: besi[kg]\w*[a-z ]{0,20}(yatag|atla|tirman|cik|gec)\w*[a-z ]{0,15}|(buyuk|cocuk|kendi) yatag\w*[a-z ]{0,10}(ne zaman|gec)\w*[a-z ]{0,10}|korkulu[kg]\w*[a-z ]{0,10}carp\w*
+haric: hamile|gebe
+kaynak: AAP
+Beşikten yatağa çoğu çocuk 2–3 yaşta geçer. Boyu 89 santime ulaşınca ya da korkuluğa bacağını atmaya başlayınca beklenmez, düşme riski vardır; o zamana kadar döşeği en alta indirin, içindeki oyuncak ve yastığı alın. Alçak yatak ya da yerde döşek kullanın, bir yanına korkuluk takın, dolabı duvara sabitleyin, pencereyi kilitleyin, odanın kapısına ve merdivene güvenlik kapısı koyun. Yatağı birlikte seçin, aynı uyku rutinini sürdürün, kalkınca
+sakin biçimde geri götürün. Kardeş doğacaksa birkaç ay önce geçirin. Beşikte dönerken korkuluğa hafif çarpmak zararsızdır; yan koruyucu boğulmaya yol açabilir, takılmaz.
+
+## hamak-ve-park-yatak
+anahtar: hamak\w*[a-z ]{0,15}|(park yatak|portatif yatak|seyahat yatag|anne yani besik|besik takim)\w*[a-z ]{0,20}|\bdose[kg]\w*[a-z ]{0,15}
+baglam: bebe|yenidogan|aylik|uyu|hamak
+haric: kurulum|bahce|hamile|gebe|balkon hamak|kamp hamag
+kaynak: AAP
+Hamak ve salıncakta uyutulmaz: yüzeyi düz ve sert değildir, başı öne düşüp soluğu kapanabilir, bebek yuvarlanabilir. Dalmışsa sırtüstü düz yatağına alın. Park yatak, yalnız kendi ince döşeğiyle kullanılırsa uyku için uygundur; altına ek döşek ve yorgan konursa bebek araya sıkışabilir. Açılıp kilitlendiğini, yan ağının yırtık olmadığını, üreticinin kilo sınırını denetleyin. Anne yanı beşik, yetişkin yatağıyla arasında hiç boşluk kalmayacak
+biçimde bağlanmalıdır. Hangi yatak olursa olsun yastık, yorgan, oyuncak ve yan koruyucu konmaz, çarşaf gergin olur. Yazlıkta ve misafirlikte de aynı kural geçerlidir.
+
+## kum-deniz-ve-su-oyunu
+anahtar: (\bkum(da|lu|u)?\b|kum havuz\w*|deniz suyu|su oyunu|legen\w* oyn)[a-z ]{0,20}(oyna|havuz|zarar|gir|kac)?\w*[a-z ]{0,10}
+baglam: bebe|cocu|aylik|yas
+haric: hamile|gebe|kumas|kumanda|goz|kumbara
+kaynak: AAP; genel bilgi
+Kum ve su oyunu duyuları geliştirir. Bebeği 6. aydan sonra gölgede, kısa süre, yanından ayrılmadan oynatın. Az kum yutması çoğunlukla zararsızdır, ağzını suyla silin; çok yuttuysa, kusuyor ya da karnı şişse doktora gidin. Kum havuzunu kullanılmayınca örtün: kedi dışkısı parazit taşır; sonra elleri yıkayın. Deniz suyu tuzludur, yutturmayın; çıkınca duş alın, ıslak bezini ve mayosunu değiştirin. Derin çukur kazıp içine girmesine izin vermeyin,
+çökebilir. Bebek birkaç santim suda sessizce boğulabilir: leğen ve şişme havuzun başından bir an ayrılmayın, işiniz bitince boşaltın.
+
+## dolap-karistirma-ve-merak
+anahtar: (dolap|cekmece|cop)\w*[a-z ]{0,10}(ac|karistir|bosalt)\w*[a-z ]{0,10}|tehlikeli sey\w*[a-z ]{0,15}|cok merakli\w*[a-z ]{0,15}|koltu[kg]\w* (in|cik|tirman|atla)\w*[a-z ]{0,10}|her yere tirman\w*
+baglam: bebe|cocu|oglu|kizi|yas|aylik
+haric: hamile|gebe|oto
+kaynak: AAP
+Dolap açmak, boşaltmak ve tırmanmak öğrenme yoludur; bağırmak yerine evi ona uydurun. İlaç, deterjan, pil, çakmak, kesici alet kilitli ve yüksekte dursun, dolap kilidi takın. Alt çekmecelerden birini ona ayırın: tahta kaşık, plastik kap, kumaş. Şifonyer, kitaplık ve televizyonu duvara sabitleyin. Koltuktan inmeyi, ayakları önce ve yüzü size dönük geri geri kayarak öğretin. Güvenle tırmanacağı minder ve park zamanı verin. Tehlikede hemen yanına
+gidip kısa ve ciddi "dur, sıcak" deyin, uzaklaştırıp başka şey verin. Küçük çocuk kuralı bilse de uyamaz, gözetim gerekir. Zehirli bir şey yuttuysa 114'ü arayın.
+
+## yanak-kizarikligi-ve-goz-alti
+anahtar: \byana[kg]\w*[a-z ]{0,10}(kirmizi|kizar|catla|al al)\w*[a-z ]{0,15}|goz alt\w*[a-z ]{0,10}(mor|siyah|torba|cok)\w*[a-z ]{0,10}|ense\w*[a-z ]{0,8}kizar\w*[a-z ]{0,10}
+baglam: bebe|cocu|oglu|kizi|aylik|yas
+haric: hamile|gebe|sis(ti|lik)|besinci
+kaynak: genel bilgi
+Yanak kızarıklığı çoğunlukla soğuk, rüzgâr, salya, sıcak ya da diş çıkarmadandır. Ilık suyla silip kurulayın, kokusuz yağlı bir nemlendirici sürün, soğukta çıkmadan önce yineleyin. Pul pul, kaşınan ve yineleyen kızarıklık egzama olabilir. Birden iki yanakta tokat yemiş gibi parlak kızarma virüstendir. Ensede kızarıklık isilikten ya da salya ve sütün katlanmada kalmasından olur, kuru tutun. Göz altındaki morluk ince deriden, yorgunluktan ya da burun
+tıkanıklığı ve alerjidendir. Solukluk ve halsizlik varsa kan sayımı isteyin. Göz çevresi şiş, sıcak ve ağrılıysa ya da ateş varsa aynı gün, darbeden sonra morardıysa hemen gidin.
+
+## bebek-sac-ve-ten-rengi
+anahtar: sac\w*[a-z ]{0,10}(seyrek|cikmiyor|kecel|az\b|ince)\w*[a-z ]{0,10}|ten reng\w*[a-z ]{0,20}|kirpi[kg]\w*[a-z ]{0,15}(uza|az|dok)\w*[a-z ]{0,10}
+baglam: bebe|yenidogan|aylik|cocu
+haric: hamile|gebe|mor|sari\b|kafama
+kaynak: genel bilgi
+Bebeğin saçı ilk 6 ayda dökülür, bazısında 1–2 yaşına kadar seyrek kalır; kazıtmak, sarımsak ya da yağ sürmek gürleştirmez, saçın tipi genlerden gelir. Yattığı yerin saçı sürtünmeyle açılabilir, uyanıkken yüzüstü oynatın. Keçeleşen saçı ıslatıp az saç kremiyle, uçtan başlayarak geniş dişli tarakla açın. Ten rengi ilk haftalarda kırmızımsıdır, asıl renk ilk aylarda yerleşir, göz rengi bir yaşına kadar değişebilir. Kirpiğe sürme ve yağ sürülmez,
+kurşun ve mikrop taşıyabilir. Deride sararma, morarma ya da belirgin solukluk renk değişimi değil hastalık işaretidir. 2 yaşında hiç saçı yoksa, saçsız yama ya da kepekli alan varsa doktora gösterin.
+
+## kulaga-su-kacmasi
+anahtar: kula[kg]\w*[a-z ]{0,10}su kac\w*[a-z ]{0,15}|kula[kg]\w* su (gir|kal)\w*[a-z ]{0,10}
+haric: hamile|gebe|delik|tup
+kaynak: genel bilgi
+Banyoda kulağa biraz su kaçması zararsızdır: kulak zarı suyun içeri geçmesini önler, su birkaç dakikada kendiliğinden akar. Başını yana yatırıp havluyla dışını kurulayın; pamuklu çubuk, saç kurutma makinesinin sıcak havası, damla ya da alkol kullanmayın. Pamuk tıkamak gerekmez. Banyodan sonra kulağını çekiştirmesi çoğunlukla ıslaklıktandır. Kulağı tüplü ya da zarı delik çocukta su kaçırmamak için doktorun önerisine uyun. Yüzmeden sonra kulak
+kepçesine dokununca ağrı, kaşıntı ve akıntı olursa dış kulak iltihabı olabilir, doktora gidin. Ateş ve geceleri artan ağrı da bekletilmez.
+
+## goze-anne-sutu
+anahtar: goz\w*[a-z ]{0,10}(anne )?sut\w*[a-z ]{0,15}|(cay|surme|papatya)\w*[a-z ]{0,8}goz\w*[a-z ]{0,10}|goz\w*[a-z ]{0,8}(cay|surme|papatya)\w*[a-z ]{0,10}
+baglam: bebe|yenidogan|cocu|aylik
+haric: hamile|gebe
+uyari: İlk 4 haftada bol sarı-yeşil çapak ya da şiş, kızarık göz kapağı acildir, aynı gün hastaneye gidin.
+kaynak: genel bilgi
+Göze anne sütü damlatmak önerilmez: yararı kanıtlanmamıştır, mikrop taşıyabilir ve asıl hastalığın tedavisini geciktirir. Çay, papatya suyu ve sürme de konmaz; sürmede kurşun olabilir. Çapağı kaynatılıp ılıtılmış suya batırılmış temiz pamukla, burun yanından dışa doğru silin, her silişte ve her gözde yeni pamuk kullanın. Yaşaran ama kızarmayan gözde gözyaşı kanalı tıkalı olabilir, masajı doktorunuza sorun. İlk 4 haftada bol, sarı-yeşil çapak, kapakta
+şişlik ya da kızarıklık acildir, aynı gün hastaneye gidin. Büyük bebekte kızarıklık, ışığa bakamama ve ağrı da doktora gösterilir.
+
+## laringomalazi
+anahtar: laringomalazi\w*[a-z ]{0,20}|(dogdugundan|dogustan)\w*[a-z ]{0,15}(hirilti|ses)\w*[a-z ]{0,10}|girtla[kg]\w*[a-z ]{0,10}(yumusak|gevse)\w*
+baglam: bebe|yenidogan|aylik|laringo
+haric: hamile|gebe
+uyari: Soluk durması, morarma, göğsün içe çekilmesi ya da emememe olursa hemen 112'yi arayın.
+kaynak: NHS; Cleveland Clinic
+Laringomalazi gırtlağın yumuşak olmasından, nefes alırken çıkan ötme sesidir; bebeklerde gürültülü solumanın en sık nedenidir. İlk haftalarda başlar, 4–8. aylarda artabilir, çoğunlukla 18–20. ayda kendiliğinden geçer. Ağlarken, emerken ve sırtüstü yatarken belirginleşir. Dik tutarak, az ve sık emzirin, gazını çıkarın, uyanıkken yüzüstü oynatın; uykuda yine sırtüstü yatırın. Tanıyı kulak burun boğaz doktoru koyar, reflü varsa tedavi eder, az sayıda bebekte
+küçük bir ameliyat gerekir. Kilosu düzenli ölçülmelidir: iyi kilo alamıyor, emerken sık duruyor ya da ağlaması kısıksa beklemeden gidin. Yeni başlayan ötme sesi ayrı bir durumdur ve acildir.
+
+## giyinme-ve-bakim-direnci
+anahtar: (mont|kiyafet|elbise|sapka|ayakkabi)\w*[a-z ]{0,10}(giymiyor|giymek istem|hep ayni|ayni)\w*[a-z ]{0,15}|(sac|tirna[kg])\w*[a-z ]{0,8}(yikat|kestir|tarat)m\w*[a-z ]{0,10}|ayni (kiyafet|elbise)\w*[a-z ]{0,10}|(ciplak|giyinmeden) (dolas|gez)\w*[a-z ]{0,10}
+baglam: cocu|oglu|kizi|yas
+haric: hamile|gebe
+kaynak: AAP; genel bilgi
+Giyinmeye, saç yıkamaya ve tırnak kesmeye direnç 2–5 yaşta sıktır; denetimi isteme ve dokunma duyarlılığı rol oynar. Önceden haber verin, iki seçenek sunun, sırayı resimli kartla gösterin. Saçta su başına birden dökülmesin: vizör ya da havlu tutsun, geriye yaslansın, az şampuan kullanın. Tırnağı uykudayken ya da banyodan sonra kesin. Mont istemiyorsa yanınıza alın, üşüyünce giyer; araba koltuğunda zaten kalın mont giyilmez. Aynı giysiyi istiyorsa ikincisini
+edinin. Evde çıplak dolaşmak küçük çocukta olağandır, konuk gelince giyinme kuralını sakin öğretin. Her giysi ve dokunuş büyük krize dönüşüyorsa çocuk doktoruna danışın.
+
+## sabah-hazirlik-ve-toplama
+anahtar: (sabah|hazirlan)\w*[a-z ]{0,20}(yavas|gec kal|oyalan|kriz)\w*[a-z ]{0,10}|yavas hareket\w*[a-z ]{0,10}|(oda|oyunca)\w*[a-z ]{0,10}topla\w*[a-z ]{0,10}|ev\w* duzen\w*[a-z ]{0,10}
+baglam: cocu|oglu|kizi|yas
+haric: hamile|gebe|toplam\b|toplanti
+kaynak: genel bilgi
+Küçük çocuk zamanı hissetmez, "acele et" sözü işe yaramaz. Giysiyi ve çantayı akşamdan hazırlayın, 15 dakika erken kalkın, sırayı dört resimle asın: tuvalet, giyin, yemek, diş. Ekran sabah açılmasın. Kum saati ya da şarkıyla yarış yapın, yetiştiğinde ne yaptığını söyleyerek övün. Toplamada "odanı topla" yerine tek iş verin: "Arabaları mavi kutuya koy." Resimli az sayıda kutu kullanın, oyuncağın yarısını kaldırın, yatmadan önce 5 dakika birlikte toplayın.
+3 yaşındaki yardım ister, kendi başına toplaması 6–7 yaşı bulur. Yönergeleri hiç izleyemiyor, her yerde dağılıyorsa öğretmeniyle konuşup değerlendirme isteyin.
+
+## mizmizlanma-ve-emir-verme
+anahtar: mizmiz\w*[a-z ]{0,15}|emir ver\w*[a-z ]{0,10}|(tesekkur|ozur|lutfen)\w*[a-z ]{0,10}(etmiyor|dilemiyor|demiyor)\w*[a-z ]{0,10}|soz\w* kes(iyor|me)\w*[a-z ]{0,10}|yemekte konus\w*
+baglam: cocu|oglu|kizi|yas
+haric: hamile|gebe|\besim|patron
+kaynak: AAP; genel bilgi
+Mızmız sesle istenince yüzünüzü yumuşak tutup normal sesiyle yeniden istemesini söyleyin, söyleyince hemen ilgilenin; mızmızken vermek alışkanlığı güçlendirir. Açlık ve yorgunluğu önce giderin. Emir verirse doğru cümleyi siz söyleyip yinelemesini bekleyin. Teşekkür ve özür zorlamayla değil örnekle öğrenilir: siz ona ve başkalarına söyleyin; özür yerine önce onarmasını isteyin, buz getirmek ya da yeniden yapmak gibi. Sözünüzü kesiyorsa elini
+kolunuza koyma işareti öğretin, siz de elini tutup "duydum" deyin, bir dakikada ona dönün. Bu beceriler 4–6 yaşta oturur. Kendi "lütfen"lerinizi eksik etmeyin.
+
+## tek-basina-oynamama
+anahtar: (tek|kendi) bas\w* (hic )?oyna\w*[a-z ]{0,10}|(hep|surekli)[a-z ]{0,10}(benimle|bizimle) oyna\w*[a-z ]{0,10}
+baglam: cocu|oglu|kizi|yas
+haric: hamile|gebe
+kaynak: AAP; genel bilgi
+Küçük çocuğun tek başına oynamak istememesi olağandır; bu öğrenilen bir beceridir, süresi yavaş uzar: 2 yaşta 5, 3–4 yaşta 10–15 dakika olağandır. Önce 10 dakika birlikte oynayın, sonra yakınında bir işe geçip söz verdiğiniz sürede dönün; süreyi her gün biraz uzatın. Az sayıda, açık uçlu oyuncak bırakın: blok, hamur, hayvan figürü, mutfak kapları. Yaptığını bozmayın ve
+sürekli yönlendirmeyin. Aç, uykulu ya da ekrandan yeni ayrılmışken beklemeyin. Kendi başına oynadığında bunu fark edip söyleyin. Sizinleyken de oyuna ve insanlara ilgi göstermiyorsa çocuk doktoruna danışın.
+
+## parktan-ayrilma
+anahtar: park\w*[a-z ]{0,10}(gelmi|ayrilm|cikm|gitmek istem|donm)\w*[a-z ]{0,10}|eve (gelmek|donmek) istem\w*[a-z ]{0,10}|gecis\w* zor\w*
+baglam: cocu|oglu|kizi|yas|park
+haric: hamile|gebe|\besim|kocam|otopark
+kaynak: AAP; genel bilgi
+Eğlenceli bir şeyi bırakmak küçük çocuk için gerçekten zordur. Gitmeden kaç kez kayacağınızı konuşun, 10 ve 2 dakika kala haber verin, son hareketi o seçsin: "Son kayma mı, son sallanma mı?" Sonra tartışmaya girmeden yürüyün. Duygusunu söyleyin, kararınızı değiştirmeyin: kalmak istediğini anladığınızı ama yemek zamanı olduğunu belirtin. Evde onu bekleyen küçük bir işi hatırlatın, yolda taş sayma oyunu yapın. Ağlarsa kucaklayıp sakince götürün; "seni burada
+bırakırım" demek terk edilme korkusu yaratır, yola koşmaya da yol açar. Kolay geldiğinde fark edip teşekkür edin. Aç ve yorgun saate bırakmayın.
+
+## kemer-takmama
+anahtar: (kemer|oto koltu)\w*[a-z ]{0,15}(takmiyor|istemiyor|cozuyor|cikariyor|oturmuyor|reddediyor)\w*[a-z ]{0,10}
+baglam: cocu|oglu|kizi|yas|bebe|araba
+haric: hamile|gebe|\besim|kocam
+uyari: Yolda kemerini çözerse güvenli yerde sağa çekip durun, yeniden bağlamadan sürmeyin; çocuğu kucağa almayın.
+kaynak: AAP
+Kemer tartışılmaz tek kuraldır: herkes takmadan araba yürümez, siz de takın. Kızmadan, kısa söyleyin ve bekleyin. Bağlamadan önce haber verin, tokayı o kapatsın, yalnız arabada verilen bir oyuncak ya da şarkı olsun. Yolda çözerse güvenli bir yerde sağa çekip durun, yeniden bağlayıp öyle sürün; kucağa almak ve oturmasına izin vermek asla olmaz. Kemerin acıtıp acıtmadığına, montunun kalın olup olmadığına, koltuğun küçülüp küçülmediğine bakın: kayış köprücük kemiğinde bir parmak
+boşlukla durur, göğüs tokası koltuk altı hizasındadır. Uzun yolda en geç iki saatte bir mola verin. Taktığı her yolculukta övün.
+
+## sakarlik-ve-hareket-becerisi
+anahtar: \bsakar\w*[a-z ]{0,20}|surekli dus(uyor|er)\w*[a-z ]{0,10}|(ziplaya|topu tuta|makas\w* kullana|yapboz\w* yapa|merdiven\w* cika)m\w*[a-z ]{0,15}|boyama\w*[a-z ]{0,10}tasir\w*[a-z ]{0,10}|yasitlarindan (geri|geride)\w*
+baglam: cocu|oglu|kizi|yas
+haric: hamile|gebe|bas\w* carp
+uyari: Kazandığı bir beceriyi yitiren, birden dengesi bozulan ya da sabahları kusan çocuk aynı gün doktora götürülmelidir.
+kaynak: CDC; AAP
+Okul öncesinde sık takılmak ve eşya devirmek çoğunlukla olağandır, beceriler yaşla oturur. Çoğu çocuk 2,5–3 yaşta iki ayakla zıplar, 3 yaşta basit yapboz yapar, 4 yaşta büyük topu çoğu kez yakalar ve küt uçlu makasla kesmeye başlar, 5 yaşta tek ayakta zıplar. Çizginin dışına taşmak 5–6 yaşa kadar olağandır. Hamur, park, top ve boncuk dizme beceriyi geliştirir; onun yerine yapmayın, acele ettirmeyin. Ayakkabısı, gözü ve ayak basışına baktırın. 3 yaşta yerinde zıplayamıyor, merdiveni desteksiz çıkamıyor, yaşıtlarından belirgin çok düşüyor, düğme ve kaşıkta çok
+zorlanıyorsa çocuk doktoru değerlendirsin; fizyoterapi ve ergoterapi işe yarar.
+
+## bebegi-sikan-kardes
+anahtar: (kardes|bebe)\w*[a-z ]{0,20}(sikiyor|sikistir|cok sik|isirdi|cimdik|itti)\w*[a-z ]{0,15}|(cocu|oglu|kizi)\w*[a-z ]{0,10}kardesin\w* (isir|vur|it|cimdik)\w*[a-z ]{0,10}
+baglam: kardes|abla|agabey|abi|cocugum bebe|oglum bebe|kizim bebe
+haric: hamile|gebe|gaz sik
+kaynak: AAP
+Küçük çocuk sevgisini ayarlayamaz, sıkması ve ısırması kötülükten değildir; yine de bebekle bir an bile yalnız bırakılmaz. Araya girip elini yumuşakça tutun, nasıl dokunacağını gösterin: ayağını okşamak, elinin tersiyle sevmek, şarkı söylemek. Bebeği ancak koltukta oturup siz desteklerken kucağına verin. Yumuşak dokunduğunda hemen övün; "ona dokunma" diye sürekli uyarmak öfkeyi artırır. Isırdıysa önce bebeğe bakın, yarayı yıkayın, sonra kısa ve kararlı konuşun. Gücünü atacağı
+minder ve oyun verin, her gün onunla baş başa kalın. Deri delindiyse, bebek başından darbe aldıysa ya da durmadan ağlıyorsa doktora gidin.
+
+## olumlu-disiplin
+anahtar: olumlu disiplin\w*[a-z ]{0,15}|pozitif disiplin\w*[a-z ]{0,15}|disiplin\w*[a-z ]{0,20}|helikopter\w*[a-z ]{0,15}|(simart|cok koru)\w*[a-z ]{0,15}(muyum|korku|ebeveyn)?\w*
+baglam: cocu|oglu|kizi|yas|disiplin|helikopter|ebeveyn
+haric: butce|sorusturma|hamile|gebe|is yeri|okul disiplin kurul
+kaynak: AAP
+Olumlu disiplin izin vermek değil, sevgiyle sınır koymaktır. Dört adımı vardır: iyi davranışı gördüğünüz an söyleyerek övün, az sayıda açık kural koyun, tehlikesiz küçük yaramazlığı görmezden gelin, sonucu davranışla bağlayın: suyu döken siler, fırlatılan oyuncak kaldırılır. Vurmak ve aşağılamak korkutur, öğretmez. Kızgınken bir dakika uzaklaşıp yeniden başlayın. Aşırı koruyan (helikopter) ebeveyn çocuğun deneme ve hata yapma fırsatını azaltır: yaşına uygun işi kendisi
+yapsın, küçük düş kırıklığını hemen çözmeyin, yanında olun. Eşinizle aynı kuralda anlaşın. Sevmek ve kucaklamak şımartmaz. Baş edemiyorsanız ebeveyn destek programı isteyin.
+
+## bagirma-pismanligi
+anahtar: (cocu|oglu|kizi)\w*[a-z ]{0,20}(bagir)(iyorum|dim|maktan)\w*[a-z ]{0,20}|bagirdigim icin\w*|soz ver\w*[a-z ]{0,10}tutma\w*[a-z ]{0,10}
+baglam: cocu|oglu|kizi|yas
+haric: hamile|gebe|\besim|kocam
+kaynak: AAP
+Her ebeveyn bazen bağırır; ilişkiyi belirleyen sonrasında onarmanızdır. Sakinleşince yanına gidin, göz hizasına inin, çocuğa bağırmanızın onun suçu olmadığını ve üzgün olduğunuzu söyleyin; "ama sen de" diye eklemeyin, sonra bir dahaki sefere ne yapacağınızı anlatın. Tetikleyicinizi tanıyın: açlık, gecikme, uykusuzluk. Sesiniz yükselince durup üç uzun nefes verin, güvenliyse yan odaya geçin, fısıldayarak konuşmayı deneyin. Tutamayacağınız sözü vermeyin, tutamadıysanız
+nedenini söyleyip yeni bir zaman verin. Her gün bağırıyor, vurmaktan korkuyor ya da sonra saatlerce ağlıyorsanız tükenmiş ya da depresyonda olabilirsiniz, doktorunuza anlatın.
+
+## iki-evde-yasamak
+anahtar: iki ev\w*[a-z ]{0,20}|(bosan|ayril)\w*[a-z, ]{0,35}(babasinda|annesinde|gorus|kalma|baba\w* git|hafta sonu|duzen)\w*[a-z ]{0,10}|baba\w* (gorus|gitmek istem)\w*[a-z ]{0,15}
+baglam: cocu|oglu|kizi|yas|bebe
+haric: hamile|gebe|dava|nafaka|velayet|avukat
+kaynak: Raising Children Network; Zero to Three
+Çocuğu en çok ayrılık değil, süren kavga yıpratır. Yemek, uyku ve ekran kurallarını iki evde benzer tutun; her evde yatağı, diş fırçası, birkaç giysisi olsun, sevdiği oyuncak onunla gidip gelsin. Resimli takvimde nerede kalacağını gösterin. Teslimi kısa ve sakin yapın, tartışmayı mesajla ve çocuk yokken yürütün. Ona haber taşıtmayın, öteki evi sorgulamayın, öbür ebeveyni kötülemeyin. Küçük çocukta görüşmeler sık ve kısa olursa daha iyidir. Dönünce huysuzluk bir iki gün olağandır.
+Gitmek istemiyorsa nedenini sakin dinleyin. Korku, yara izi ya da şiddet anlatımı varsa göndermeden ALO 183'ü arayın. Hukuki konuları avukata sorun.
+
+## farkliliklari-ve-inanci-anlatmak
+anahtar: (engelli|farkli|down)\w*[a-z ]{0,20}(nasil anlat|soru|gosteri|dik dik)\w*[a-z ]{0,10}|farklilik\w*[a-z ]{0,20}|\bdua\b[a-z ]{0,20}|cevre bilinci\w*|(bayram|el op)\w*[a-z ]{0,20}
+baglam: cocu|oglu|kizi|yas
+haric: hamile|gebe|kac gun|ne zaman bayram|mesaj
+kaynak: AAP; genel bilgi
+Çocuk tekerlekli sandalyedeki birini işaret edip yüksek sesle sorabilir; susturmak ayıp bir şey olduğunu düşündürür. Kısa ve doğal söyleyin: bacakları yürümesine yardım etmediği için sandalye kullandığını, onun da oynamayı sevdiğini anlatın, selam vermesini gösterin. Ortak yönleri konuşun, farklı çocukların olduğu kitaplar okuyun. İnanç, dua ve bayram gelenekleri de korkutarak değil, birlikte yaparak öğrenilir; yakarışını ve sorularını hoş karşılayın. El öpmek ve sarılmak istemiyorsa zorlamayın, el
+sallayabilir. Doğa sevgisi için birlikte bitki dikin, musluğu kapatın, çöpü ayırın. Bilmediğinizde birlikte araştıracağınızı söyleyin.
+
+## cocukla-otel-ve-kamp
+anahtar: \b(otel|yazlik|tatil evi|kamp|cadir|gezi)\w*[a-z ]{0,20}
+baglam: cocu|oglu|kizi|yas|bebe|aylik
+haric: hamile|gebe|rezervasyon|fiyat|\boner(ir|in)?\b
+kaynak: AAP; CDC
+Otele girince odayı çocuğun göz hizasından gezin: balkon kapısını kilitleyin, sandalyeyi korkuluktan uzaklaştırın, minibar, ısıtıcı, ilaç ve çöpü kaldırın, prizleri kapatın, sıcak suyu deneyin. Havuza açılan kapı kilitli olsun, su kenarında nöbetçi yetişkin belirleyin. Bebek yatağının kendi döşeğiyle sağlam kurulduğuna bakın. Kampta gece ısı düşer, kat kat giydirin ama uyku tulumunda başı kapanmasın; ateşin çevresine sınır çizin, çadırda ocak ve mangal yakmayın, karbonmonoksit öldürür. İçme
+suyunu şişeden verin, kene için gün sonunda kulak arkası, ense ve kasığa bakın. Yanınıza ilaçları, güneş kremini ve en yakın hastanenin adresini alın.
+
+## kendi-kendine-konusma-ve-tek-konu
+anahtar: kendi kendine konus\w*[a-z ]{0,10}|ayni soru\w*[a-z ]{0,10}|(dinozor|araba|tren|uzay)\w* (takinti|duskun|tutku)\w*
+baglam: cocu|oglu|kizi|yas
+haric: hamile|gebe|\besim
+kaynak: genel bilgi
+Oyunda kendi kendine yüksek sesle konuşmak 3–7 yaşta olağandır; çocuk düşüncesini böyle düzenler, hastalık değildir, susturmayın. Aynı soruyu yinelemesi güven aramak ya da yanıtı pekiştirmek içindir: kısa yanıtlayın, sonra yanıtı ondan isteyin. Dinozor, araba ya da uzay gibi tek konuya düşkünlük de sıktır ve öğrenmeyi besler; o konunun kitabını okuyun,
+sayı saymayı ve resim yapmayı onunla çalışın. Başkalarıyla hiç ilgilenmiyor, konuşması yalnız ezberlediği sözlerden oluşuyor, kazandığı sözcükleri yitiriyor ya da korkutucu sesler duyduğunu söylüyorsa çocuk doktoruna danışın.

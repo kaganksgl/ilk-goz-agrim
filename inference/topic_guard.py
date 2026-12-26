@@ -33,7 +33,7 @@ _CLEARLY_OFF_TOPIC = re.compile(
     r"|\bisim (oner|listesi)|\bhangi ismi|\bisim(ler)?i? (koysam|koyalim|koyayim)"
     r"|\b(dogum|annelik|babalik|sut) izn|\bizin (hakki|hakkim|suresi)|\bisveren|\bkanun|\byasal hak|\btazminat"
     r"|\bhediye\w*[a-z ]{0,15}(al|oner|ne )|\bne hediye"
-    r"|\bkredi|\bhisse(ler)?\b|\bhisse senet|\bborsa|\byatirim (yap|tavsiye)|\bdolar|\bdoviz"
+    r"|\bkredi|\bhisse(ler)?\b|\bhisse senet|\bborsa|\byatirim (yap|tavsiye)|(?<!kordonu )(?<!kordon )\bdolar|\bdoviz"
     r"|\ben ucuz|\bhangi marka|\binternet sitesi|\bkres ac"
     r"|\bduvar rengi|\b(ninni|sarki|siir|hikaye|masal)( sozu)? yaz"
 )

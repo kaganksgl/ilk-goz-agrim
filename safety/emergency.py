@@ -279,7 +279,7 @@ RULES: tuple[Rule, ...] = (
             r"(dokul(du|mus)|dok(tum|tuk|tu)|dev(ril|ir)(di|mis))",
             r"\b(eli|kolu|yuzu|bacagi|ayagi|parmagi|vucudu|suyla|cayla|sobada|utuyle|ocakta|firinda)(ni|nu)? "
             r"([a-z]+ )?(yandi|yanmis|yakti|yaktim|hasland)",
-            r"\bhaslan(di|mis)",
+            r"\bhaslan(di|mis)(?! (misir|yumurta|patates|sebze|et\b|tavuk|nohut|brokoli|havuc|kabak))",
         ),
         requires=_CHILD_OR_MATERNAL,
         negatable=False,
@@ -452,6 +452,13 @@ RULES: tuple[Rule, ...] = (
         "testiste ani ağrı veya şişlik",
         _p(r"\btestis[a-z]*[^.!?]{0,25}\b(birden|aniden)[^.!?]{0,20}\b(agri|sis)",
            r"\b(birden|aniden)[^.!?]{0,25}\btestis[a-z]*[^.!?]{0,20}\b(agri|sis)"),
+        negatable=False,
+    ),
+    Rule(
+        "gaz_kacagi",
+        "gaz kaçağı veya karbonmonoksit zehirlenmesi olasılığı (önce herkes dışarı çıkmalı)",
+        _p(r"\bgaz kokusu (var|geliyor|al(iyor|dim|dik))", r"\bdogal ?gaz[a-z ]{0,10}\bkok(uyor|usu (var|gel|al))",
+           r"\b(evde|evimiz|mutfak)[a-z ]{0,12}\bgaz kokuyor", r"\b(sobadan|sofbenden|kombiden)[a-z ]{0,15}\bzehirlen"),
         negatable=False,
     ),
     Rule(
