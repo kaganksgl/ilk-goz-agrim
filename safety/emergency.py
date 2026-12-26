@@ -222,6 +222,7 @@ RULES: tuple[Rule, ...] = (
             r"\bgogs?u(?!m\b)[a-z]* ([a-z]+ ){0,3}(icine|ice|iceri) (cekil|cok(uyor|tu))",
             r"\bkaburga[a-z]* ([a-z]+ ){0,2}(icine |ice |iceri )?cekil",
             r"\bburun kanatlari",
+            r"\bnefes[^.!?]{0,25}\b(otuyor|otme|duduk|horoz)", r"\b(horoz|duduk)[a-z ]{0,25}\bnefes",
             r"\bsolu(gu|k|num)[a-z]* (dur|kesil|alamiy|zorlan)",
             r"\bmorar",
             r"\bmos ?mor",
@@ -438,6 +439,20 @@ RULES: tuple[Rule, ...] = (
         "gebelikte veya doğum sonrası yüksek ateş",
         _p(r"\b(yuksek|cok yuksek|39|40) ?(derece )?ates", r"\bates[a-z]* (39|40|cok yuksek|dusmuyor)"),
         requires=_MATERNAL_CONTEXT,
+    ),
+    Rule(
+        "lohusa_atesi",
+        "doğumdan sonra ateş veya titreme (enfeksiyon belirtisi olabilir)",
+        _p(r"\batesim[a-z]* [a-z ]{0,10}(38|39|40)", r"\batesim[^.!?]{0,25}\btitr", r"\btitr[^.!?]{0,25}\batesim"),
+        requires=re.compile(r"\b(lohusa|dogum yap|dogumdan|dogum sonra|sezaryen|dogurdum)"),
+        negatable=False,
+    ),
+    Rule(
+        "testis_ani_agri",
+        "testiste ani ağrı veya şişlik",
+        _p(r"\btestis[a-z]*[^.!?]{0,25}\b(birden|aniden)[^.!?]{0,20}\b(agri|sis)",
+           r"\b(birden|aniden)[^.!?]{0,25}\btestis[a-z]*[^.!?]{0,20}\b(agri|sis)"),
+        negatable=False,
     ),
     Rule(
         "bebek_hareketi",
