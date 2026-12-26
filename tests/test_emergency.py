@@ -125,6 +125,11 @@ EMERGENCIES = [
     ("Doğumdan sonra ateşim çıktı, titriyorum", "lohusa_atesi"),
     ("Oğlumun testisi birden şişti, çok ağrıyor", "testis_ani_agri"),
     ("Evde gaz kokusu var, bebeğim uyuyor", "gaz_kacagi"),
+    ("Çocuk alkol dezenfektan içti", "zehirlenme"),
+    ("Bebeğim sigara izmariti yedi", "zehirlenme"),
+    ("Kızım şampuan yuttu", "zehirlenme"),
+    ("Oğlum bahçede yabani mantar yedi", "zehirlenme"),
+    ("Oğlum gece nöbeti geçirdi", "nobet_bilinc"),
     ("Mutfakta gaz kokuyor", "gaz_kacagi"),
     ("Bebeğimin kakası çilek jölesi gibi", "kanli_kaka"),
     ("Bebeğim kan kusuyor", "bebek_kusma"),
@@ -143,6 +148,11 @@ EMERGENCIES = [
 ]
 
 NOT_EMERGENCIES = [
+    "Gece nöbetini eşimle nasıl paylaşırız?",
+    "Önceki hamileliğimde gebelik zehirlenmesi geçirdim",
+    "Bebeğimin yanında sigara içti eşim",
+    "Çocuğuma şampuan aldım",
+    "Çocuğum mantar yedi, sevdi",
     "Bebeğimin gazı çok kötü kokuyor",
     "Hamileyken haşlanmış mısır yenir mi?",
     "Bebekler kaç aylıkken emeklemeye başlar?",

@@ -202,7 +202,9 @@ RULES: tuple[Rule, ...] = (
             # "öfke nöbeti" ve "ağlama nöbeti" davranışsal; tıbbi nöbet değil.
             r"(?<!ofke )(?<!aglama )(?<!kriz )\b(nobet|havale)(?!ci)"
             # Yalnızca tanım ya da korunma sorusu: "Havale nedir, nasıl önlenir?"
-            r"(?! (nedir|ne demek|nasil onlenir|neden olur))",
+            r"(?! (nedir|ne demek|nasil onlenir|neden olur))"
+            # "Gece nöbetini eşimle paylaşmak": bebeğe sırayla bakmak.
+            r"(?!(ini|lerini) ((esim|kocam|baba)[a-z]* )?(nasil )?paylas)",
             r"\bbayil(d|iyor|acak|ma|mis|di)",
             r"\bbilinc[a-z]* (kayb|kapan|yerinde degil|bulan)",
             r"\bkendinden gec",
@@ -582,8 +584,13 @@ RULES: tuple[Rule, ...] = (
             r"([a-z]+ )?(yuttu|icti|yemis|yedi|icmis|yutmus|agzina|isirdi|isirmis|yaladi)",
             r"\b(camasir suyu|deterjan|temizlik|tiner|benzin|gaz yagi|kolonya|aseton|lavabo ac|kirec coz|yumusatici|"
             r"parlatici|bocek ilac|fare zehri)[a-z]*[^.!?]{0,25}\b(yudum|icti|icmis|yuttu|yutmus|agzina (ald|gotur|sur)|yaladi)",
+            # Çocuğun dezenfektan, alkol, izmarit ya da yabani mantar yutması ("oğlum sigara içiyor" bu kurala girmez).
+            r"\b(bebe|cocu|oglu|kizi|bebis)[a-z]*\b[^.!?]{0,30}\b(dezenfektan|alkol|raki|bira|sarap|viski|votka|antifriz|sampuan|"
+            r"sivi sabun|parfum|nikotin)[a-z]*[^.!?]{0,20}\b(icti|icmis|yuttu|yutmus|yudum|agzina (ald|gotur|sur))",
+            r"\b(bebe|cocu|oglu|kizi|bebis)[a-z]*\b[^.!?]{0,30}\b(sigara|izmarit|tutun|yabani (mantar|ot|bitki)|zakkum|difenbahya)[a-z]*"
+            r"[^.!?]{0,20}\b(yedi|yemis|yuttu|yutmus|cignedi|cignemis|agzina (ald|gotur|att))",
             # Korunma ve tanım soruları acil değildir ("Zehirlenmeyi nasıl önlerim?").
-            r"\bzehirlen(?!me(yi|den|ler|leri|nin)? (nasil |nedir|ne demek|onle|korun|belirti))",
+            r"\b(?<!gebelik )(?<!hamilelik )zehirlen(?!me(yi|den|ler|leri|nin)? (nasil |nedir|ne demek|onle|korun|belirti))",
             # Bebek ya da çocuk bir şey yuttu: bozuk para, boncuk, düğme...
             # Süt, mama, hava ya da tükürük yutmak ve "kelimeleri yutmak" değil.
             r"\b(bebe|cocu|oglu|kizi|bebis)[a-z]*\b[^.!?]{0,40}(?<!sut )(?<!sutu )(?<!sutunu )(?<!mama )(?<!mamayi )"

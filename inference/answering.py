@@ -95,12 +95,15 @@ _PREGNANCY_CARDS = {
     "karin-ne-zaman-cikar", "bebegin-asagi-inmesi", "plasenta-yaslanmasi", "bebek-iri", "suni-sanci",
     "nipt-testi", "idrarda-protein", "riskli-tarama-sonucu", "ultrasonda-kucuk-isaretler", "suyun-erken-gelmesi",
     "dusuk-tehdidi-ve-hematom", "yumurtalik-kisti", "beta-hcg", "bebek-ilk-hareket", "dogum-topu-ve-hareket",
+    "ilk-uc-ay", "ikinci-uc-ay", "son-uc-ay", "bebek-haftasindan-farkli", "belirti-olmamasi-ve-gecmesi",
+    "yeni-hamile-ilk-adimlar", "ultrasonda-ne-gorulur", "serklaj-ve-peser", "akciger-gelistirici-igne",
+    "fetal-ekokardiyografi", "ikizden-ikize-transfuzyon", "membran-siyirma-ve-balon",
 }
 _PREGNANCY_TOPIC = re.compile(r"\b(gebe|hamile)")
 
 
 def _is_pregnancy_card(card: Card) -> bool:
-    return card.id in _PREGNANCY_CARDS or card.id.startswith("gebelikte-")
+    return card.id in _PREGNANCY_CARDS or card.id.startswith(("gebelikte-", "gebelik-haftasi-"))
 
 
 def _profile_note(question: str, age: Age) -> str:
