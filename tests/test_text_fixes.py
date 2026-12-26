@@ -5,6 +5,7 @@ from inference.text_fixes import clean_answer, fix_text
 
 @pytest.mark.parametrize("wrong, right", [
     ("doktorunuza veya ebeğinize danışın", "doktorunuza veya ebenize danışın"),
+    ("seçenekler vardır; ebe doktorunuza danışın", "seçenekler vardır; doktorunuza danışın"),
     ("doktorunuz veya ebeğiniz verebilir", "doktorunuz veya ebeniz verebilir"),
     ("doktorunuza veya ebeünüze danışın", "doktorunuza veya ebenize danışın"),
     ("doktorunuza veya ebebinize danışın", "doktorunuza veya ebenize danışın"),

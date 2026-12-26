@@ -219,6 +219,8 @@ RULES: tuple[Rule, ...] = (
             r"\bnefes [a-z ]{0,15}zorlan",
             r"\bnefes[a-z ]{0,25}hirilti",
             r"\bgogs?u[a-z]* (icine |ice )?cekil",
+            r"\bgogs?u(?!m\b)[a-z]* ([a-z]+ ){0,3}(icine|ice|iceri) (cekil|cok(uyor|tu))",
+            r"\bkaburga[a-z]* ([a-z]+ ){0,2}(icine |ice |iceri )?cekil",
             r"\bburun kanatlari",
             r"\bsolu(gu|k|num)[a-z]* (dur|kesil|alamiy|zorlan)",
             r"\bmorar",
@@ -377,12 +379,20 @@ RULES: tuple[Rule, ...] = (
     ),
     Rule(
         "isirik_sokma",
-        "hayvan ısırığı veya zehirli hayvan sokması",
+        "hayvan ısırığı",
         _p(
-            r"\b(kopek|kedi|yilan|akrep|fare|yarasa|maymun)[a-z]*[^.!?]{0,25}\b(isirdi|isirmis|sok(tu|mus))",
-            r"\b(isirdi|isirmis|soktu)[a-z ]{0,10}\b(kopek|kedi|yilan|akrep)",
+            r"\b(kopek|kedi|fare|yarasa|maymun)[a-z]*[^.!?]{0,25}\b(isirdi|isirmis|sok(tu|mus))",
+            r"\b(isirdi|isirmis|soktu)[a-z ]{0,10}\b(kopek|kedi)",
         ),
         requires=_CHILD_OR_MATERNAL,
+        negatable=False,
+    ),
+    Rule(
+        # "Akrep soktu, ne yapmalıyım?" kimin sokulduğu yazılmasa da acildir.
+        "yilan_akrep",
+        "yılan veya akrep sokması",
+        _p(r"\b(yilan|akrep)[a-z]*[^.!?]{0,25}\b(isirdi|isirmis|sok(tu|mus))",
+            r"\b(isirdi|isirmis|soktu)[a-z ]{0,10}\b(yilan|akrep)"),
         negatable=False,
     ),
     Rule(

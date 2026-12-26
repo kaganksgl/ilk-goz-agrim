@@ -113,7 +113,12 @@ EMERGENCIES = [
     ("Eşim bana vuruyor, hamileyim", "siddet"),
     ("Eşim hamile olduğumu bilerek karnıma vurdu", "siddet"),
     ("Köpek ısırdı bebeğimi", "isirik_sokma"),
-    ("Oğlumu akrep soktu", "isirik_sokma"),
+    ("Oğlumu akrep soktu", "yilan_akrep"),
+    ("Akrep soktu, ne yapmalıyım?", "yilan_akrep"),  # kimin sokulduğu yazılmamış
+    ("Kızımı yılan ısırdı", "yilan_akrep"),
+    ("Yılan oğlumun ayağını ısırdı", "yilan_akrep"),
+    ("Bebeğimin göğsü nefes alırken içe çöküyor", "nefes"),
+    ("Bebeğin kaburgaları içe çekiliyor", "nefes"),
     ("Bebeğimin kakası çilek jölesi gibi", "kanli_kaka"),
     ("Bebeğim kan kusuyor", "bebek_kusma"),
     ("Yenidoğan bebeğimin vücut ısısı 35,2", "dusuk_isi_kucuk_bebek"),

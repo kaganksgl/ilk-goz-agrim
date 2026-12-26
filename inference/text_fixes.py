@@ -21,6 +21,8 @@ _FIXES: tuple[tuple[re.Pattern, str], ...] = (
     (re.compile(r"\b([Ee])be'(ye|yle|nin|den|de)\b"), r"\1be\2"),
     # "doktorunuza veya ebeveyninize danışın": burada kastedilen ebedir.
     (re.compile(r"\b(doktor\w*|hekim\w*) (veya|ya da|ve) ebevey?n?inize\b"), r"\1 \2 ebenize"),
+    # "ebe doktorunuza danışın": böyle bir unvan yok; doktor kastedilir.
+    (re.compile(r"\b[Ee]be (doktorunuz\w*)"), r"\1"),
 )
 
 
